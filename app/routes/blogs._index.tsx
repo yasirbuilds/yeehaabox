@@ -2,6 +2,7 @@ import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {Link, useLoaderData, type MetaFunction} from '@remix-run/react';
 import {getPaginationVariables} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
+import HeroSection from '~/components/sections/HeroSection';
 
 export const meta: MetaFunction = () => {
   return [{title: `Hydrogen | Blogs`}];
@@ -51,6 +52,11 @@ export default function Blogs() {
   const {blogs} = useLoaderData<typeof loader>();
 
   return (
+    <div>
+      <HeroSection
+        heading="Blogs"
+        backgroundImage="/Images/Blog_Hero_Img.webp"
+      />
     <div className="blogs">
       <h1>Blogs</h1>
       <div className="blogs-grid">
@@ -67,6 +73,7 @@ export default function Blogs() {
           )}
         </PaginatedResourceSection>
       </div>
+    </div>
     </div>
   );
 }

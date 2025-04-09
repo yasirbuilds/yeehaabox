@@ -6,6 +6,17 @@ import type {
   FeaturedCollectionFragment,
   RecommendedProductsQuery,
 } from 'storefrontapi.generated';
+//
+import HomeHeroSection from '~/components/sections/HomeHeroSection';
+import BrandSection from '~/components/sections/BrandSection';
+import FeaturedCategoriesSection from '~/components/sections/FeaturedCategoriesSection';
+import AboutSection from '~/components/sections/AboutSection';
+import TextImageSection from '~/components/sections/TextImageSection';
+import OurProductsSection from '~/components/sections/OurProductsSection';
+import DiscountSection from '~/components/sections/DiscountSection';
+import FeaturedProductSection from '~/components/sections/FeaturedProductSection';
+import RecentBlogSection from '~/components/sections/RecentBlogSection';
+import TestimonialsSection from '~/components/sections/TestimonialSection';
 
 export const meta: MetaFunction = () => {
   return [{title: 'Hydrogen | Home'}];
@@ -59,8 +70,18 @@ export default function Homepage() {
   const data = useLoaderData<typeof loader>();
   return (
     <div className="home">
-      <FeaturedCollection collection={data.featuredCollection} />
-      <RecommendedProducts products={data.recommendedProducts} />
+      {/* <FeaturedCollection collection={data.featuredCollection} />
+      <RecommendedProducts products={data.recommendedProducts} /> */}
+      <HomeHeroSection />
+      <BrandSection />
+      <FeaturedCategoriesSection />
+      <AboutSection />
+      <TextImageSection />
+      <OurProductsSection />
+      <DiscountSection />
+      <FeaturedProductSection />
+      <RecentBlogSection />
+      <TestimonialsSection />
     </div>
   );
 }

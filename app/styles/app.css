@@ -508,3 +508,77 @@ button.reset:hover:not(:has(> *)) {
 .account-logout {
   display: inline-block;
 }
+
+/*  */
+
+.logo-width {
+  width: 160px !important;
+}
+
+@media (max-width: 768px) {
+  .logo-width {
+    width: 100px !important;
+  }
+}
+
+/*  */
+
+@font-face {
+  font-family: 'Oswald';
+  src: url('/Fonts/Oswald-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+body {
+  font-family: 'Oswald', sans-serif !important;
+}
+
+@font-face {
+  font-family: 'Oswald';
+  src: url('/Fonts/Oswald-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+.oswald-bold {
+  font-family: 'Oswald', sans-serif !important;
+}
+
+@font-face {
+  font-family: 'DMSans';
+  src: url('/Fonts/DMSans-Regular.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+p {
+  font-family: 'DMSans', sans-serif !important;
+}
+
+/*  */
+
+.shadow-all {
+  box-shadow:
+    0px 4px 6px rgba(76, 76, 76, 0.05),
+    0px -4px 6px rgba(76, 76, 76, 0.05),
+    4px 0px 6px rgba(76, 76, 76, 0.05),
+    -4px 0px 6px rgba(76, 76, 76, 0.05);
+}
+
+/*  */
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--duration, 20s) linear infinite;
+}
+
+/*  */

@@ -1,5 +1,5 @@
-import {Suspense} from 'react';
-import {Await, NavLink, useAsyncValue} from '@remix-run/react';
+import {Suspense, useState} from 'react';
+import {Await, Link, NavLink, useAsyncValue} from '@remix-run/react';
 import {
   type CartViewPayload,
   useAnalytics,
@@ -7,6 +7,9 @@ import {
 } from '@shopify/hydrogen';
 import type {HeaderQuery, CartApiQueryFragment} from 'storefrontapi.generated';
 import {useAside} from '~/components/Aside';
+import {Logo} from './global/logo';
+import {Image} from '@shopify/hydrogen';
+import {HEADER} from 'utils/data/header';
 
 interface HeaderProps {
   header: HeaderQuery;
@@ -24,18 +27,70 @@ export function Header({
   publicStoreDomain,
 }: HeaderProps) {
   const {shop, menu} = header;
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false); // State for sidebar visibility
+
+  // Toggle sidebar
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+
   return (
-    <header className="header">
-      <NavLink prefetch="intent" to="/" style={activeLinkStyle} end>
-        <strong>{shop.name}</strong>
-      </NavLink>
-      <HeaderMenu
-        menu={menu}
-        viewport="desktop"
-        primaryDomainUrl={header.shop.primaryDomain.url}
-        publicStoreDomain={publicStoreDomain}
-      />
-      <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
+    <header className="grid grid-cols-3 items-center md:py-4 py-3 md:mx-16 mx-4 absolute z-10 top-12 right-0 left-0">
+      {/* Desktop Menu */}
+      <div className="md:flex items-center gap-5 hidden">
+        {HEADER.Menus.map((menu, index) => (
+          <div key={index} className="uppercase">
+            <Link to={menu.url}>
+              <p className="text-white">{menu.name}</p>
+            </Link>
+          </div>
+        ))}
+      </div>
+
+      {/* Mobile Menu Icon */}
+      <div className="md:hidden col-start-1">
+        <button onClick={toggleSidebar}>
+          <h3 className="text-white text-xl">☰</h3>
+        </button>
+      </div>
+
+      {/* Logo */}
+      <div className="justify-self-center col-start-2">
+        <Logo />
+      </div>
+
+      {/* Header CTAs (Cart, Search, Login) */}
+      <div className="justify-self-end col-start-3">
+        <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
+      </div>
+
+      {/* Mobile Sidebar */}
+      <div
+        className={`fixed inset-y-0 left-0 w-64 bg-white z-50 transform transition-transform duration-300 ease-in-out ${
+          isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div className="p-5">
+          <button onClick={toggleSidebar} className="mb-5">
+            ✕
+          </button>
+          <div className="flex flex-col space-y-4">
+            {HEADER.Menus.map((menu, index) => (
+              <Link key={index} to={menu.url} onClick={toggleSidebar}>
+                <p>{menu.name}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Overlay */}
+      {isSidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/80 bg-opacity-50 z-40"
+          onClick={toggleSidebar}
+        ></div>
+      )}
     </header>
   );
 }
@@ -101,16 +156,21 @@ function HeaderCtas({
 }: Pick<HeaderProps, 'isLoggedIn' | 'cart'>) {
   return (
     <nav className="header-ctas" role="navigation">
-      <HeaderMenuMobileToggle />
-      <NavLink prefetch="intent" to="/account" style={activeLinkStyle}>
+      {/* <HeaderMenuMobileToggle /> */}
+      <CartToggle cart={cart} />
+      <SearchToggle />
+      {/* <NavLink
+        prefetch="intent"
+        to="/account"
+        style={activeLinkStyle}
+        className="underline hidden md:block"
+      >
         <Suspense fallback="Sign in">
-          <Await resolve={isLoggedIn} errorElement="Sign in">
-            {(isLoggedIn) => (isLoggedIn ? 'Account' : 'Sign in')}
+          <Await resolve={isLoggedIn} errorElement="Login">
+            {(isLoggedIn) => (isLoggedIn ? 'Account' : 'Login')}
           </Await>
         </Suspense>
-      </NavLink>
-      <SearchToggle />
-      <CartToggle cart={cart} />
+      </NavLink> */}
     </nav>
   );
 }
@@ -130,8 +190,8 @@ function HeaderMenuMobileToggle() {
 function SearchToggle() {
   const {open} = useAside();
   return (
-    <button className="reset" onClick={() => open('search')}>
-      Search
+    <button className="reset cursor-pointer" onClick={() => open('search')}>
+      <Image src="/Images/Search.svg" alt="Cart Icon" width={20} height={20} />
     </button>
   );
 }
@@ -143,6 +203,7 @@ function CartBadge({count}: {count: number | null}) {
   return (
     <a
       href="/cart"
+      className="relative md:mr-3"
       onClick={(e) => {
         e.preventDefault();
         open('cart');
@@ -154,7 +215,10 @@ function CartBadge({count}: {count: number | null}) {
         } as CartViewPayload);
       }}
     >
-      Cart {count === null ? <span>&nbsp;</span> : count}
+      <Image src="/Images/Cart.svg" alt="Cart Icon" width={20} height={20} />{' '}
+      <div className="absolute -bottom-1 -right-[2px] text-[10px] bg-[#D7362A] text-white rounded-full w-3 h-3 flex items-center justify-center">
+        {count === null ? <span>&nbsp;</span> : count}
+      </div>
     </a>
   );
 }
