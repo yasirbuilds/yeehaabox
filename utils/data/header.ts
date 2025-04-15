@@ -3,7 +3,7 @@ export const HEADER = {
     {name: 'Home', url: '/'},
     {name: 'About', url: '/about'},
     {name: 'Shop', url: '/shop'},
-    {name: 'blog', url: '/blog'},
+    {name: 'blogs', url: '/blogs'},
     {name: 'Contact us', url: '/contact'},
   ],
 };

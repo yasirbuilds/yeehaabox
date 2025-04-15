@@ -1,17 +1,34 @@
+import {Link} from '@remix-run/react';
 import {Image} from '@shopify/hydrogen';
 
-const DummyData = [
-  {image: '/Images/Category_Dummy_Img.png', title: 'Equipment'},
-  {image: '/Images/Category_Dummy_Img.png', title: 'Equipment'},
-  {image: '/Images/Category_Dummy_Img.png', title: 'Equipment'},
-  {image: '/Images/Category_Dummy_Img.png', title: 'Equipment'},
-];
+interface Collection {
+  id: string;
+  title: string;
+  handle: string;
+  image?: {
+    url: string;
+    altText?: string;
+  };
+}
 
-const FeaturedCategoriesSection = () => {
+interface ShopCategorySectionProps {
+  data: {
+    node: Collection;
+  }[];
+}
+
+const FeaturedCategoriesSection: React.FC<ShopCategorySectionProps> = ({
+  data,
+}) => {
+  const collections = data
+    ?.map(({node}) => node)
+    ?.filter((collection) => collection.handle !== 'frontpage');
   return (
     <section className="py-12 px-4 md:px-16">
       <div className="flex md:justify-between justify-center items-center">
-        <h2 className="md:text-[42px] text-4xl uppercase">Featured categories</h2>
+        <h2 className="md:text-[42px] text-4xl uppercase">
+          Featured categories
+        </h2>
         <div className="md:flex items-center gap-2 hidden">
           <h3 className="md:text-lg uppercase">Explore Collections</h3>
           <Image
@@ -23,25 +40,28 @@ const FeaturedCategoriesSection = () => {
         </div>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 md:gap-5 gap-3 mt-7">
-        {DummyData.map((item, index) => (
-          <div
+        {collections.map((item, index) => (
+          <Link
+            to={`collections?collection=${item.handle}`}
             key={index}
-            className="md:h-[370px] h-[160px] flex items-end md:p-6 p-3 bg-cover bg-center text-white"
-            style={{backgroundImage: `url(${item.image})`}}
+            className="md:h-[370px] h-[160px] flex items-end md:p-6 p-3 bg-cover bg-center"
+            style={{backgroundImage: `url(${item.image?.url})`}}
           >
-            <h3 className="md:text-2xl text-lg uppercase">{item.title}</h3>
-          </div>
+            <h3 className="md:text-2xl text-lg uppercase text-white">
+              {item.title}
+            </h3>
+          </Link>
         ))}
       </div>
       <div className="flex justify-center items-center gap-2 md:hidden mt-6">
-          <h3 className="md:text-lg uppercase">Explore Collections</h3>
-          <Image
-            src="/Images/Right_Arrow_Black.svg"
-            alt="Right_Arrow"
-            width={19}
-            height={20}
-          />
-        </div>
+        <h3 className="md:text-lg uppercase">Explore Collections</h3>
+        <Image
+          src="/Images/Right_Arrow_Black.svg"
+          alt="Right_Arrow"
+          width={19}
+          height={20}
+        />
+      </div>
     </section>
   );
 };

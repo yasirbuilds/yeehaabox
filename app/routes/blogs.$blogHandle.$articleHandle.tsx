@@ -1,9 +1,9 @@
-import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
-import {Image} from '@shopify/hydrogen';
+import HeroSection from '~/components/sections/HeroSection';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [{title: `Hydrogen | ${data?.article.title ?? ''} article`}];
+  return [{title: `Sahavita | ${data?.article.title ?? ''} article`}];
 };
 
 export async function loader(args: LoaderFunctionArgs) {
@@ -13,7 +13,7 @@ export async function loader(args: LoaderFunctionArgs) {
   // Await the critical data required to render initial state of the page
   const criticalData = await loadCriticalData(args);
 
-  return {...deferredData, ...criticalData};
+  return defer({...deferredData, ...criticalData});
 }
 
 /**
@@ -63,19 +63,30 @@ export default function Article() {
   }).format(new Date(article.publishedAt));
 
   return (
-    <div className="article">
-      <h1>
-        {title}
-        <div>
-          {publishedDate} &middot; {author?.name}
-        </div>
-      </h1>
+    <div>
+      <HeroSection imageData={image} />
 
-      {image && <Image data={image} sizes="90vw" loading="eager" />}
-      <div
-        dangerouslySetInnerHTML={{__html: contentHtml}}
-        className="article"
-      />
+      <div className="relative bottom-32 bg-white md:w-7/12 w-11/12 mx-auto flex flex-col items-center md:py-6 py-4 px-4">
+        <div className="flex gap-2 mt-4 flex-wrap justify-center mb-4">
+          {article.tags.map((tag: string) => (
+            <span
+              key={tag}
+              className="text-sm text-white bg-[#FD6E0E] px-4 py-1"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+        <h1 className="font-bold md:text-5xl text-center text-2xl uppercase">{title}</h1>
+
+        <h4 className="mt-5">
+          {author?.name} &middot;{' '}
+          <span className="text-[#8B8686]">{publishedDate}</span>
+        </h4>
+      </div>
+      <div className="px-4 md:px-16 relative -top-40">
+        <div dangerouslySetInnerHTML={{__html: contentHtml}} className="blog" />
+      </div>
     </div>
   );
 }
@@ -93,6 +104,7 @@ const ARTICLE_QUERY = `#graphql
         title
         contentHtml
         publishedAt
+        tags
         author: authorV2 {
           name
         }

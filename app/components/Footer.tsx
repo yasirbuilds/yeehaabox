@@ -24,7 +24,7 @@ export function Footer() {
                 <h3 className="text-lg font-semibold uppercase">
                   {item.title}
                 </h3>
-                <p>{item.shortDesc}</p>
+                <p className='text-white/80'>{item.shortDesc}</p>
               </div>
             </div>
           ))}

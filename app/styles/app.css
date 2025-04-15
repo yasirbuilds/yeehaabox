@@ -18,7 +18,7 @@ img {
 * --------------------------------------------------
 */
 .link:hover {
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -298,6 +298,7 @@ button.reset:hover:not(:has(> *)) {
 
 .predictive-search-result h5 {
   text-transform: uppercase;
+  margin: 20px 0;
 }
 
 .predictive-search-result-item {
@@ -499,6 +500,46 @@ button.reset:hover:not(:has(> *)) {
   width: 100%;
 }
 
+/*  */
+
+.blog p {
+  margin-top: 20px;
+  color: #6b6b6b;
+}
+
+.blog img {
+  height: 80vh;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  margin: 40px 0px;
+}
+
+@media (max-width: 768px) {
+  .blog img {
+    height: 30vh;
+  }
+  .blog h2 {
+    font-size: 30px !important;
+    line-height: 1.2 !important;
+  }
+}
+
+.blog h2 {
+  margin-top: 25px;
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin-top: 40px;
+}
+
+.blog h3 {
+  margin-top: 28px;
+  font-weight: 600;
+  font-size: 25px;
+}
+
 /*
 * --------------------------------------------------
 * routes/account
@@ -507,6 +548,22 @@ button.reset:hover:not(:has(> *)) {
 
 .account-logout {
   display: inline-block;
+}
+
+/*  */
+
+*::-webkit-scrollbar {
+  width: 10px;
+}
+.no-scrollbar *::-webkit-scrollbar {
+  display: none;
+}
+*::-webkit-scrollbar-track {
+  background: #00000000;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #fd6e0e;
 }
 
 /*  */
@@ -552,7 +609,8 @@ body {
   font-style: normal;
 }
 
-p {
+p,
+input {
   font-family: 'DMSans', sans-serif !important;
 }
 

@@ -35,7 +35,7 @@ export function Header({
   };
 
   return (
-    <header className="grid grid-cols-3 items-center md:py-4 py-3 md:mx-16 mx-4 absolute z-10 top-12 right-0 left-0">
+    <header className="grid grid-cols-3 items-center md:py-4 py-3 md:mx-16 mx-4 absolute z- top-12 right-0 left-0">
       {/* Desktop Menu */}
       <div className="md:flex items-center gap-5 hidden">
         {HEADER.Menus.map((menu, index) => (
@@ -71,9 +71,14 @@ export function Header({
         }`}
       >
         <div className="p-5">
-          <button onClick={toggleSidebar} className="mb-5">
-            ✕
-          </button>
+          <div className="flex justify-between items-center mb-6">
+            <div className='w-[80px]'>
+            <Logo />
+            </div>
+            <button onClick={toggleSidebar} className="mb-5">
+              ✕
+            </button>
+          </div>
           <div className="flex flex-col space-y-4">
             {HEADER.Menus.map((menu, index) => (
               <Link key={index} to={menu.url} onClick={toggleSidebar}>
