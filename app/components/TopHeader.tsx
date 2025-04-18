@@ -11,9 +11,9 @@ export const TopHeader = () => {
   return (
     <Marquee>
       {promotionalTexts.map((text, index) => (
-        <div key={index} className="inline-block px-4 text-sm font-medium">
+        <p key={index} className="inline-block px-4 text-sm font-medium">
           {text}
-        </div>
+        </p>
       ))}
     </Marquee>
   );

@@ -27,7 +27,7 @@ const AboutSection = ({
             {ABOUT_SECTION.description}
           </p>
           {showButton && (
-            <Link to="">
+            <Link to="/about">
               <button className="uppercase bg-[#FD6E0E] text-white md:py-3 py-2 text-sm md:text-base md:w-[180px] w-[160px] cursor-pointer">
                 {ABOUT_SECTION.buttonText}
               </button>

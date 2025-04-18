@@ -18,7 +18,7 @@ img {
 * --------------------------------------------------
 */
 .link:hover {
-  text-decoration: underline;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -27,16 +27,31 @@ img {
 * components/Aside
 * --------------------------------------------------
 */
-aside {
-  background: var(--color-light);
-  box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
-  height: 100vh;
-  max-width: var(--aside-width);
-  min-width: var(--aside-width);
-  position: fixed;
-  right: calc(-1 * var(--aside-width));
-  top: 0;
-  transition: transform 200ms ease-in-out;
+@media only screen and (min-width: 41em) {
+  aside {
+    background: var(--color-light);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+    height: 100vh;
+    max-width: var(--aside-width);
+    min-width: var(--aside-width);
+    position: fixed;
+    right: calc(-1 * var(--aside-width));
+    top: 0;
+    transition: transform 200ms ease-in-out;
+  }
+}
+
+@media only screen and (max-width: 40em) {
+  aside {
+    background: var(--color-light);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+    height: 100vh;
+    position: fixed;
+    right: calc(-1 * var(--aside-width));
+    top: 0;
+    transition: transform 200ms ease-in-out;
+    width: 100%;
+  }
 }
 
 aside header {
@@ -253,13 +268,27 @@ button.reset:hover:not(:has(> *)) {
   position: relative;
 }
 
-.cart-summary-aside {
-  background: white;
-  border-top: 1px solid var(--color-dark);
-  bottom: 0;
-  padding-top: 0.75rem;
-  position: absolute;
-  width: calc(var(--aside-width) - 40px);
+@media only screen and (min-width: 41em) {
+  .cart-summary-aside {
+    background: white;
+    border-top: 1px solid var(--color-dark);
+    bottom: 0;
+    padding-top: 0.75rem;
+    position: absolute;
+    width: calc(var(--aside-width) - 40px);
+  }
+}
+
+@media only screen and (max-width: 40em) {
+  .cart-summary-aside {
+    background: white;
+    border-top: 1px solid var(--color-dark);
+    bottom: 0;
+    padding-top: 0.75rem;
+    position: absolute;
+    width: 92%;
+    margin: 0 auto;
+  }
 }
 
 .cart-line-quantity {
@@ -298,6 +327,7 @@ button.reset:hover:not(:has(> *)) {
 
 .predictive-search-result h5 {
   text-transform: uppercase;
+  margin: 20px 0;
 }
 
 .predictive-search-result-item {
@@ -499,6 +529,46 @@ button.reset:hover:not(:has(> *)) {
   width: 100%;
 }
 
+/*  */
+
+.blog p {
+  margin-top: 20px;
+  color: #6b6b6b;
+}
+
+.blog img {
+  height: 80vh;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  margin: 40px 0px;
+}
+
+@media (max-width: 768px) {
+  .blog img {
+    height: 30vh;
+  }
+  .blog h2 {
+    font-size: 30px !important;
+    line-height: 1.2 !important;
+  }
+}
+
+.blog h2 {
+  margin-top: 25px;
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin-top: 40px;
+}
+
+.blog h3 {
+  margin-top: 28px;
+  font-weight: 600;
+  font-size: 25px;
+}
+
 /*
 * --------------------------------------------------
 * routes/account
@@ -507,6 +577,22 @@ button.reset:hover:not(:has(> *)) {
 
 .account-logout {
   display: inline-block;
+}
+
+/*  */
+
+*::-webkit-scrollbar {
+  width: 10px;
+}
+.no-scrollbar *::-webkit-scrollbar {
+  display: none;
+}
+*::-webkit-scrollbar-track {
+  background: #00000000;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #fd6e0e;
 }
 
 /*  */
@@ -552,7 +638,9 @@ body {
   font-style: normal;
 }
 
-p {
+p,
+input,
+.DMSans {
   font-family: 'DMSans', sans-serif !important;
 }
 
@@ -579,6 +667,56 @@ p {
 
 .animate-marquee {
   animation: marquee var(--duration, 20s) linear infinite;
+}
+
+/*  */
+
+@keyframes slideDown {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.accordion-content[data-state='open'] {
+  animation: slideDown 300ms ease-out;
+}
+
+.accordion-content[data-state='closed'] {
+  animation: slideUp 300ms ease-out;
+}
+
+.accordion-trigger[data-state='open'] .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+/*  */
+
+.prod-desc h4 {
+  font-weight: 800;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  color: #000;
+  font-size: 18px;
+}
+
+.prod-desc p {
+  margin-top: 10px;
 }
 
 /*  */

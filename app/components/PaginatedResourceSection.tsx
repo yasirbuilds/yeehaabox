@@ -9,7 +9,15 @@ export function PaginatedResourceSection<NodesType>({
   children,
   resourcesClassName,
 }: {
-  connection: React.ComponentProps<typeof Pagination<NodesType>>['connection'];
+  connection: {
+    nodes: NodesType[];
+    pageInfo: {
+      hasNextPage: boolean;
+      hasPreviousPage: boolean;
+      startCursor?: string;
+      endCursor?: string;
+    };
+  };
   children: React.FunctionComponent<{node: NodesType; index: number}>;
   resourcesClassName?: string;
 }) {
@@ -21,18 +29,20 @@ export function PaginatedResourceSection<NodesType>({
         );
 
         return (
-          <div>
-            <PreviousLink>
-              {isLoading ? 'Loading...' : <span>↑ Load previous</span>}
-            </PreviousLink>
-            {resourcesClassName ? (
-              <div className={resourcesClassName}>{resourcesMarkup}</div>
-            ) : (
-              resourcesMarkup
-            )}
-            <NextLink>
-              {isLoading ? 'Loading...' : <span>Load more ↓</span>}
-            </NextLink>
+          <div className="flex flex-col items-center gap-8">
+            <div className={resourcesClassName}>{resourcesMarkup}</div>
+            <div className="flex gap-4 justify-center">
+              {/* {connection.pageInfo.hasPreviousPage && (
+                <PreviousLink className="px-6 py-3 border hover:bg-gray-100">
+                  {isLoading ? 'Loading...' : <span>Previous</span>}
+                </PreviousLink>
+              )} */}
+              {connection.pageInfo.hasNextPage && (
+                <NextLink className="px-6 py-3 border hover:bg-gray-100">
+                  {isLoading ? 'Loading...' : <span>Load more</span>}
+                </NextLink>
+              )}
+            </div>
           </div>
         );
       }}

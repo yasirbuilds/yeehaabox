@@ -1,9 +1,6 @@
 import {Await, Link} from '@remix-run/react';
 import {Suspense, useId} from 'react';
-import type {
-  CartApiQueryFragment,
-  HeaderQuery,
-} from 'storefrontapi.generated';
+import type {CartApiQueryFragment, HeaderQuery} from 'storefrontapi.generated';
 import {Aside} from '~/components/Aside';
 import {Footer} from '~/components/Footer';
 import {Header, HeaderMenu} from '~/components/Header';
@@ -13,7 +10,9 @@ import {
   SearchFormPredictive,
 } from '~/components/SearchFormPredictive';
 import {SearchResultsPredictive} from '~/components/SearchResultsPredictive';
-import { TopHeader } from './TopHeader';
+import {TopHeader} from './TopHeader';
+import {ScrollProvider} from '~/context/ScrollContext';
+import {Image} from '@shopify/hydrogen';
 
 interface PageLayoutProps {
   cart: Promise<CartApiQueryFragment | null>;
@@ -44,7 +43,7 @@ export function PageLayout({
           publicStoreDomain={publicStoreDomain}
         />
       )}
-        <main className="!m-0">{children}</main>
+      <ScrollProvider>{children}</ScrollProvider>
       <Footer />
     </Aside.Provider>
   );
@@ -73,17 +72,27 @@ function SearchAside() {
         <SearchFormPredictive>
           {({fetchResults, goToSearch, inputRef}) => (
             <>
-              <input
-                name="q"
-                onChange={fetchResults}
-                onFocus={fetchResults}
-                placeholder="Search"
-                ref={inputRef}
-                type="search"
-                list={queriesDatalistId}
-              />
-              &nbsp;
-              <button onClick={goToSearch}>Search</button>
+              <div className="relative w-full">
+                <input
+                  name="q"
+                  onChange={fetchResults}
+                  onFocus={fetchResults}
+                  placeholder="Search"
+                  ref={inputRef}
+                  type="search"
+                  list={queriesDatalistId}
+                  className="rounded-md border border-gray-400 pl-3 pr-12 py-1 w-full outline-none"
+                />
+                <button onClick={goToSearch} className="absolute right-3 top-2">
+                  {' '}
+                  <Image
+                    src="/Images/Search.png"
+                    alt="Cart Icon"
+                    width={15}
+                    height={15}
+                  />
+                </button>
+              </div>
             </>
           )}
         </SearchFormPredictive>
@@ -126,17 +135,18 @@ function SearchAside() {
                   closeSearch={closeSearch}
                   term={term}
                 />
-                {term.current && total ? (
+                {/* {term.current && total ? (
                   <Link
                     onClick={closeSearch}
                     to={`${SEARCH_ENDPOINT}?q=${term.current}`}
+                    className='bg-[#233059]'
                   >
                     <p>
                       View all results for <q>{term.current}</q>
                       &nbsp; →
                     </p>
                   </Link>
-                ) : null}
+                ) : null} */}
               </>
             );
           }}
