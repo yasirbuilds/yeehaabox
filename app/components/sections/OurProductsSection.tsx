@@ -12,7 +12,10 @@ interface ProductNode {
     url: string;
     altText?: string;
   };
-  priceRange: any;
+  priceRange: {
+    minVariantPrice: any;
+    maxVariantPrice: any;
+  };
   variants: {
     nodes: Array<{
       availableForSale: boolean;
@@ -55,11 +58,11 @@ const OurProductsSection: React.FC<OurProductsSectionProps> = ({data}) => {
               className="embla__slide flex-grow-0 flex-shrink-0 basis-[calc(100%/1.5)] md:basis-[calc(100%/4)] last:pr-5"
             >
               <div className="h-full flex flex-col">
-                <div className="p-4 border border-[#DEDEDE] flex-1 flex items-center relative">
+                <div className="border border-[#DEDEDE] flex items-center relative md:h-[370px] h-[250px]">
                   <Image
                     src={item.node.featuredImage.url}
                     alt={item.node.title}
-                    className="object-cover w-full h-auto max-h-[370px]"
+                    className="object-contain w-full h-full"
                   />
                   {!item.node.variants.nodes[0]?.availableForSale && (
                     <div className="absolute top-2 right-0 bg-[#FD6E0E] flex justify-center items-center w-fit text-white text-sm px-3">
@@ -75,6 +78,7 @@ const OurProductsSection: React.FC<OurProductsSectionProps> = ({data}) => {
                   <p className="text-[#7F7979]">
                     <ProductPrice
                       price={item.node.priceRange.minVariantPrice}
+                      compareAtPrice={item.node.priceRange.maxVariantPrice}
                     />
                   </p>
                 </div>

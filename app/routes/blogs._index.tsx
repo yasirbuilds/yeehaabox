@@ -6,9 +6,8 @@ import HeroSection from '~/components/sections/HeroSection';
 import {Image} from '@shopify/hydrogen';
 
 export const meta: MetaFunction = () => {
-  return [{title: `Hydrogen | Blogs`}];
+  return [{title: `YeehaBox | Blogs`}];
 };
-
 export async function loader(args: LoaderFunctionArgs) {
   // Start fetching non-critical data without blocking time to first byte
   const deferredData = loadDeferredData(args);
@@ -59,49 +58,51 @@ export default function Blogs() {
         backgroundImage="/Images/Blog_Hero_Img.webp"
       />
       <div className="md:py-20 py-10 px-4 md:px-16">
-        {blogs.nodes.map((blog: any) => (
-          <div key={blog.handle} className="">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {blog.articles.nodes.map((article: any) => {
-                const publishedDate = new Intl.DateTimeFormat('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                }).format(new Date(article.publishedAt));
+        <PaginatedResourceSection connection={blogs}>
+          {({node: blog}) => (
+            <div key={blog.handle} className="">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {blog.articles.nodes.map((article: any) => {
+                  const publishedDate = new Intl.DateTimeFormat('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                  }).format(new Date(article.publishedAt));
 
-                return (
-                  <Link
-                    key={article.handle}
-                    prefetch="intent"
-                    to={`/blogs/${blog.handle}/${article.handle}`}
-                    className="group block overflow-hidden duration-300"
-                  >
-                    {article.image && (
-                      <div className="flex-1 flex items-center h-[320px]">
-                        <Image
-                          src={article.image.url}
-                          alt={article.image.altText || article.title}
-                          className="object-cover w-full h-full"
-                        />
+                  return (
+                    <Link
+                      key={article.handle}
+                      prefetch="intent"
+                      to={`/blogs/${blog.handle}/${article.handle}`}
+                      className="group block overflow-hidden duration-300"
+                    >
+                      {article.image && (
+                        <div className="flex-1 flex items-center h-[320px]">
+                          <Image
+                            src={article.image.url}
+                            alt={article.image.altText || article.title}
+                            className="object-cover w-full h-full"
+                          />
+                        </div>
+                      )}
+                      <div className="mt-3">
+                        <div className="text-sm flex items-center gap-5 mb-1">
+                          <h4 className="font-semibold text-[#171414] uppercase">
+                            {article.tags?.[0] || 'blog'}
+                          </h4>
+                          <div className="text-[#7F7979]">{publishedDate}</div>
+                        </div>
+                        <h3 className="mt-2 font-semibold text-lg transition-colors duration-300 uppercase">
+                          {article.title}
+                        </h3>
                       </div>
-                    )}
-                    <div className="mt-3">
-                      <div className="text-sm flex items-center gap-5 mb-1">
-                        <h4 className="font-semibold text-[#171414] uppercase">
-                          blogs
-                        </h4>
-                        <div className="text-[#7F7979]">{publishedDate}</div>
-                      </div>
-                      <h3 className="mt-2 font-semibold text-lg transition-colors duration-300 uppercase">
-                        {article.title}
-                      </h3>
-                    </div>
-                  </Link>
-                );
-              })}
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        ))}
+          )}
+        </PaginatedResourceSection>
       </div>
     </div>
   );
@@ -139,6 +140,7 @@ const BLOGS_QUERY = `#graphql
             contentHtml
             excerpt
             publishedAt
+            tags
             author: authorV2 {
               name
             }

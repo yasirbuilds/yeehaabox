@@ -27,16 +27,31 @@ img {
 * components/Aside
 * --------------------------------------------------
 */
-aside {
-  background: var(--color-light);
-  box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
-  height: 100vh;
-  max-width: var(--aside-width);
-  min-width: var(--aside-width);
-  position: fixed;
-  right: calc(-1 * var(--aside-width));
-  top: 0;
-  transition: transform 200ms ease-in-out;
+@media only screen and (min-width: 41em) {
+  aside {
+    background: var(--color-light);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+    height: 100vh;
+    max-width: var(--aside-width);
+    min-width: var(--aside-width);
+    position: fixed;
+    right: calc(-1 * var(--aside-width));
+    top: 0;
+    transition: transform 200ms ease-in-out;
+  }
+}
+
+@media only screen and (max-width: 40em) {
+  aside {
+    background: var(--color-light);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+    height: 100vh;
+    position: fixed;
+    right: calc(-1 * var(--aside-width));
+    top: 0;
+    transition: transform 200ms ease-in-out;
+    width: 100%;
+  }
 }
 
 aside header {
@@ -253,13 +268,27 @@ button.reset:hover:not(:has(> *)) {
   position: relative;
 }
 
-.cart-summary-aside {
-  background: white;
-  border-top: 1px solid var(--color-dark);
-  bottom: 0;
-  padding-top: 0.75rem;
-  position: absolute;
-  width: calc(var(--aside-width) - 40px);
+@media only screen and (min-width: 41em) {
+  .cart-summary-aside {
+    background: white;
+    border-top: 1px solid var(--color-dark);
+    bottom: 0;
+    padding-top: 0.75rem;
+    position: absolute;
+    width: calc(var(--aside-width) - 40px);
+  }
+}
+
+@media only screen and (max-width: 40em) {
+  .cart-summary-aside {
+    background: white;
+    border-top: 1px solid var(--color-dark);
+    bottom: 0;
+    padding-top: 0.75rem;
+    position: absolute;
+    width: 92%;
+    margin: 0 auto;
+  }
 }
 
 .cart-line-quantity {
@@ -610,7 +639,8 @@ body {
 }
 
 p,
-input {
+input,
+.DMSans {
   font-family: 'DMSans', sans-serif !important;
 }
 
@@ -637,6 +667,56 @@ input {
 
 .animate-marquee {
   animation: marquee var(--duration, 20s) linear infinite;
+}
+
+/*  */
+
+@keyframes slideDown {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.accordion-content[data-state='open'] {
+  animation: slideDown 300ms ease-out;
+}
+
+.accordion-content[data-state='closed'] {
+  animation: slideUp 300ms ease-out;
+}
+
+.accordion-trigger[data-state='open'] .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+/*  */
+
+.prod-desc h4 {
+  font-weight: 800;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  color: #000;
+  font-size: 18px;
+}
+
+.prod-desc p {
+  margin-top: 10px;
 }
 
 /*  */

@@ -30,7 +30,7 @@ const FeaturedCategoriesSection: React.FC<ShopCategorySectionProps> = ({
           Featured categories
         </h2>
         <div className="md:flex items-center gap-2 hidden">
-          <h3 className="md:text-lg uppercase">Explore Collections</h3>
+          <Link to="/collections" className="md:text-lg uppercase">Explore Collections</Link>
           <Image
             src="/Images/Right_Arrow_Black.svg"
             alt="Right_Arrow"
@@ -42,7 +42,7 @@ const FeaturedCategoriesSection: React.FC<ShopCategorySectionProps> = ({
       <div className="grid grid-cols-2 md:grid-cols-4 md:gap-5 gap-3 mt-7">
         {collections.map((item, index) => (
           <Link
-            to={`collections?collection=${item.handle}`}
+            to={`collections/${item.handle}`}
             key={index}
             className="md:h-[370px] h-[160px] flex items-end md:p-6 p-3 bg-cover bg-center"
             style={{backgroundImage: `url(${item.image?.url})`}}
@@ -54,7 +54,7 @@ const FeaturedCategoriesSection: React.FC<ShopCategorySectionProps> = ({
         ))}
       </div>
       <div className="flex justify-center items-center gap-2 md:hidden mt-6">
-        <h3 className="md:text-lg uppercase">Explore Collections</h3>
+        <Link to="/collections" className="md:text-lg uppercase">Explore Collections</Link>
         <Image
           src="/Images/Right_Arrow_Black.svg"
           alt="Right_Arrow"

@@ -1,8 +1,13 @@
-import {useLoaderData, Link} from '@remix-run/react';
+import {useLoaderData, Link, MetaFunction} from '@remix-run/react';
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {getPaginationVariables, Image} from '@shopify/hydrogen';
 import type {CollectionFragment} from 'storefrontapi.generated';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
+import HeroSection from '~/components/sections/HeroSection';
+
+export const meta: MetaFunction = () => {
+  return [{title: 'YeehaBox | Collections'}];
+};
 
 export async function loader(args: LoaderFunctionArgs) {
   // Start fetching non-critical data without blocking time to first byte
@@ -20,7 +25,7 @@ export async function loader(args: LoaderFunctionArgs) {
  */
 async function loadCriticalData({context, request}: LoaderFunctionArgs) {
   const paginationVariables = getPaginationVariables(request, {
-    pageBy: 4,
+    pageBy: 8,
   });
 
   const [{collections}] = await Promise.all([
@@ -46,21 +51,25 @@ export default function Collections() {
   const {collections} = useLoaderData<typeof loader>();
 
   return (
-    <div className="collections">
-      <h1>Collections</h1>
-      <PaginatedResourceSection
-        connection={collections}
-        resourcesClassName="collections-grid"
-      >
-        {({node: collection, index}) => (
-          <CollectionItem
-            key={collection.id}
-            collection={collection}
-            index={index}
-          />
-        )}
-      </PaginatedResourceSection>
-    </div>
+    <>
+      <HeroSection heading="Our Shop" backgroundImage="/Images/Prod_Img.webp" />
+      <div className="py-12 px-4 md:px-16">
+        <div className="collections">
+          <PaginatedResourceSection
+            connection={collections}
+            resourcesClassName="collections-gri grid xl:grid-cols-4 gap-4"
+          >
+            {({node: collection, index}) => (
+              <CollectionItem
+                key={collection.id}
+                collection={collection}
+                index={index}
+              />
+            )}
+          </PaginatedResourceSection>
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -73,7 +82,7 @@ function CollectionItem({
 }) {
   return (
     <Link
-      className="collection-item"
+      className="collection-item mb-6"
       key={collection.id}
       to={`/collections/${collection.handle}`}
       prefetch="intent"
@@ -87,7 +96,7 @@ function CollectionItem({
           sizes="(min-width: 45em) 400px, 100vw"
         />
       )}
-      <h5>{collection.title}</h5>
+      <h5 className='text-2xl mt-3 text-center uppercase'>{collection.title}</h5>
     </Link>
   );
 }

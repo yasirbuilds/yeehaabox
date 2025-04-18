@@ -1,5 +1,5 @@
 export const ALL_COLLECTIONS_QUERY = `#graphql
-  query GetAllCollections {
+  query GetCollections {
     collections(first: 5) {
       edges {
         node {
@@ -26,18 +26,22 @@ export const OUR_PRODUCTS_QUERY = `#graphql
           handle
           description
           variants(first: 1) {
-          nodes {
-            id
-            availableForSale
-            quantityAvailable
+            nodes {
+              id
+              availableForSale
+              quantityAvailable
+            }
           }
-        }
           featuredImage {
             url
             altText
           }
           priceRange {
             minVariantPrice {
+              amount
+              currencyCode
+            }
+            maxVariantPrice {
               amount
               currencyCode
             }
@@ -87,13 +91,14 @@ export const BLOGS_QUERY = `#graphql
           id
           title
           handle
-          articles(first: 4) {
+          articles(first: 4, sortKey: PUBLISHED_AT, reverse: true) {
             edges {
               node {
                 id
                 title
                 handle
                 publishedAt
+                tags
                 image {
                   url
                   altText
@@ -106,3 +111,66 @@ export const BLOGS_QUERY = `#graphql
     }
   }
 `;
+
+export const COLLECTION_PRODUCTS_QUERY = `#graphql
+  query CollectionProducts(
+    $handle: String!
+    $first: Int = 7
+    $country: CountryCode
+    $language: LanguageCode
+  ) @inContext(country: $country, language: $language) {
+    collection(handle: $handle) {
+      products(
+        first: $first,
+        sortKey: BEST_SELLING,
+      ) {
+        edges {
+          node {
+            id
+            title
+            handle
+            variants(first: 1) {
+              nodes {
+                id
+                availableForSale
+              }
+            }
+            priceRange {
+              minVariantPrice {
+                amount
+                currencyCode
+              }
+            }
+            featuredImage {
+              url
+              altText
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const FILTER_QUERY = `#graphql
+  query CollectionFilters(
+    $handle: String!
+    $country: CountryCode
+    $language: LanguageCode
+  ) @inContext(country: $country, language: $language) {
+    collection(handle: $handle) {
+      products(first: 10) {
+        filters {
+          id
+          label
+          values {
+            id
+            label
+            count
+            input
+          }
+        }
+      }
+    }
+  }
+` as const;

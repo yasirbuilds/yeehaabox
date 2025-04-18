@@ -73,7 +73,7 @@ export default function Blogs() {
 
 // NOTE: https://shopify.dev/docs/api/storefront/latest/objects/blog
 const BLOGS_QUERY = `#graphql
-  query Blogs(
+  query BlogsInCollection(
     $country: CountryCode
     $endCursor: String
     $first: Int

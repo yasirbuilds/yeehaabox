@@ -48,11 +48,11 @@ const FeaturedProductSection: React.FC<FeaturedProductSectionProps> = ({
             className=""
           >
             <div className="h-full flex flex-col">
-              <div className="md:p-8 p-5 bg-white flex-1 flex items-center relative">
+              <div className="bg-white flex items-center relative md:h-[350px] h-[180px]">
                 <Image
                   src={item.node.featuredImage.url}
                   alt={item.node.title}
-                  className="object-cover w-full h-auto max-h-[370px]"
+                  className="object-contain w-full h-full"
                 />
                 {!item.node.variants.nodes[0]?.availableForSale && (
                   <div className="absolute top-2 right-0 bg-[#FD6E0E] flex justify-center items-center w-fit text-white text-sm px-3">
@@ -61,7 +61,7 @@ const FeaturedProductSection: React.FC<FeaturedProductSectionProps> = ({
                 )}
               </div>
               <div className="mt-2.5">
-                <h4 className="md:text-xl text-lg font-semibold mb-1 uppercase text-white">
+                <h4 className="md:text-xl text-base font-semibold mb-1 uppercase text-white">
                   {item.node.title}
                 </h4>
                 <p className="!mb-3 text-white">

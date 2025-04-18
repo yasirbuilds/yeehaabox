@@ -9,6 +9,7 @@ interface BlogArticle {
     title: string;
     handle: string;
     publishedAt: string;
+    tags?: string[];
     image: {
       url: string;
       altText?: string;
@@ -98,7 +99,7 @@ const RecentBlogSection: React.FC<RecentBlogSectionProps> = ({data}) => {
                 </div>
                 <div className="text-sm flex items-center gap-5 mb-1">
                   <h4 className="font-semibold text-[#171414] mb-1 uppercase">
-                    Blog
+                    {article.node.tags?.[0] || 'Blog'}
                   </h4>
                   <p className="text-[#7F7979] uppercase">
                     {formatDate(article.node.publishedAt)}

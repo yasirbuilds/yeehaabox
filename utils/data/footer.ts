@@ -24,14 +24,14 @@ export const FOOTER = {
   officeCol: {
     addressOne: 'Germany —',
     addressTwo: '785 15h Street, Office 478 Berlin, De 81566',
-    mail: 'info@email.com',
+    mail: 'info@yeehabox.com',
     phone: '+1 840 841 25 69',
   },
   linksCol: [
     {title: 'Home', url: '/'},
-    {title: 'Services', url: '/services'},
+    {title: 'Blogs', url: '/blogs'},
     {title: 'About Us', url: '/about'},
-    {title: 'Store', url: '/store'},
+    {title: 'Store', url: '/collections'},
     {title: 'Contacts', url: '/contact'},
   ],
   socialCol: [

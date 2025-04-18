@@ -32,11 +32,11 @@ export function PaginatedResourceSection<NodesType>({
           <div className="flex flex-col items-center gap-8">
             <div className={resourcesClassName}>{resourcesMarkup}</div>
             <div className="flex gap-4 justify-center">
-              {connection.pageInfo.hasPreviousPage && (
+              {/* {connection.pageInfo.hasPreviousPage && (
                 <PreviousLink className="px-6 py-3 border hover:bg-gray-100">
                   {isLoading ? 'Loading...' : <span>Previous</span>}
                 </PreviousLink>
-              )}
+              )} */}
               {connection.pageInfo.hasNextPage && (
                 <NextLink className="px-6 py-3 border hover:bg-gray-100">
                   {isLoading ? 'Loading...' : <span>Load more</span>}

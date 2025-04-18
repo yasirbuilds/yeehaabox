@@ -3,8 +3,33 @@ import AboutSection from '~/components/sections/AboutSection';
 import SideBySideSection from '~/components/sections/SideBySideSection';
 import RecentBlogSection from '~/components/sections/RecentBlogSection';
 import TestimonialsSection from '~/components/sections/TestimonialSection';
+import {BLOGS_QUERY} from '~/lib/queries';
+import {LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {MetaFunction, useLoaderData} from '@remix-run/react';
+
+export const meta: MetaFunction = () => {
+  return [{title: 'YeehaBox | About'}];
+};
+
+export async function loader(args: LoaderFunctionArgs) {
+  // Await the critical data required to render initial state of the page
+  const criticalData = await loadCriticalData(args);
+
+  return {...criticalData};
+}
+
+async function loadCriticalData({context}: LoaderFunctionArgs) {
+  const [{blogs: blogs}] = await Promise.all([
+    context.storefront.query(BLOGS_QUERY),
+  ]);
+
+  return {
+    blogs: blogs.edges,
+  };
+}
 
 export default function About() {
+  const data = useLoaderData<typeof loader>();
   return (
     <div>
       <HeroSection
@@ -17,7 +42,7 @@ export default function About() {
         showButton={false}
       />
       <SideBySideSection />
-      <RecentBlogSection />
+      <RecentBlogSection data={data?.blogs} />
       <TestimonialsSection />
     </div>
   );
