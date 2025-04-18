@@ -25,12 +25,15 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
   const withDiscount =
     cart &&
     Boolean(cart?.discountCodes?.filter((code) => code.applicable)?.length);
-  const className = `cart-main ${withDiscount ? 'with-discount' : ''}`;
+  const className = `cart-main ${
+    withDiscount ? 'with-discount' : ''
+  }`;
   const cartHasItems = cart?.totalQuantity && cart?.totalQuantity > 0;
 
   return (
     <div className={className}>
       <CartEmpty hidden={linesCount} layout={layout} />
+
       <div className="cart-details">
         <div aria-labelledby="cart-lines">
           <ul>
@@ -39,7 +42,7 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
             ))}
           </ul>
         </div>
-        {cartHasItems && <CartSummary cart={cart} layout={layout} />}
+        {cartHasItems ? <CartSummary cart={cart} layout={layout} /> : <></>}
       </div>
     </div>
   );
@@ -60,9 +63,16 @@ function CartEmpty({
         started!
       </p>
       <br />
-      <Link to="/collections" onClick={close} prefetch="viewport">
-        Continue shopping →
-      </Link>
+      <div className="!w-full flex justify-center items-center">
+        <Link
+          to="/collections"
+          onClick={close}
+          prefetch="viewport"
+          className="bg-[#FD6E0E] !w-full !text-white py-2 text-center"
+        >
+          Continue shopping →
+        </Link>
+      </div>
     </div>
   );
 }

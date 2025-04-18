@@ -9,9 +9,27 @@ import {
 import type {ProductItemFragment} from 'storefrontapi.generated';
 import {useVariantUrl} from '~/lib/variants';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
+import HeroSection from '~/components/sections/HeroSection';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '~/components/ui/Accordion';
+import {
+  AppliedFilter,
+  DefaultFilter,
+  getAppliedFilters,
+  getFiltersFromParam,
+  PriceRangeFilter,
+} from '~/lib/filter';
+import {FILTER_QUERY} from '~/lib/queries';
+import {Filter} from '@shopify/hydrogen/storefront-api-types';
+import {useState} from 'react';
+import IconClose from '~/components/icons/IconClose';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [{title: `Hydrogen | ${data?.collection.title ?? ''} Collection`}];
+  return [{title: `YeehaBox | ${data?.collection.title ?? ''} Collection`}];
 };
 
 export async function loader(args: LoaderFunctionArgs) {
@@ -36,19 +54,35 @@ async function loadCriticalData({
   const {handle} = params;
   const {storefront} = context;
   const paginationVariables = getPaginationVariables(request, {
-    pageBy: 8,
+    pageBy: 9,
   });
 
   if (!handle) {
     throw redirect('/collections');
   }
 
+  const url = new URL(request.url);
+  const searchParams = new URLSearchParams(url.search);
+
+  const {filters} = await getFiltersFromParam(searchParams);
+
   const [{collection}] = await Promise.all([
     storefront.query(COLLECTION_QUERY, {
-      variables: {handle, ...paginationVariables},
+      variables: {handle, filters, ...paginationVariables},
       // Add other queries here, so that they are loaded in parallel
     }),
   ]);
+
+  const filtersData = await storefront.query(FILTER_QUERY, {
+    variables: {handle},
+  });
+
+  const availableFilters = filtersData?.collection?.products?.filters || [];
+
+  const appliedFilters = getAppliedFilters({
+    collection,
+    searchParams,
+  });
 
   if (!collection) {
     throw new Response(`Collection ${handle} not found`, {
@@ -56,9 +90,7 @@ async function loadCriticalData({
     });
   }
 
-  return {
-    collection,
-  };
+  return {collection, filters: availableFilters, appliedFilters};
 }
 
 /**
@@ -71,33 +103,165 @@ function loadDeferredData({context}: LoaderFunctionArgs) {
 }
 
 export default function Collection() {
-  const {collection} = useLoaderData<typeof loader>();
+  const {collection, filters, appliedFilters} = useLoaderData<typeof loader>();
+
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  // const isCategoryPage = collections?.nodes?.some(
+  //   (col: any) =>
+  //     col.handle === collection.handle &&
+  //     col.categoryMetafield?.value === 'true',
+  // );
+
+  // const shouldShowFilter = (filter: any) => {
+  //   if (isCategoryPage && filter.label.toLowerCase().includes('category')) {
+  //     return false;
+  //   }
+  //   return filter?.id !== 'filter.p.m.custom.count';
+  // };
+
+  // Sort products by availability (in-stock first)
+  const sortedProducts = {
+    ...collection.products,
+    nodes: [...collection.products.nodes].sort((a, b) => {
+      // Both in-stock or both out-of-stock - maintain original order
+      if (
+        (a.availableForSale && b.availableForSale) ||
+        (!a.availableForSale && !b.availableForSale)
+      ) {
+        return 0;
+      }
+      if (a.availableForSale && !b.availableForSale) {
+        return -1;
+      }
+      return 1;
+    }),
+  };
+
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
 
   return (
-    <div className="collection">
-      <h1>{collection.title}</h1>
-      <p className="collection-description">{collection.description}</p>
-      <PaginatedResourceSection
-        connection={collection.products}
-        resourcesClassName="products-grid"
-      >
-        {({node: product, index}) => (
-          <ProductItem
-            key={product.id}
-            product={product}
-            loading={index < 8 ? 'eager' : undefined}
-          />
-        )}
-      </PaginatedResourceSection>
-      <Analytics.CollectionView
-        data={{
-          collection: {
-            id: collection.id,
-            handle: collection.handle,
-          },
-        }}
+    <>
+      <HeroSection
+        heading={collection?.title}
+        backgroundImage="/Images/Prod_Img.webp"
       />
-    </div>
+      <div className="py-12 px-4 md:px-16">
+        <div className="flex flex-col md:flex-row gap-10">
+          <div className="md:w-[20%] hidden md:block">
+            <Accordion defaultValue={filters[0]?.id ?? ''} type="single">
+              {filters.map((filter: any) => {
+                return (
+                  <div key={filter.id}>
+                    {filter?.id !== 'filter.p.m.custom.count' && (
+                      <AccordionItem
+                        className="last:border-b-0"
+                        value={filter.id}
+                      >
+                        <AccordionTrigger>{filter.label}</AccordionTrigger>
+                        <AccordionContent>
+                          <ul className="py-2" key={filter.id}>
+                            {filter.values?.map((option: any) => {
+                              return (
+                                <li className="pb-4" key={option.id}>
+                                  {filterMarkup(filter, option, appliedFilters)}
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </AccordionContent>
+                      </AccordionItem>
+                    )}
+                  </div>
+                );
+              })}
+            </Accordion>
+          </div>
+          <button
+            className="mb-4 w-full py-2.5 mt-5 font-semibold text-[#FD6E0E] border border-[#FD6E0E] xl:hidden"
+            onClick={toggleSidebar}
+          >
+            Search Filter
+          </button>
+          <div className="collection md:w-[80%] w-full">
+            <PaginatedResourceSection
+              connection={collection?.products}
+              resourcesClassName="collections-gri grid xl:grid-cols-3 gap-4"
+            >
+              {({node: product, index}) => (
+                <ProductItem
+                  key={product.id}
+                  product={product}
+                  loading={index < 8 ? 'eager' : undefined}
+                />
+              )}
+            </PaginatedResourceSection>
+            <Analytics.CollectionView
+              data={{
+                collection: {
+                  id: collection.id,
+                  handle: collection.handle,
+                },
+              }}
+            />
+
+            <div
+              className={`fixed inset-y-0 left-0 w-64 md:w-1/2 bg-white z-50 transform transition-transform duration-300 ease-in-out ${
+                isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+              }`}
+            >
+              <div className="p-5 flex items-center justify-between border-b border-gray-400">
+                <h3 className="text-2xl">Filters</h3>
+                <button onClick={toggleSidebar} className="text-2xl font-bold">
+                  <IconClose />
+                </button>
+              </div>
+              <div className="space-y-5 px-3">
+                <Accordion defaultValue={filters[0]?.id ?? ''} type="single">
+                  {filters.map((filter: any) => {
+                    return (
+                      <div key={filter.id}>
+                        {filter?.id !== 'filter.p.m.custom.count' && (
+                          <AccordionItem
+                            className="last:border-b-0"
+                            value={filter.id}
+                          >
+                            <AccordionTrigger>{filter.label}</AccordionTrigger>
+                            <AccordionContent>
+                              <ul className="py-2" key={filter.id}>
+                                {filter.values?.map((option: any) => {
+                                  return (
+                                    <li className="pb-4" key={option.id}>
+                                      {filterMarkup(
+                                        filter,
+                                        option,
+                                        appliedFilters,
+                                      )}
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            </AccordionContent>
+                          </AccordionItem>
+                        )}
+                      </div>
+                    );
+                  })}
+                </Accordion>
+              </div>
+            </div>
+            {isSidebarOpen && (
+              <div
+                className="fixed inset-0 bg-black/40 z-40"
+                onClick={toggleSidebar}
+              ></div>
+            )}
+          </div>
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -111,27 +275,45 @@ function ProductItem({
   const variantUrl = useVariantUrl(product.handle);
   return (
     <Link
-      className="product-item"
+      className="product-item mb-6"
       key={product.id}
       prefetch="intent"
       to={variantUrl}
     >
-      {product.featuredImage && (
-        <Image
-          alt={product.featuredImage.altText || product.title}
-          aspectRatio="1/1"
-          data={product.featuredImage}
-          loading={loading}
-          sizes="(min-width: 45em) 400px, 100vw"
-        />
-      )}
-      <h4>{product.title}</h4>
-      <small>
+      <div className="border border-[#DEDEDE] p-4">
+        {product.featuredImage && (
+          <Image
+            alt={product.featuredImage.altText || product.title}
+            aspectRatio="1/1"
+            data={product.featuredImage}
+            loading={loading}
+            sizes="(min-width: 45em) 400px, 100vw"
+          />
+        )}
+      </div>
+      <h4 className="md:text-xl text-lg font-semibold text-[#171414] mb-1 uppercase mt-3">
+        {product.title}
+      </h4>
+      <small className="text-[#6B6B6B] md:text-base">
         <Money data={product.priceRange.minVariantPrice} />
       </small>
     </Link>
   );
 }
+
+const filterMarkup = (
+  filter: Filter,
+  option: Filter['values'][0],
+  appliedFilters: AppliedFilter[],
+) => {
+  switch (filter.id) {
+    case 'filter.v.price':
+      return <PriceRangeFilter appliedFilters={appliedFilters} />;
+
+    default:
+      return <DefaultFilter appliedFilters={appliedFilters} option={option} />;
+  }
+};
 
 const PRODUCT_ITEM_FRAGMENT = `#graphql
   fragment MoneyProductItem on MoneyV2 {
@@ -161,10 +343,11 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
 ` as const;
 
 // NOTE: https://shopify.dev/docs/api/storefront/2022-04/objects/collection
-const COLLECTION_QUERY = `#graphql
+export const COLLECTION_QUERY = `#graphql
   ${PRODUCT_ITEM_FRAGMENT}
   query Collection(
     $handle: String!
+    $filters: [ProductFilter!]
     $country: CountryCode
     $language: LanguageCode
     $first: Int
@@ -181,8 +364,20 @@ const COLLECTION_QUERY = `#graphql
         first: $first,
         last: $last,
         before: $startCursor,
-        after: $endCursor
+        after: $endCursor,
+        filters: $filters
       ) {
+        filters {
+          id
+          label
+          type
+          values {
+            id
+            label
+            count
+            input
+          }
+        }
         nodes {
           ...ProductItem
         }

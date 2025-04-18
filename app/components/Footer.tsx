@@ -1,4 +1,4 @@
-import { FOOTER } from 'utils/data/footer';
+import {FOOTER} from 'utils/data/footer';
 import {Image} from '@shopify/hydrogen';
 import {Link} from '@remix-run/react';
 
@@ -24,7 +24,7 @@ export function Footer() {
                 <h3 className="text-lg font-semibold uppercase">
                   {item.title}
                 </h3>
-                <p>{item.shortDesc}</p>
+                <p className="text-white/80">{item.shortDesc}</p>
               </div>
             </div>
           ))}
@@ -39,8 +39,18 @@ export function Footer() {
           <p className="text-[#CCCBC9] md:w-8/12 w-1/2 text-center md:text-start">
             {FOOTER.officeCol.addressTwo}
           </p>
-          <p className="text-[#CCCBC9] !mt-3 !mb-5">{FOOTER.officeCol.mail}</p>
-          <p className="font-semibold">{FOOTER.officeCol.phone}</p>
+          <a
+            href={`mailto:${FOOTER.officeCol.mail}`}
+            className="!text-[#CCCBC9] !mt-3 !mb-5"
+          >
+            {FOOTER.officeCol.mail}
+          </a>
+          <a
+            href={`tel:${FOOTER.officeCol.phone}`}
+            className="!text-[#CCCBC9] font-semibold"
+          >
+            {FOOTER.officeCol.phone}
+          </a>
         </div>
         <div className="md:flex-1 hidden md:block">
           <h3 className="font-semibold text-xl uppercase !mb-6">Links</h3>

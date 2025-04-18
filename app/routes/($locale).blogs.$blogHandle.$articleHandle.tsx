@@ -82,7 +82,7 @@ export default function Article() {
 
 // NOTE: https://shopify.dev/docs/api/storefront/latest/objects/blog#field-blog-articlebyhandle
 const ARTICLE_QUERY = `#graphql
-  query Article(
+  query BlogArticleDetails(
     $articleHandle: String!
     $blogHandle: String!
     $country: CountryCode

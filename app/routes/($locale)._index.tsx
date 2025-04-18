@@ -17,9 +17,10 @@ import DiscountSection from '~/components/sections/DiscountSection';
 import FeaturedProductSection from '~/components/sections/FeaturedProductSection';
 import RecentBlogSection from '~/components/sections/RecentBlogSection';
 import TestimonialsSection from '~/components/sections/TestimonialSection';
+import {ALL_COLLECTIONS_QUERY, BLOGS_QUERY, FEATURED_PRODUCTS_QUERY, OUR_PRODUCTS_QUERY} from '~/lib/queries';
 
 export const meta: MetaFunction = () => {
-  return [{title: 'Hydrogen | Home'}];
+  return [{title: 'YeehaBox | Home'}];
 };
 
 export async function loader(args: LoaderFunctionArgs) {
@@ -37,13 +38,27 @@ export async function loader(args: LoaderFunctionArgs) {
  * needed to render the page. If it's unavailable, the whole page should 400 or 500 error.
  */
 async function loadCriticalData({context}: LoaderFunctionArgs) {
-  const [{collections}] = await Promise.all([
+  const [
+    {collections},
+    {collections: allCollections},
+    {products: ourProducts},
+    {products: featuredProducts},
+    {blogs: blogs},
+  ] = await Promise.all([
     context.storefront.query(FEATURED_COLLECTION_QUERY),
-    // Add other queries here, so that they are loaded in parallel
+    context.storefront.query(ALL_COLLECTIONS_QUERY),
+    context.storefront.query(OUR_PRODUCTS_QUERY),
+    context.storefront.query(FEATURED_PRODUCTS_QUERY),
+    context.storefront.query(BLOGS_QUERY),
   ]);
 
   return {
     featuredCollection: collections.nodes[0],
+    //
+    allCollections: allCollections?.edges,
+    ourProducts: ourProducts.edges,
+    featuredProducts: featuredProducts.edges,
+    blogs: blogs.edges,
   };
 }
 
@@ -74,13 +89,13 @@ export default function Homepage() {
       <RecommendedProducts products={data.recommendedProducts} /> */}
       <HomeHeroSection />
       <BrandSection />
-      <FeaturedCategoriesSection />
+      <FeaturedCategoriesSection data={data?.allCollections} />
       <AboutSection />
       <TextImageSection />
-      <OurProductsSection />
+      <OurProductsSection data={data?.ourProducts} />
       <DiscountSection />
-      <FeaturedProductSection />
-      <RecentBlogSection />
+      <FeaturedProductSection data={data?.featuredProducts} />
+      <RecentBlogSection data={data?.blogs} />
       <TestimonialsSection />
     </div>
   );

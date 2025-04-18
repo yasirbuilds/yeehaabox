@@ -1,40 +1,31 @@
 import {Image} from '@shopify/hydrogen';
 import {useState, useEffect} from 'react';
+import {Link} from '@remix-run/react';
+import {ProductPrice} from '../ProductPrice';
 
-const DummyData = [
-  {
-    image: '/Images/Dummy_Product.png',
-    name: 'Boxing gloves',
-    price: '$129.00',
-  },
-  {
-    image: '/Images/Dummy_Product.png',
-    name: 'Boxing gloves',
-    price: '$129.00',
-  },
-  {
-    image: '/Images/Dummy_Product.png',
-    name: 'Boxing gloves',
-    price: '$129.00',
-  },
-  {
-    image: '/Images/Dummy_Product.png',
-    name: 'Boxing gloves',
-    price: '$129.00',
-  },
-  {
-    image: '/Images/Dummy_Product.png',
-    name: 'Boxing gloves',
-    price: '$129.00',
-  },
-  {
-    image: '/Images/Dummy_Product.png',
-    name: 'Boxing gloves',
-    price: '$129.00',
-  },
-];
+interface ProductNode {
+  id: string;
+  title: string;
+  handle: string;
+  variants: {
+    nodes: Array<{
+      availableForSale: boolean;
+    }>;
+  };
+  featuredImage: {
+    url: string;
+    altText?: string;
+  };
+  priceRange: any;
+}
 
-const FeaturedProductSection = () => {
+interface FeaturedProductSectionProps {
+  data: {node: ProductNode}[];
+}
+
+const FeaturedProductSection: React.FC<FeaturedProductSectionProps> = ({
+  data,
+}) => {
   const [Marquee, setMarquee] = useState<any>(null);
 
   useEffect(() => {
@@ -44,30 +35,41 @@ const FeaturedProductSection = () => {
   }, []);
 
   return (
-    <section className="bg-[url('/Images/Featured_Product_Bg.webp')] bg-cover bg-center bg-no-repeat min-h-screen text-white py-12">
+    <section className="bg-[url('/Images/Featured_Product_Bg.webp')] bg-cover bg-center bg-no-repeat py-12 text-white">
       <h2 className="md:text-[42px] text-4xl uppercase text-center !mb-8">
         Featured products
       </h2>
 
       <div className="grid md:grid-cols-3 grid-cols-2 gap-5 md:w-8/12 w-11/12 mx-auto">
-        {DummyData.map((item, index) => (
-          <div key={index} className="">
+        {data?.map((item) => (
+          <Link
+            to={`/products/${item.node.handle}`}
+            key={item.node.id}
+            className=""
+          >
             <div className="h-full flex flex-col">
-              <div className="md:p-8 p-5 bg-white flex-1 flex items-center">
+              <div className="bg-white flex items-center relative md:h-[350px] h-[180px]">
                 <Image
-                  src={item.image}
-                  alt={item.name}
-                  className="object-cover w-full h-auto max-h-[370px]"
+                  src={item.node.featuredImage.url}
+                  alt={item.node.title}
+                  className="object-contain w-full h-full"
                 />
+                {!item.node.variants.nodes[0]?.availableForSale && (
+                  <div className="absolute top-2 right-0 bg-[#FD6E0E] flex justify-center items-center w-fit text-white text-sm px-3">
+                    Sold Out
+                  </div>
+                )}
               </div>
               <div className="mt-2.5">
-                <h4 className="md:text-xl text-lg font-semibold mb-1 uppercase">
-                  {item.name}
+                <h4 className="md:text-xl text-base font-semibold mb-1 uppercase text-white">
+                  {item.node.title}
                 </h4>
-                <p className="!mb-3">{item.price}</p>
+                <p className="!mb-3 text-white">
+                  <ProductPrice price={item.node.priceRange.minVariantPrice} />
+                </p>
               </div>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
 

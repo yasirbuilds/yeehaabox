@@ -1,8 +1,33 @@
 import HeroSection from '~/components/sections/HeroSection';
 import ContactFormSection from '~/components/sections/ContactFormSection';
 import RecentBlogSection from '~/components/sections/RecentBlogSection';
+import {LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {BLOGS_QUERY} from '~/lib/queries';
+import {MetaFunction, useLoaderData} from '@remix-run/react';
+
+export const meta: MetaFunction = () => {
+  return [{title: 'YeehaBox | Contact'}];
+};
+
+export async function loader(args: LoaderFunctionArgs) {
+  // Await the critical data required to render initial state of the page
+  const criticalData = await loadCriticalData(args);
+
+  return {...criticalData};
+}
+
+async function loadCriticalData({context}: LoaderFunctionArgs) {
+  const [{blogs: blogs}] = await Promise.all([
+    context.storefront.query(BLOGS_QUERY),
+  ]);
+
+  return {
+    blogs: blogs.edges,
+  };
+}
 
 export default function About() {
+  const data = useLoaderData<typeof loader>();
   return (
     <div>
       <HeroSection
@@ -10,7 +35,9 @@ export default function About() {
         backgroundImage="/Images/Contact_Hero_Img.webp"
       />
       <ContactFormSection />
-      <RecentBlogSection />
+      <div className='mb-12'>
+      <RecentBlogSection data={data?.blogs} />
+      </div>
     </div>
   );
 }

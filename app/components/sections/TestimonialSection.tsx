@@ -140,7 +140,7 @@ const TestimonialsSection = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-5 mb-2 mt-3">
-                  <h4 className="text-lg font-semibold text-[#133240]">
+                  <h4 className="text-lg font-semibold text-[#133240] uppercase">
                     {item.name}
                   </h4>
                 </div>

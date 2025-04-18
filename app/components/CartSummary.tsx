@@ -16,8 +16,8 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
   return (
     <div aria-labelledby="cart-summary" className={className}>
       <h4>Totals</h4>
-      <dl className="cart-subtotal">
-        <dt>Subtotal</dt>
+      <dl className="cart-subtotal flex justify-between">
+        <dt>Subtotal:</dt>
         <dd>
           {cart.cost?.subtotalAmount?.amount ? (
             <Money data={cart.cost?.subtotalAmount} />
@@ -27,7 +27,7 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
         </dd>
       </dl>
       <CartDiscounts discountCodes={cart.discountCodes} />
-      <CartGiftCard giftCardCodes={cart.appliedGiftCards} />
+      {/* <CartGiftCard giftCardCodes={cart.appliedGiftCards} /> */}
       <CartCheckoutActions checkoutUrl={cart.checkoutUrl} />
     </div>
   );
@@ -36,9 +36,9 @@ function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
   if (!checkoutUrl) return null;
 
   return (
-    <div>
+    <div className='mt-7'>
       <a href={checkoutUrl} target="_self">
-        <p>Continue to Checkout &rarr;</p>
+        <p className='bg-[#FD6E0E] text-white !py-2 text-center'>Continue to Checkout &rarr;</p>
       </a>
       <br />
     </div>
@@ -73,8 +73,8 @@ function CartDiscounts({
 
       {/* Show an input to apply a discount */}
       <UpdateDiscountForm discountCodes={codes}>
-        <div>
-          <input type="text" name="discountCode" placeholder="Discount code" />
+        <div className='flex justify-between mt-3'>
+          <input type="text" name="discountCode" placeholder="Discount code" className='border border-gray-400 p-2' />
           &nbsp;
           <button type="submit">Apply</button>
         </div>
@@ -146,11 +146,12 @@ function CartGiftCard({
         giftCardCodes={appliedGiftCardCodes.current}
         saveAppliedCode={saveAppliedCode}
       >
-        <div>
+        <div className='flex justify-between'>
           <input
             type="text"
             name="giftCardCode"
             placeholder="Gift card code"
+            className='border border-gray-400 p-2'
             ref={giftCardCodeInput}
           />
           &nbsp;
