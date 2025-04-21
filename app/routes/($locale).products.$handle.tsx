@@ -1,20 +1,27 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {useLoaderData, type MetaFunction} from '@remix-run/react';
+import {Link, useLoaderData, type MetaFunction} from '@remix-run/react';
 import {
   getSelectedProductOptions,
   Analytics,
   useOptimisticVariant,
   getProductOptions,
   getAdjacentAndFirstAvailableVariants,
-  useSelectedOptionInUrlParam,
+  Image,
 } from '@shopify/hydrogen';
 import {ProductPrice} from '~/components/ProductPrice';
 import {ProductImage} from '~/components/ProductImage';
 import {ProductForm} from '~/components/ProductForm';
+import HeroSection from '~/components/sections/HeroSection';
+import RelatedProductSection from '~/components/sections/RelatedProductSection';
+import {COLLECTION_PRODUCTS_QUERY} from '~/lib/queries';
+import TestimonialsSection from '~/components/sections/TestimonialSection';
+import ProductInformationSection from '~/components/sections/ProductInformationSection';
+import RichTextRenderer from '~/components/RichTextRendrer';
+import {useState} from 'react';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [
-    {title: `Hydrogen | ${data?.product.title ?? ''}`},
+    {title: `YeehaBox | ${data?.product.title ?? ''}`},
     {
       rel: 'canonical',
       href: `/products/${data?.product.handle}`,
@@ -23,24 +30,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 };
 
 export async function loader(args: LoaderFunctionArgs) {
-  // Start fetching non-critical data without blocking time to first byte
-  const deferredData = loadDeferredData(args);
-
-  // Await the critical data required to render initial state of the page
-  const criticalData = await loadCriticalData(args);
-
-  return {...deferredData, ...criticalData};
-}
-
-/**
- * Load data necessary for rendering content above the fold. This is the critical data
- * needed to render the page. If it's unavailable, the whole page should 400 or 500 error.
- */
-async function loadCriticalData({
-  context,
-  params,
-  request,
-}: LoaderFunctionArgs) {
+  const {context, params, request} = args;
   const {handle} = params;
   const {storefront} = context;
 
@@ -48,19 +38,32 @@ async function loadCriticalData({
     throw new Error('Expected product handle to be defined');
   }
 
-  const [{product}] = await Promise.all([
-    storefront.query(PRODUCT_QUERY, {
-      variables: {handle, selectedOptions: getSelectedProductOptions(request)},
-    }),
-    // Add other queries here, so that they are loaded in parallel
-  ]);
+  // Removed separate PRODUCT_COLLECTIONS_QUERY call and use only PRODUCT_QUERY
+  const {product} = await storefront.query(PRODUCT_QUERY, {
+    variables: {handle, selectedOptions: getSelectedProductOptions(request)},
+  });
 
   if (!product?.id) {
     throw new Response(null, {status: 404});
   }
 
+  // Get collection handle from the product object returned in PRODUCT_QUERY
+  const collectionHandle = product.collections?.nodes[0]?.handle;
+  let relatedProducts = [];
+  if (collectionHandle) {
+    const relatedProductsResponse = await storefront.query(
+      COLLECTION_PRODUCTS_QUERY,
+      {
+        variables: {handle: collectionHandle},
+      },
+    );
+    relatedProducts = relatedProductsResponse.collection?.products?.edges || [];
+  }
+
   return {
     product,
+    collection: product.collections?.nodes[0] || null,
+    relatedProducts,
   };
 }
 
@@ -77,7 +80,21 @@ function loadDeferredData({context, params}: LoaderFunctionArgs) {
 }
 
 export default function Product() {
-  const {product} = useLoaderData<typeof loader>();
+  const {product, relatedProducts} = useLoaderData<typeof loader>();
+  const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(0);
+
+  // MetaFields
+  const metafieldsArray =
+    (product?.metafields &&
+      product?.metafields?.map((metafield: any) => ({
+        key: metafield?.key,
+        value: metafield?.value ? JSON?.parse(metafield?.value) : '',
+      }))) ||
+    [];
+
+  const validMetafields = metafieldsArray.filter(
+    (metafield: any) => metafield.value && metafield.value !== '',
+  );
 
   // Optimistically selects a variant with given available variant information
   const selectedVariant = useOptimisticVariant(
@@ -85,57 +102,142 @@ export default function Product() {
     getAdjacentAndFirstAvailableVariants(product),
   );
 
-  // Sets the search param to the selected variant without navigation
-  // only when no search params are set in the url
-  useSelectedOptionInUrlParam(selectedVariant.selectedOptions);
-
   // Get the product options array
   const productOptions = getProductOptions({
     ...product,
     selectedOrFirstAvailableVariant: selectedVariant,
   });
 
-  const {title, descriptionHtml} = product;
+  const {title, descriptionHtml, collections, media} = product;
+
+  const mediaImages = media?.nodes || [];
+
+  console.log("Selected Variant", selectedVariant , selectedImageIndex);
 
   return (
-    <div className="product">
-      <ProductImage image={selectedVariant?.image} />
-      <div className="product-main">
-        <h1>{title}</h1>
-        <ProductPrice
-          price={selectedVariant?.price}
-          compareAtPrice={selectedVariant?.compareAtPrice}
-        />
-        <br />
-        <ProductForm
-          productOptions={productOptions}
-          selectedVariant={selectedVariant}
-        />
-        <br />
-        <br />
-        <p>
-          <strong>Description</strong>
-        </p>
-        <br />
-        <div dangerouslySetInnerHTML={{__html: descriptionHtml}} />
-        <br />
+    <>
+      <HeroSection heading={title} backgroundImage="/Images/Prod_Img.webp" />
+      <div className="my-16 px-4 md:px-16 flex flex-col md:flex-row justify-between gap-10">
+        <div className="flex flex-col-reverse md:flex-row  gap-3 md:w-[65%] w-full">
+        <div className="w-full md:w-[19%]">
+        <div className="grid md:grid-cols-1 grid-cols-3 gap-3">
+          {mediaImages.slice(0, 4).map((media: any, index: number) => (
+            <div
+              key={index}
+              className={`col-span-1 border border-[#DEDEDE] p-2 cursor-pointer ${
+                selectedImageIndex === index ? 'border-[#FFAB00]' : ''
+              }`}
+              onClick={() => setSelectedImageIndex(index)} 
+            >
+              <ProductImage image={media.image} />
+            </div>
+          ))}
+        </div>
       </div>
-      <Analytics.ProductView
-        data={{
-          products: [
-            {
-              id: product.id,
-              title: product.title,
-              price: selectedVariant?.price.amount || '0',
-              vendor: product.vendor,
-              variantId: selectedVariant?.id || '',
-              variantTitle: selectedVariant?.title || '',
-              quantity: 1,
-            },
-          ],
-        }}
-      />
-    </div>
+      
+      <div className="w-full md:w-[81%] border border-[#DEDEDE] p-4">
+        <ProductImage
+          image={ mediaImages[selectedImageIndex]?.image || selectedVariant?.image }
+        />
+      </div>
+        </div>
+
+        <div className="product-main md:w-[35%] w-full">
+          <div className='!text-[#6B6B6B] text-sm mb-5'>
+        <Link to="/" className='!text-[#6B6B6B]'>HOME</Link> / <span>{title}</span>
+        </div>
+          <h1 className="md:text-3xl text-2xl uppercase">{title}</h1>
+          {product.collections?.nodes[0] && (
+            <p className="text-[#6B6B6B] !pt-2.5 uppercase">
+              {collections.nodes[0].title}
+            </p>
+          )}
+          <div className="flex justify-between items-center mt-5">
+            <ProductPrice
+              price={selectedVariant?.price}
+              compareAtPrice={selectedVariant?.compareAtPrice}
+              className="text-[#FFAB00] text-xl"
+            />
+            <div className="md:flex gap-1.5 hidden">
+              <Image
+                src="/Images/Star_Fill.svg"
+                alt="Rating"
+                width={13}
+                height={13}
+              />
+              <Image
+                src="/Images/Star_Fill.svg"
+                alt="Rating"
+                width={13}
+                height={13}
+              />
+              <Image
+                src="/Images/Star_Fill.svg"
+                alt="Rating"
+                width={13}
+                height={13}
+              />
+              <Image
+                src="/Images/Star_Fill.svg"
+                alt="Rating"
+                width={13}
+                height={13}
+              />
+              <Image
+                src="/Images/Star_Fill.svg"
+                alt="Rating"
+                width={13}
+                height={13}
+              />
+            </div>
+          </div>
+          <br />
+          {validMetafields.length > 0 && (
+            <div className="mt-4">
+              {validMetafields.map((mf: any) => (
+                <div key={mf.key}>
+                  {typeof mf.value === 'object' ? (
+                    <RichTextRenderer
+                      content={
+                        mf.value.type === 'root' ? mf.value.children : mf.value
+                      }
+                    />
+                  ) : (
+                    <p className="text-sm">{mf.value}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+
+          <br />
+          <ProductForm
+            productOptions={productOptions}
+            selectedVariant={selectedVariant}
+            setSelectedImageIndex={setSelectedImageIndex}
+          />
+          <br />
+        </div>
+        <Analytics.ProductView
+          data={{
+            products: [
+              {
+                id: product.id,
+                title: product.title,
+                price: selectedVariant?.price.amount || '0',
+                vendor: product.vendor,
+                variantId: selectedVariant?.id || '',
+                variantTitle: selectedVariant?.title || '',
+                quantity: 1,
+              },
+            ],
+          }}
+        />
+      </div>
+      <ProductInformationSection descriptionHtml={descriptionHtml} />
+      <RelatedProductSection data={relatedProducts} />
+      <TestimonialsSection />
+    </>
   );
 }
 
@@ -177,13 +279,38 @@ const PRODUCT_VARIANT_FRAGMENT = `#graphql
 ` as const;
 
 const PRODUCT_FRAGMENT = `#graphql
-  fragment ProductDetails on Product {
+  fragment Product on Product {
     id
     title
     vendor
     handle
     descriptionHtml
     description
+    collections(first: 1) {
+      nodes {
+        title
+        handle
+      }
+    }
+    media(first: 10) {
+      nodes {
+        ... on MediaImage {
+          image {
+            id
+            url
+            altText
+            width
+            height
+          }
+        }
+      }
+    }
+    metafields(identifiers: [
+      { namespace: "custom", key: "short_description" }
+    ]) {
+      key
+      value
+    }
     encodedVariantExistence
     encodedVariantAvailability
     options {
@@ -218,14 +345,14 @@ const PRODUCT_FRAGMENT = `#graphql
 ` as const;
 
 const PRODUCT_QUERY = `#graphql
-  query ProductWithSelectedOptions(
+  query Product(
     $country: CountryCode
     $handle: String!
     $language: LanguageCode
     $selectedOptions: [SelectedOptionInput!]!
   ) @inContext(country: $country, language: $language) {
     product(handle: $handle) {
-      ...ProductDetails
+      ...Product
     }
   }
   ${PRODUCT_FRAGMENT}

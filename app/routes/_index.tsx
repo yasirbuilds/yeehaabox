@@ -6,9 +6,20 @@ import type {
   FeaturedCollectionFragment,
   RecommendedProductsQuery,
 } from 'storefrontapi.generated';
+import { seoData } from '~/lib/seoData';
 
 export const meta: MetaFunction = () => {
-  return [{title: 'Hydrogen | Home'}];
+  return [
+    {title: seoData.home.title},
+    {
+      property: 'og:title',
+      content: seoData.home.title,
+    },
+    {
+      name: 'description',
+      content: seoData.home.description,
+    },
+  ];
 };
 
 export async function loader(args: LoaderFunctionArgs) {

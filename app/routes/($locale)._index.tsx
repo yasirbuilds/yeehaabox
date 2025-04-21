@@ -18,9 +18,20 @@ import FeaturedProductSection from '~/components/sections/FeaturedProductSection
 import RecentBlogSection from '~/components/sections/RecentBlogSection';
 import TestimonialsSection from '~/components/sections/TestimonialSection';
 import {ALL_COLLECTIONS_QUERY, BLOGS_QUERY, FEATURED_PRODUCTS_QUERY, OUR_PRODUCTS_QUERY} from '~/lib/queries';
+import { seoData } from '~/lib/seoData';
 
 export const meta: MetaFunction = () => {
-  return [{title: 'YeehaBox | Home'}];
+  return [
+    {title: seoData.home.title},
+    {
+      property: 'og:title',
+      content: seoData.home.title,
+    },
+    {
+      name: 'description',
+      content: seoData.home.description,
+    },
+  ];
 };
 
 export async function loader(args: LoaderFunctionArgs) {

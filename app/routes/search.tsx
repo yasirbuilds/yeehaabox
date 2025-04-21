@@ -13,7 +13,7 @@ import {
 } from '~/lib/search';
 
 export const meta: MetaFunction = () => {
-  return [{title: `Hydrogen | Search`}];
+  return [{title: `YeehaBox | Search`}];
 };
 
 export async function loader({request, context}: LoaderFunctionArgs) {

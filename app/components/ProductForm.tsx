@@ -7,14 +7,16 @@ import type {
 import {AddToCartButton} from './AddToCartButton';
 import {useAside} from './Aside';
 import type {ProductFragment} from 'storefrontapi.generated';
-import {useState, useEffect} from 'react';
+import {useState, useEffect, SetStateAction} from 'react';
 
 export function ProductForm({
   productOptions,
   selectedVariant,
+  setSelectedImageIndex
 }: {
   productOptions: MappedProductOptions[];
   selectedVariant: ProductFragment['selectedOrFirstAvailableVariant'];
+  setSelectedImageIndex: React.Dispatch<React.SetStateAction<number | null>>; 
 }) {
   const navigate = useNavigate();
   const {open} = useAside();
@@ -58,6 +60,7 @@ export function ProductForm({
                       prefetch="intent"
                       preventScrollReset
                       replace
+                      onClick={()=>{setSelectedImageIndex(null)}}
                       to={`/products/${handle}?${variantUriQuery}`}
                       style={{
                         border:
@@ -93,20 +96,16 @@ export function ProductForm({
                       key={option.name + name}
                       style={{
                         border:
-                          option.name.toLowerCase() !== 'color'
+                          option.name.toLowerCase() === 'color'
                             ? selected
-                              ? '2px solid #C6C6C6'
+                              ? '2px solid #FFAB00' // Highlight border for selected color
                               : '1px solid transparent'
-                            : 'none',
+                            : selected
+                            ? '2px solid #C6C6C6'
+                            : '1px solid transparent',
                         opacity: available ? 1 : 0.3,
-                        padding:
-                          option.name.toLowerCase() === 'color'
-                            ? '0'
-                            : undefined,
-                        borderRadius:
-                          option.name.toLowerCase() === 'color'
-                            ? '50%'
-                            : undefined,
+                        padding: option.name.toLowerCase() === 'color' ? '0' : undefined,
+                        borderRadius: option.name.toLowerCase() === 'color' ? '0%' : undefined,
                       }}
                       disabled={!exists}
                       onClick={() => {
@@ -115,6 +114,7 @@ export function ProductForm({
                             replace: true,
                             preventScrollReset: true,
                           });
+                        setSelectedImageIndex(null);
                         }
                       }}
                     >
