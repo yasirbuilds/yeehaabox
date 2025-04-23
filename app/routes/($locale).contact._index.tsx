@@ -4,9 +4,20 @@ import RecentBlogSection from '~/components/sections/RecentBlogSection';
 import {LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {BLOGS_QUERY} from '~/lib/queries';
 import {MetaFunction, useLoaderData} from '@remix-run/react';
+import { seoData } from '~/lib/seoData';
 
 export const meta: MetaFunction = () => {
-  return [{title: 'YeehaBox | Contact'}];
+  return [
+    {title: seoData.contact.title},
+    {
+      property: 'og:title',
+      content: seoData.contact.title,
+    },
+    {
+      name: 'description',
+      content: seoData.contact.description,
+    },
+  ];
 };
 
 export async function loader(args: LoaderFunctionArgs) {

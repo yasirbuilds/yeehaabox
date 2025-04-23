@@ -6,9 +6,20 @@ import TestimonialsSection from '~/components/sections/TestimonialSection';
 import {BLOGS_QUERY} from '~/lib/queries';
 import {LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {MetaFunction, useLoaderData} from '@remix-run/react';
+import { seoData } from '~/lib/seoData';
 
 export const meta: MetaFunction = () => {
-  return [{title: 'YeehaBox | About'}];
+  return [
+    {title: seoData.about.title},
+    {
+      property: 'og:title',
+      content: seoData.about.title,
+    },
+    {
+      name: 'description',
+      content: seoData.about.description,
+    },
+  ];
 };
 
 export async function loader(args: LoaderFunctionArgs) {
