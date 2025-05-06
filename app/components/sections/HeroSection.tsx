@@ -30,7 +30,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <div
-      className="hero-section bg-cover bg-center bg-no-repeat md:h-[60vh] h-[350px] relative flex justify-center items-center md:items-end md:pb-20 -z-10 px-4"
+      className="hero-section bg-cover bg-center bg-no-repeat md:h-[80vh] h-[350px] relative flex justify-center items-center md:items-end md:pb-20 -z-10 px-4"
       style={{
         backgroundImage: `url('${backgroundImage}')`,
       }}

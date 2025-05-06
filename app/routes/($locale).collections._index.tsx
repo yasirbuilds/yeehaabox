@@ -52,7 +52,7 @@ export default function Collections() {
 
   return (
     <>
-      <HeroSection heading="Our Shop" backgroundImage="/Images/Prod_Img.webp" />
+      <HeroSection heading="Our Shop" backgroundImage="/Images/Shop_Hero.jpg" />
       <div className="py-12 px-4 md:px-16">
         <div className="collections">
           <PaginatedResourceSection

@@ -2,7 +2,7 @@ import {Link} from '@remix-run/react';
 
 const HomeHeroSection = () => {
   return (
-    <section className="md:bg-[url('/Images/Home_Hero_Img.webp')] bg-[url('/Images/Hero_Img_Mb.png')] bg-cover bg-center bg-no-repeat md:h-screen h-[80vh]">
+    <section className="md:bg-[url('/Images/Ab_h.jpg')] bg-[url('/Images/Hero_Img_Mb.png')] bg-cover bg-center bg-no-repeat md:h-screen h-[80vh]">
       <div className="flex flex-col justify-end h-full md:pl-16 pl-4 pb-12">
         <h1 className="md:!text-7xl !text-5xl text-white uppercase !mb-7">
           Train Strong, <br />

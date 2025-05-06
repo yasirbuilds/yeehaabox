@@ -32,7 +32,7 @@ export default function About() {
     <div>
       <HeroSection
         heading="Contact us"
-        backgroundImage="/Images/Contact_Hero_Img.webp"
+        backgroundImage="/Images/Contact_Hero.jpg"
       />
       <ContactFormSection />
       <div className='mb-12'>
