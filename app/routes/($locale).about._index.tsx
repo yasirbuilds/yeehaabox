@@ -6,9 +6,24 @@ import TestimonialsSection from '~/components/sections/TestimonialSection';
 import {BLOGS_QUERY} from '~/lib/queries';
 import {LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {MetaFunction, useLoaderData} from '@remix-run/react';
+import { seoData } from '~/lib/seoData';
 
 export const meta: MetaFunction = () => {
-  return [{title: 'YeehaaBox | About'}];
+  return [
+    {title: seoData.about.title},
+    {
+      property: 'og:title',
+      content: seoData.about.title,
+    },
+    {
+      name: 'description',
+      content: seoData.about.description,
+    },
+    {property: 'og:image', content: seoData.about.image},
+    {property: 'og:image:width', content: '1200'},
+    {property: 'og:image:height', content: '630'},
+    {property: 'og:image:alt', content: 'About YeehaaBox – Premium Fight & Fitness Gear'},
+  ];
 };
 
 export async function loader(args: LoaderFunctionArgs) {

@@ -4,9 +4,27 @@ import RecentBlogSection from '~/components/sections/RecentBlogSection';
 import {LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {BLOGS_QUERY} from '~/lib/queries';
 import {MetaFunction, useLoaderData} from '@remix-run/react';
+import {seoData} from '~/lib/seoData';
 
 export const meta: MetaFunction = () => {
-  return [{title: 'YeehaaBox | Contact'}];
+  return [
+    {title: seoData.contact.title},
+    {
+      property: 'og:title',
+      content: seoData.contact.title,
+    },
+    {
+      name: 'description',
+      content: seoData.contact.description,
+    },
+    {property: 'og:image', content: seoData.contact.image},
+    {property: 'og:image:width', content: '1200'},
+    {property: 'og:image:height', content: '630'},
+    {
+      property: 'og:image:alt',
+      content: 'Contact YeehaaBox – Gym & Boxing Equipment Support',
+    },
+  ];
 };
 
 export async function loader(args: LoaderFunctionArgs) {
@@ -35,8 +53,8 @@ export default function About() {
         backgroundImage="/Images/Contact_Hero.jpg"
       />
       <ContactFormSection />
-      <div className='mb-12'>
-      <RecentBlogSection data={data?.blogs} />
+      <div className="mb-12">
+        <RecentBlogSection data={data?.blogs} />
       </div>
     </div>
   );

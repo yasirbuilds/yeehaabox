@@ -31,6 +31,10 @@ export const meta: MetaFunction = () => {
       name: 'description',
       content: seoData.home.description,
     },
+    {property: 'og:image', content: seoData.home.image},
+    {property: 'og:image:width', content: '1200'},
+    {property: 'og:image:height', content: '630'},
+    {property: 'og:image:alt', content: 'YeehaaBox – Premium Boxing & Gym Equipment'},
   ];
 };
 
