@@ -4,7 +4,7 @@ import {Link} from '@remix-run/react';
 
 export function Footer() {
   return (
-    <footer className="bg-[url('/Images/Footer_Bg.png')] bg-cover bg-center bg-no-repeat text-white">
+    <footer className="bg-[url('/Images/Footer_BG_.png')] bg-cover bg-center bg-no-repeat text-white">
       <div className="flex justify-center items-center mt-12">
         <div className="flex flex-col md:flex-row justify-between md:items-center md:w-9/12 mx-auto gap-y-5">
           {FOOTER.qualities.map((item, index) => (
