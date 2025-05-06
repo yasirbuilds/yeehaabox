@@ -34,7 +34,7 @@ export default function About() {
     <div>
       <HeroSection
         heading="About"
-        backgroundImage="/Images/About_Hero_Img.webp"
+        backgroundImage="/Images/About-Hero.jpg"
       />
       <AboutSection
         leftImage="/Images/About_Image_02.webp"

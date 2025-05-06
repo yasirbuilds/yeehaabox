@@ -55,7 +55,7 @@ export default function Blogs() {
     <div>
       <HeroSection
         heading="Blogs"
-        backgroundImage="/Images/Blog_Hero_Img.webp"
+        backgroundImage="/Images/Blog_H.jpg"
       />
       <div className="md:py-20 py-10 px-4 md:px-16">
         <PaginatedResourceSection connection={blogs}>
