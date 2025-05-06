@@ -59,7 +59,7 @@ const RelatedProductSection: React.FC<RelatedProductSectionProps> = ({data}) => 
                   <Image
                     src={item.node.featuredImage.url}
                     alt={item.node.title}
-                    className="object-cover w-full h-full"
+                    className="object-contain w-full h-full"
                   />
                   {!item.node.variants.nodes[0]?.availableForSale && (
                     <div className="absolute top-2 right-0 bg-[#FD6E0E] flex justify-center items-center w-fit text-white text-sm px-3">

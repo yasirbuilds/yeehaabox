@@ -49,7 +49,7 @@ export default function About() {
     <div>
       <HeroSection
         heading="About"
-        backgroundImage="/Images/About-Hero.jpg"
+        backgroundImage="/Images/Ab_h.jpg"
       />
       <AboutSection
         leftImage="/Images/About_Image_02.webp"
