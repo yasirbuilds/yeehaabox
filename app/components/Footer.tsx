@@ -4,9 +4,9 @@ import {Link} from '@remix-run/react';
 
 export function Footer() {
   return (
-    <footer className="bg-[url('/Images/Footer_Bg.png')] bg-cover bg-center bg-no-repeat text-white">
+    <footer className="bg-[url('/Images/Footer_BG_.png')] bg-cover bg-center bg-no-repeat text-white">
       <div className="flex justify-center items-center mt-12">
-        <div className="flex flex-col md:flex-row justify-between md:items-center md:w-9/12 mx-auto gap-y-5">
+        <div className="flex flex-col md:flex-row justify-between md:items-center md:w-9/12 mx-auto gap-5">
           {FOOTER.qualities.map((item, index) => (
             <div
               key={index}
@@ -138,7 +138,7 @@ export function Footer() {
         </div>
       </div>
       <div className="md:mt-24 mt-10 md:w-9/12 mx-auto flex justify-center md:justify-start gap-2 md:py-8 py-4 border-t border-[#3A3A3A] text-sm md:text-base">
-        <p>Yeeha Box</p>
+        <p>Yeehaa Box</p>
         <p className="text-[#A5A19F]"> © 2025. All rights reserved.</p>
       </div>
     </footer>

@@ -4,9 +4,24 @@ import {getPaginationVariables, Image} from '@shopify/hydrogen';
 import type {CollectionFragment} from 'storefrontapi.generated';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import HeroSection from '~/components/sections/HeroSection';
+import { seoData } from '~/lib/seoData';
 
 export const meta: MetaFunction = () => {
-  return [{title: 'YeehaBox | Collections'}];
+  return [
+    {title: seoData.collectionPage.title},
+    {
+      property: 'og:title',
+      content: seoData.collectionPage.title,
+    },
+    {
+      name: 'description',
+      content: seoData.collectionPage.description,
+    },
+     {property: 'og:image', content: seoData.collectionPage.image},
+        {property: 'og:image:width', content: '1200'},
+        {property: 'og:image:height', content: '630'},
+        {property: 'og:image:alt', content: 'YeehaaBox – Pro Boxing & Gym Gear'},
+  ];
 };
 
 export async function loader(args: LoaderFunctionArgs) {
@@ -52,7 +67,7 @@ export default function Collections() {
 
   return (
     <>
-      <HeroSection heading="Our Shop" backgroundImage="/Images/Prod_Img.webp" />
+      <HeroSection heading="Our Shop" backgroundImage="/Images/Shop_Hero.jpg" />
       <div className="py-12 px-4 md:px-16">
         <div className="collections">
           <PaginatedResourceSection

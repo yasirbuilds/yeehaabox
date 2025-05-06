@@ -76,8 +76,7 @@ const RecentBlogSection: React.FC<RecentBlogSectionProps> = ({data}) => {
           Recent Articles
         </h2>
         <p className="text-center text-[#7F7979] md:w-[40%] mx-auto">
-          Adipiscing elit, sed do euismod tempor incidunt ut labore et dolore
-          magna aliqua. Ut enim ad minim veniam.
+        Stay updated with the latest tips, training guides, and stories from the world of boxing and fitness. Read our newest blog posts to level up your game.
         </p>
       </div>
 

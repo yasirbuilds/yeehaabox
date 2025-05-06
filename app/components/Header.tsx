@@ -27,53 +27,50 @@ export function Header({
   publicStoreDomain,
 }: HeaderProps) {
   const {shop, menu} = header;
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false); // State for sidebar visibility
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  // Toggle sidebar
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
   };
 
   return (
-    <header className="grid grid-cols-3 items-center md:py-4 py-3 md:mx-16 mx-4 absolute z- top-12 right-0 left-0">
-      {/* Desktop Menu */}
-      <div className="md:flex items-center gap-5 hidden">
-        {HEADER.Menus.map((menu, index) => (
-          <div key={index} className="uppercase">
-            <Link to={menu.url}>
-              <p className="text-white">{menu.name}</p>
-            </Link>
-          </div>
-        ))}
+    <header className="flex justify-between items-center md:py-4 py-3 md:mx-16 mx-4 absolute z- top-12 right-0 left-0">
+      {/* Desktop: Logo + Menu */}
+      <div className="flex items-center flex-1">
+        {/* Logo always left */}
+        <div className="mr-7">
+          <Logo />
+        </div>
+        {/* Desktop Menu */}
+        <div className="md:flex items-center gap-5 hidden">
+          {HEADER.Menus.map((menu, index) => (
+            <div key={index} className="uppercase">
+              <Link to={menu.url}>
+                <p className="text-white">{menu.name}</p>
+              </Link>
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Mobile Menu Icon */}
-      <div className="md:hidden col-start-1">
-        <button onClick={toggleSidebar}>
+      {/* Header CTAs (Cart, Search, Login) */}
+      <div className="flex items-center gap-4">
+        <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
+        <button onClick={toggleSidebar} className="md:hidden">
           <h3 className="text-white text-xl">☰</h3>
         </button>
       </div>
 
-      {/* Logo */}
-      <div className="justify-self-center col-start-2">
-        <Logo />
-      </div>
-
-      {/* Header CTAs (Cart, Search, Login) */}
-      <div className="justify-self-end col-start-3">
-        <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
-      </div>
-
-      {/* Mobile Sidebar */}
+      {/* Mobile Sidebar (from right) */}
       <div
-        className={`fixed inset-y-0 left-0 w-64 bg-white z-50 transform transition-transform duration-300 ease-in-out ${
-          isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 right-0 w-64 bg-white z-50 transform transition-transform duration-300 ease-in-out ${
+          isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div className="p-5">
           <div className="flex justify-between items-center mb-6">
-            <div className='w-[80px]'>
-            <Logo />
+            <div className="w-[80px]">
+              <Logo />
             </div>
             <button onClick={toggleSidebar} className="mb-5">
               ✕

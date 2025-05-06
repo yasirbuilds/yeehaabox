@@ -29,7 +29,7 @@ import {useState} from 'react';
 import IconClose from '~/components/icons/IconClose';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [{title: `YeehaBox | ${data?.collection.title ?? ''} Collection`}];
+  return [{title: `YeehaaBox | ${data?.collection.title ?? ''} Collection`}];
 };
 
 export async function loader(args: LoaderFunctionArgs) {
@@ -146,7 +146,7 @@ export default function Collection() {
     <>
       <HeroSection
         heading={collection?.title}
-        backgroundImage="/Images/Prod_Img.webp"
+        backgroundImage="/Images/Shop_Hero.jpg"
       />
       <div className="py-12 px-4 md:px-16">
         <div className="flex flex-col md:flex-row gap-10">

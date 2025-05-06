@@ -42,6 +42,15 @@ const ProductInformationSection = ({
                       }}
                       className="prod-desc"
                     />
+                  ) : Array.isArray(item.description) ? (
+                    <div className="space-y-4">
+                      {item.description.map((deliveryItem, idx) => (
+                        <div key={idx}>
+                          <h4 className="font-semibold mb-2 text-black">{deliveryItem.title}</h4>
+                          <p>{deliveryItem.text}</p>
+                        </div>
+                      ))}
+                    </div>
                   ) : (
                     item.description
                   )}

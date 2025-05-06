@@ -9,7 +9,6 @@ import {
   Image,
 } from '@shopify/hydrogen';
 import {ProductPrice} from '~/components/ProductPrice';
-import {ProductImage} from '~/components/ProductImage';
 import {ProductForm} from '~/components/ProductForm';
 import HeroSection from '~/components/sections/HeroSection';
 import RelatedProductSection from '~/components/sections/RelatedProductSection';
@@ -21,7 +20,7 @@ import {useState} from 'react';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [
-    {title: `YeehaBox | ${data?.product.title ?? ''}`},
+    {title: `YeehaaBox | ${data?.product.title ?? ''}`},
     {
       rel: 'canonical',
       href: `/products/${data?.product.handle}`,
@@ -116,11 +115,11 @@ export default function Product() {
 
   return (
     <>
-      <HeroSection heading={title} backgroundImage="/Images/Prod_Img.webp" />
+      <HeroSection heading={title} backgroundImage="/Images/Prod_Hero.jpg" />
       <div className="my-16 px-4 md:px-16 flex flex-col md:flex-row justify-between gap-10">
         <div className="flex flex-col-reverse md:flex-row  gap-3 md:w-[65%] w-full">
         <div className="w-full md:w-[19%]">
-        <div className="grid md:grid-cols-1 grid-cols-3 gap-3">
+        <div className="grid md:grid-cols-1 grid-cols-4 md:gap-3 gap-1.5">
           {mediaImages.slice(0, 4).map((media: any, index: number) => (
             <div
               key={index}
@@ -129,22 +128,28 @@ export default function Product() {
               }`}
               onClick={() => setSelectedImageIndex(index)} 
             >
-              <ProductImage image={media.image} />
+              <Image
+                data={media.image}
+                alt={media.image.altText || 'Product Image'}
+                className="object-contain md:h-[160px] h-[80px]"
+              />
             </div>
           ))}
         </div>
       </div>
       
       <div className="w-full md:w-[81%] border border-[#DEDEDE] p-4">
-        <ProductImage
-          image={ mediaImages[selectedImageIndex]?.image || selectedVariant?.image }
+        <Image
+          data={ mediaImages[selectedImageIndex]?.image || selectedVariant?.image }
+          alt={mediaImages[selectedImageIndex]?.image?.altText || selectedVariant?.image?.altText || 'Product Image'}
+          className="object-contain md:h-[700px] h-[400px]"
         />
       </div>
         </div>
 
         <div className="product-main md:w-[35%] w-full">
           <div className='!text-[#6B6B6B] text-sm mb-5'>
-        <Link to="/" className='!text-[#6B6B6B]'>HOME</Link> / <span>{title}</span>
+        <Link to="/" className='!text-[#6B6B6B]'>HOME</Link> / <span>PRODUCTS /</span> <span>{title}</span>
         </div>
           <h1 className="md:text-3xl text-2xl uppercase">{title}</h1>
           {product.collections?.nodes[0] && (

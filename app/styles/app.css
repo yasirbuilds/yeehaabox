@@ -598,7 +598,7 @@ button.reset:hover:not(:has(> *)) {
 /*  */
 
 .logo-width {
-  width: 160px !important;
+  width: 150px !important;
 }
 
 @media (max-width: 768px) {

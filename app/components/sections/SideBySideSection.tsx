@@ -9,12 +9,7 @@ const SideBySideSection = () => {
           something for everyone.
         </h2>
         <p className="text-center text-[#7F7979] md:w-[75%] mx-auto md:text-base text-sm">
-          Sed ut perspiciatis unde omnis iste natus error sit voluptatem
-          accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae
-          ab illo inventore veritatis et quasi architecto beatae vitae dicta
-          sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit
-          aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos
-          qui ratione voluptatem sequi nesciunt.
+        Our collaboration with Morgan Sports Australia ensures access to a diverse range of equipment, from boxing gloves and protective gear to strength training essentials. We believe in providing durable, reliable, and performance-driven products that cater to both beginners and seasoned athletes. At Yeehaa Box, quality meets commitment, ensuring you have the tools you need to achieve your fitness goals.
         </p>
       </div>
       <div className="flex flex-col md:flex-row justify-center items-center md:gap-12 gap-6 md:mt-20 mt-10">
@@ -32,19 +27,14 @@ const SideBySideSection = () => {
             Shaping the healthy future
           </h2>
           <p className="text-[#7F7979] !pt-4 !pb-8 md:text-base text-sm">
-            Sed ut perspiciatis unde omnis iste natus error sit voluptatem
-            accusantium doloremque laudantium, totam rem aperiam, eaque ipsa
-            quae ab illo inventore veritatis et quasi architecto beatae vitae
-            dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit
-            aspernatur aut odit aut fugit, sed quia consequuntur magni dolores
-            eos qui ratione voluptatem sequi nesciunt.
+          We're more than just a store; we're a community dedicated to promoting health, wellness, and active lifestyles. By offering premium sports equipment, we aim to inspire individuals to embrace fitness, challenge their limits, and lead healthier lives. Join us in our mission to make quality training accessible to all, and let's build a fitter future together.
           </p>
-          <p className="text-[#7F7979] md:text-base text-sm">
+          {/* <p className="text-[#7F7979] md:text-base text-sm">
             Sed ut perspiciatis unde omnis iste natus error sit voluptatem
             accusantium doloremque laudantium, totam rem aperiam, eaque ipsa
             quae ab illo inventore veritatis et quasi architecto beatae vitae
             dicta sunt explicabo.
-          </p>
+          </p> */}
         </div>
       </div>
     </section>

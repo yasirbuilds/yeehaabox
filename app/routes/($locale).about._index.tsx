@@ -19,6 +19,10 @@ export const meta: MetaFunction = () => {
       name: 'description',
       content: seoData.about.description,
     },
+    {property: 'og:image', content: seoData.about.image},
+    {property: 'og:image:width', content: '1200'},
+    {property: 'og:image:height', content: '630'},
+    {property: 'og:image:alt', content: 'About YeehaaBox – Premium Fight & Fitness Gear'},
   ];
 };
 
@@ -45,7 +49,7 @@ export default function About() {
     <div>
       <HeroSection
         heading="About"
-        backgroundImage="/Images/About_Hero_Img.webp"
+        backgroundImage="/Images/About-Hero.jpg"
       />
       <AboutSection
         leftImage="/Images/About_Image_02.webp"

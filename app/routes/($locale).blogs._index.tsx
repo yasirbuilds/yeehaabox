@@ -4,10 +4,26 @@ import {getPaginationVariables} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import HeroSection from '~/components/sections/HeroSection';
 import {Image} from '@shopify/hydrogen';
+import { seoData } from '~/lib/seoData';
 
 export const meta: MetaFunction = () => {
-  return [{title: `YeehaBox | Blogs`}];
+  return [
+    {title: seoData.blogPage.title},
+    {
+      property: 'og:title',
+      content: seoData.blogPage.title,
+    },
+    {
+      name: 'description',
+      content: seoData.blogPage.description,
+    },
+    {property: 'og:image', content: seoData.blogPage.image},
+    {property: 'og:image:width', content: '1200'},
+    {property: 'og:image:height', content: '630'},
+    {property: 'og:image:alt', content: 'YeehaaBox Blog – Train Smarter, Fight Harder'},
+  ];
 };
+
 export async function loader(args: LoaderFunctionArgs) {
   // Start fetching non-critical data without blocking time to first byte
   const deferredData = loadDeferredData(args);
@@ -55,7 +71,7 @@ export default function Blogs() {
     <div>
       <HeroSection
         heading="Blogs"
-        backgroundImage="/Images/Blog_Hero_Img.webp"
+        backgroundImage="/Images/Blog_H.jpg"
       />
       <div className="md:py-20 py-10 px-4 md:px-16">
         <PaginatedResourceSection connection={blogs}>
