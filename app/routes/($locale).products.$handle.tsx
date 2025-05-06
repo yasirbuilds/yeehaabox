@@ -119,7 +119,7 @@ export default function Product() {
       <div className="my-16 px-4 md:px-16 flex flex-col md:flex-row justify-between gap-10">
         <div className="flex flex-col-reverse md:flex-row  gap-3 md:w-[65%] w-full">
         <div className="w-full md:w-[19%]">
-        <div className="grid md:grid-cols-1 grid-cols-3 gap-3">
+        <div className="grid md:grid-cols-1 grid-cols-4 md:gap-3 gap-1.5">
           {mediaImages.slice(0, 4).map((media: any, index: number) => (
             <div
               key={index}
@@ -131,7 +131,7 @@ export default function Product() {
               <Image
                 data={media.image}
                 alt={media.image.altText || 'Product Image'}
-                className="object-contain h-[160px]"
+                className="object-contain md:h-[160px] h-[80px]"
               />
             </div>
           ))}
@@ -142,7 +142,7 @@ export default function Product() {
         <Image
           data={ mediaImages[selectedImageIndex]?.image || selectedVariant?.image }
           alt={mediaImages[selectedImageIndex]?.image?.altText || selectedVariant?.image?.altText || 'Product Image'}
-          className="object-contain h-[700px]"
+          className="object-contain md:h-[700px] h-[400px]"
         />
       </div>
         </div>
