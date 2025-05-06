@@ -3,7 +3,7 @@ import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import HeroSection from '~/components/sections/HeroSection';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [{title: `YeehaBox | ${data?.article.title ?? ''} article`}];
+  return [{title: `YeehaaBox | ${data?.article.title ?? ''} article`}];
 };
 
 export async function loader(args: LoaderFunctionArgs) {

@@ -6,7 +6,7 @@ import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import HeroSection from '~/components/sections/HeroSection';
 
 export const meta: MetaFunction = () => {
-  return [{title: 'YeehaBox | Collections'}];
+  return [{title: 'YeehaaBox | Collections'}];
 };
 
 export async function loader(args: LoaderFunctionArgs) {

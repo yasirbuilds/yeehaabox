@@ -29,7 +29,7 @@ import {useState} from 'react';
 import IconClose from '~/components/icons/IconClose';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [{title: `YeehaBox | ${data?.collection.title ?? ''} Collection`}];
+  return [{title: `YeehaaBox | ${data?.collection.title ?? ''} Collection`}];
 };
 
 export async function loader(args: LoaderFunctionArgs) {

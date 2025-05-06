@@ -35,7 +35,7 @@ const FeaturedProductSection: React.FC<FeaturedProductSectionProps> = ({
   }, []);
 
   return (
-    <section className="bg-[url('/Images/Featured_Product_Bg.webp')] bg-cover bg-center bg-no-repeat py-12 text-white">
+    <section className="bg-[#FD6E0E] py-12 text-white">
       <h2 className="md:text-[42px] text-4xl uppercase text-center !mb-8">
         Featured products
       </h2>
@@ -76,7 +76,7 @@ const FeaturedProductSection: React.FC<FeaturedProductSectionProps> = ({
       {Marquee ? (
         <Marquee autoFill speed={50}>
           <div className="flex items-center mx-4">
-            <h2 className="md:text-[140px] text-[60px] uppercase">YeehaBox</h2>
+            <h2 className="md:text-[140px] text-[60px] uppercase">Yeehaa Box</h2>
             <Image
               src="/Images/Dot_Img.svg"
               alt=""
@@ -84,7 +84,7 @@ const FeaturedProductSection: React.FC<FeaturedProductSectionProps> = ({
               height={18}
               className="mx-8"
             />
-            <h2 className="md:text-[140px] text-[60px] uppercase">YeehaBox</h2>
+            <h2 className="md:text-[140px] text-[60px] uppercase">Yeehaa Box</h2>
             <Image
               src="/Images/Dot_Img.svg"
               alt=""
@@ -92,7 +92,7 @@ const FeaturedProductSection: React.FC<FeaturedProductSectionProps> = ({
               height={16}
               className="mx-8"
             />
-            <h2 className="md:text-[140px] text-[60px] uppercase">YeehaBox</h2>
+            <h2 className="md:text-[140px] text-[60px] uppercase">Yeehaa Box</h2>
             <Image
               src="/Images/Dot_Img.svg"
               alt=""
@@ -105,7 +105,7 @@ const FeaturedProductSection: React.FC<FeaturedProductSectionProps> = ({
       ) : (
         <div className="mt-12 h-[140px] flex items-center">
           <div className="flex items-center mx-4">
-            <h2 className="md:text-[140px] text-[60px] uppercase">YeehaBox</h2>
+            <h2 className="md:text-[140px] text-[60px] uppercase">Yeehaa Box</h2>
           </div>
         </div>
       )}

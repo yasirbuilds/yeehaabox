@@ -20,7 +20,7 @@ import {useState} from 'react';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [
-    {title: `YeehaBox | ${data?.product.title ?? ''}`},
+    {title: `YeehaaBox | ${data?.product.title ?? ''}`},
     {
       rel: 'canonical',
       href: `/products/${data?.product.handle}`,

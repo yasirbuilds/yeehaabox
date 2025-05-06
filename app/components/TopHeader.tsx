@@ -2,10 +2,9 @@ import {Marquee} from './Marquee';
 
 export const TopHeader = () => {
   const promotionalTexts = [
-    ' Free shipping for orders over $49',
-    ' Free shipping for orders over $49',
-    ' Free shipping for orders over $49',
-    ' Free shipping for orders over $49',
+    'Elevate Your Training—Gear Up with Morgan Sports Australia!',
+    'Quality Meets Performance—Train Harder, Last Longer!',
+    'Your Fitness Journey Starts Here—Premium Equipment for Champions!',
   ];
 
   return (

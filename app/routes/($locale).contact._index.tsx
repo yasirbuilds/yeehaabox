@@ -6,7 +6,7 @@ import {BLOGS_QUERY} from '~/lib/queries';
 import {MetaFunction, useLoaderData} from '@remix-run/react';
 
 export const meta: MetaFunction = () => {
-  return [{title: 'YeehaBox | Contact'}];
+  return [{title: 'YeehaaBox | Contact'}];
 };
 
 export async function loader(args: LoaderFunctionArgs) {

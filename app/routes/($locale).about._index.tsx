@@ -8,7 +8,7 @@ import {LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {MetaFunction, useLoaderData} from '@remix-run/react';
 
 export const meta: MetaFunction = () => {
-  return [{title: 'YeehaBox | About'}];
+  return [{title: 'YeehaaBox | About'}];
 };
 
 export async function loader(args: LoaderFunctionArgs) {
