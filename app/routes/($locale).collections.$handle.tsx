@@ -280,14 +280,12 @@ function ProductItem({
       prefetch="intent"
       to={variantUrl}
     >
-      <div className="border border-[#DEDEDE] p-4">
+      <div className="border border-[#DEDEDE] p-4 h-[400px] flex items-center justify-center overflow-hidden">
         {product.featuredImage && (
           <Image
             alt={product.featuredImage.altText || product.title}
-            aspectRatio="1/1"
             data={product.featuredImage}
-            loading={loading}
-            sizes="(min-width: 45em) 400px, 100vw"
+            className="object-contain w-full h-full max-w-full max-h-[360px]"
           />
         )}
       </div>

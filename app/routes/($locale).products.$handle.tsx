@@ -111,7 +111,7 @@ export default function Product() {
 
   const mediaImages = media?.nodes || [];
 
-  console.log("Selected Variant", selectedVariant , selectedImageIndex);
+  const filteredRelatedProducts = relatedProducts.filter((item: any) => item.node.id !== product.id);
 
   return (
     <>
@@ -240,7 +240,7 @@ export default function Product() {
         />
       </div>
       <ProductInformationSection descriptionHtml={descriptionHtml} />
-      <RelatedProductSection data={relatedProducts} />
+      <RelatedProductSection data={filteredRelatedProducts} />
       <TestimonialsSection />
     </>
   );
