@@ -9,7 +9,6 @@ import {
   Image,
 } from '@shopify/hydrogen';
 import {ProductPrice} from '~/components/ProductPrice';
-import {ProductImage} from '~/components/ProductImage';
 import {ProductForm} from '~/components/ProductForm';
 import HeroSection from '~/components/sections/HeroSection';
 import RelatedProductSection from '~/components/sections/RelatedProductSection';
@@ -129,15 +128,21 @@ export default function Product() {
               }`}
               onClick={() => setSelectedImageIndex(index)} 
             >
-              <ProductImage image={media.image} />
+              <Image
+                data={media.image}
+                alt={media.image.altText || 'Product Image'}
+                className="object-contain h-[160px]"
+              />
             </div>
           ))}
         </div>
       </div>
       
       <div className="w-full md:w-[81%] border border-[#DEDEDE] p-4">
-        <ProductImage
-          image={ mediaImages[selectedImageIndex]?.image || selectedVariant?.image }
+        <Image
+          data={ mediaImages[selectedImageIndex]?.image || selectedVariant?.image }
+          alt={mediaImages[selectedImageIndex]?.image?.altText || selectedVariant?.image?.altText || 'Product Image'}
+          className="object-contain h-[700px]"
         />
       </div>
         </div>
