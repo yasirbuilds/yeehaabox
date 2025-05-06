@@ -6,7 +6,7 @@ import HeroSection from '~/components/sections/HeroSection';
 import {Image} from '@shopify/hydrogen';
 
 export const meta: MetaFunction = () => {
-  return [{title: `YeehaBox | Blogs`}];
+  return [{title: `YeehaaBox | Blogs`}];
 };
 export async function loader(args: LoaderFunctionArgs) {
   // Start fetching non-critical data without blocking time to first byte
