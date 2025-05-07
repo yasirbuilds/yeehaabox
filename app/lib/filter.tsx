@@ -77,33 +77,18 @@ function FilterCheckbox({
   }>(optionId);
   const {optimisticData: clearFilters} =
     useOptimisticNavigationData<boolean>('clear-all-filters');
-  // const {themeContent} = useSanityThemeContent();
 
   let optionLabel = option.label;
 
-  // if (
-  //   option.id === 'filter.v.availability.1' &&
-  //   themeContent?.collection?.filterInStock
-  // ) {
-  //   optionLabel = themeContent?.collection?.filterInStock;
-  // } else if (
-  //   option.id === 'filter.v.availability.0' &&
-  //   themeContent?.collection?.filterOutOfStock
-  // ) {
-  //   optionLabel = themeContent?.collection?.filterOutOfStock;
-  // }
-
   // Use optimistic checked state while the navigation is pending
-  if (optimisticData) {
-    filterIsApplied = optimisticData.isFilterChecked;
-  }
-  // Here we can optimistically clear all filters
-  else if (clearFilters) {
-    filterIsApplied = false;
-  }
+  const isChecked = optimisticData 
+    ? optimisticData.isFilterChecked 
+    : clearFilters 
+      ? false 
+      : filterIsApplied;
 
   const handleToggleFilter = useCallback(() => {
-    const optimisticChecked = !filterIsApplied;
+    const optimisticChecked = !isChecked;
     const navigateTo = optimisticChecked ? addFilterLink : removeFilterLink;
 
     navigate(navigateTo, {
@@ -116,22 +101,20 @@ function FilterCheckbox({
         optimisticId: optionId,
       },
     });
-  }, [filterIsApplied, removeFilterLink, addFilterLink, navigate, optionId]);
+  }, [isChecked, removeFilterLink, addFilterLink, navigate, optionId]);
 
   return (
     <div
       className={cn([
         'flex items-center gap-2',
-        // If the navigation is pending, animate after a delay
-        // to avoid flickering when navigation is fast
         pending && 'pointer-events-none delay-500',
       ])}
     >
       <Checkbox
         aria-label={optionLabel}
-        checked={filterIsApplied} // Ensures it updates when filter is applied/removed
+        checked={isChecked}
         id={optionId}
-        onCheckedChange={handleToggleFilter} // Handles both checking and unchecking
+        onCheckedChange={handleToggleFilter}
       />
       <Label
         className={cn([
@@ -148,110 +131,6 @@ function FilterCheckbox({
 
 const PRICE_RANGE_FILTER_DEBOUNCE = 500;
 
-// export function PriceRangeFilter({
-//   appliedFilters,
-// }: {
-//   appliedFilters: AppliedFilter[];
-// }) {
-//   const location = useLocation();
-//   const params = useMemo(
-//     () => new URLSearchParams(location.search),
-//     [location.search],
-//   );
-//   const priceFilter = params.get(`${FILTER_URL_PREFIX}price`);
-//   const price = priceFilter
-//     ? (JSON.parse(priceFilter) as ProductFilter['price'])
-//     : undefined;
-//   const min = isNaN(Number(price?.min)) ? undefined : Number(price?.min);
-//   const max = isNaN(Number(price?.max)) ? undefined : Number(price?.max);
-//   const navigate = useNavigate();
-//   const {optimisticData} =
-//     useOptimisticNavigationData<boolean>('clear-all-filters');
-//   const [minPrice, setMinPrice] = useState(min);
-//   const [maxPrice, setMaxPrice] = useState(max);
-//   // const {themeContent} = useSanityThemeContent();
-
-//   useEffect(() => {
-//     // Reset prices when the user clears all filters
-//     if (optimisticData) {
-//       setMinPrice(undefined);
-//       setMaxPrice(undefined);
-//     }
-//   }, [optimisticData]);
-
-//   useEffect(() => {
-//     const timeout = setTimeout(() => {
-//       if (minPrice === undefined && maxPrice === undefined) {
-//         params.delete(`${FILTER_URL_PREFIX}price`);
-//         navigate(`${location.pathname}?${params.toString()}`, {
-//           preventScrollReset: true,
-//           replace: true,
-//         });
-//         return;
-//       }
-
-//       const price = {
-//         ...(minPrice === undefined ? {} : {min: minPrice}),
-//         ...(maxPrice === undefined ? {} : {max: maxPrice}),
-//       };
-
-//       const newParams = filterInputToParams({price}, params);
-//       navigate(`${location.pathname}?${newParams.toString()}`, {
-//         preventScrollReset: true,
-//         replace: true,
-//       });
-//     }, PRICE_RANGE_FILTER_DEBOUNCE); // typically like 300ms or 500ms
-
-//     return () => clearTimeout(timeout); // clear on new input before timeout fires
-//   }, [minPrice, maxPrice]);
-
-//   const onChangeMax = (event: SyntheticEvent) => {
-//     const value = (event.target as HTMLInputElement).value;
-//     const newMaxPrice = Number.isNaN(parseFloat(value))
-//       ? undefined
-//       : parseFloat(value);
-//     setMaxPrice(newMaxPrice);
-//   };
-
-//   const onChangeMin = (event: SyntheticEvent) => {
-//     const value = (event.target as HTMLInputElement).value;
-//     const newMinPrice = Number.isNaN(parseFloat(value))
-//       ? undefined
-//       : parseFloat(value);
-//     setMinPrice(newMinPrice);
-//   };
-
-//   return (
-//     <div className="flex flex-col gap-4">
-//       <label className="px-2">
-//         {/* <span>{themeContent?.collection?.from}</span> */}
-//         from
-//         <Input
-//           className="mt-1"
-//           min={0}
-//           name="minPrice"
-//           onChange={onChangeMin}
-//           placeholder={'$'}
-//           type="number"
-//           value={minPrice ?? ''}
-//         />
-//       </label>
-//       <label className="px-2">
-//         {/* <span>{themeContent?.collection?.to}</span> */}
-//         to
-//         <Input
-//           className="mt-1"
-//           min={0}
-//           name="maxPrice"
-//           onChange={onChangeMax}
-//           placeholder={'$'}
-//           type="number"
-//           value={maxPrice ?? ''}
-//         />
-//       </label>
-//     </div>
-//   );
-// }
 export function PriceRangeFilter({
   appliedFilters,
 }: {
@@ -355,7 +234,11 @@ function getAppliedFilter(
   appliedFilters: AppliedFilter[],
 ) {
   return appliedFilters.find((appliedFilter) => {
-    return JSON.stringify(appliedFilter.filter) === option.input;
+    const optionInput = typeof option.input === 'string' 
+      ? JSON.parse(option.input)
+      : option.input;
+    
+    return JSON.stringify(optionInput) === JSON.stringify(appliedFilter.filter);
   });
 }
 
@@ -378,7 +261,8 @@ function getFilterLink(
   location: ReturnType<typeof useLocation>,
 ) {
   const paramsClone = new URLSearchParams(params);
-  const newParams = filterInputToParams(rawInput, paramsClone);
+  const input = typeof rawInput === 'string' ? rawInput : JSON.stringify(rawInput);
+  const newParams = filterInputToParams(input, paramsClone);
   return `${location.pathname}?${newParams.toString()}`;
 }
 
@@ -392,14 +276,20 @@ function filterInputToParams(
       : rawInput;
 
   Object.entries(input).forEach(([key, value]) => {
-    if (params.has(`${FILTER_URL_PREFIX}${key}`, JSON.stringify(value))) {
-      return;
-    }
+    const paramKey = `${FILTER_URL_PREFIX}${key}`;
+    const paramValue = JSON.stringify(value);
+    
     if (key === 'price') {
       // For price, we want to overwrite
-      params.set(`${FILTER_URL_PREFIX}${key}`, JSON.stringify(value));
+      params.set(paramKey, paramValue);
+    } else if (params.has(paramKey)) {
+      // If the parameter already exists, don't add it again
+      const existingValue = params.get(paramKey);
+      if (existingValue !== paramValue) {
+        params.append(paramKey, paramValue);
+      }
     } else {
-      params.append(`${FILTER_URL_PREFIX}${key}`, JSON.stringify(value));
+      params.append(paramKey, paramValue);
     }
   });
 
@@ -511,20 +401,6 @@ export function getAppliedFilters({
         return null;
       }
 
-      // if (foundValue.id === 'filter.v.price') {
-      //   // Special case for price, we want to show the min and max values as the label.
-      //   const input = JSON.parse(foundValue.input as string) as ProductFilter;
-      //   const min = parseAsCurrency(input.price?.min ?? 0, locale);
-      //   const max = input.price?.max
-      //     ? parseAsCurrency(input.price.max, locale)
-      //     : '';
-      //   const label = min && max ? `${min} - ${max}` : 'Price';
-
-      //   return {
-      //     filter,
-      //     label,
-      //   };
-      // }
       return {
         filter,
         label: foundValue.label,

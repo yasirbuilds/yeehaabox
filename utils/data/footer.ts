@@ -23,9 +23,9 @@ export const FOOTER = {
   ],
   officeCol: {
     addressOne: 'Germany —',
-    addressTwo: '785 15h Street, Office 478 Berlin, De 81566',
+    addressTwo: 'Suite 1101, LEVEL 11, 338 Pitt St, Sydney NSW 2000',
     mail: 'hello@yeehaabox.com',
-    phone: '+1 840 841 25 69',
+    phone: '+1 300 932 344',
   },
   linksCol: [
     {title: 'Home', url: '/'},
@@ -36,7 +36,7 @@ export const FOOTER = {
   ],
   socialCol: [
     {title: 'Facebook', url: 'https://www.facebook.com/share/15nXqSTiwZ/?mibextid=wwXIfr'},
-    {title: 'Twitter-x', url: 'https://x.com/yeehaabox?s=21'},
+    {title: 'X', url: 'https://x.com/yeehaabox?s=21'},
     {title: 'Instagram', url: 'https://www.instagram.com/yeehaabox?igsh=MTRuaXVqNzJ0dDdhZA=='},
   ],
 };
