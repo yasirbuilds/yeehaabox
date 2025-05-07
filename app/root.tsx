@@ -8,6 +8,7 @@ import {
 } from '@remix-run/react';
 import favicon from '~/assets/favicon.ico';
 import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
+import {ScrollToTop} from '~/components/ScrollRestoration';
 
 export type RootLoader = typeof loader;
 
@@ -134,7 +135,12 @@ function loadDeferredData({context}: LoaderFunctionArgs) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <>
+      <ScrollToTop />
+      <Outlet />
+    </>
+  );
 }
 
 export function ErrorBoundary() {

@@ -77,6 +77,18 @@ export default function SearchPage() {
 }
 
 /**
+ * Validates and sanitizes the search term
+ */
+function isValidSearchTerm(term: string): boolean {
+  // Check if term contains only special characters or is empty after trimming
+  const trimmed = term.trim();
+  if (!trimmed) return false;
+  
+  // Require at least one alphanumeric character
+  return /[a-zA-Z0-9]/.test(trimmed);
+}
+
+/**
  * Regular search query and fragments
  * (adjust as needed)
  */
@@ -222,7 +234,23 @@ async function regularSearch({
   const {storefront} = context;
   const url = new URL(request.url);
   const variables = getPaginationVariables(request, {pageBy: 8});
-  const term = String(url.searchParams.get('q') || '');
+  const term = String(url.searchParams.get('q') || '').trim();
+
+  // If search term is invalid, return empty results
+  if (!isValidSearchTerm(term)) {
+    return {
+      type: 'regular',
+      term,
+      result: {
+        total: 0,
+        items: {
+          articles: { nodes: [] },
+          pages: { nodes: [] },
+          products: { nodes: [], pageInfo: { hasNextPage: false, hasPreviousPage: false, startCursor: null, endCursor: null } }
+        }
+      }
+    };
+  }
 
   // Search articles, pages, and products for the `q` term
   const {errors, ...items} = await storefront.query(SEARCH_QUERY, {
@@ -386,7 +414,9 @@ async function predictiveSearch({
   const limit = Number(url.searchParams.get('limit') || 10);
   const type = 'predictive';
 
-  if (!term) return {type, term, result: getEmptyPredictiveSearchResult()};
+  if (!term || !isValidSearchTerm(term)) {
+    return {type, term, result: getEmptyPredictiveSearchResult()};
+  }
 
   // Predictively search articles, collections, pages, products, and queries (suggestions)
   const {predictiveSearch: items, errors} = await storefront.query(

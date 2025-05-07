@@ -56,7 +56,7 @@ export function Footer() {
           <h3 className="font-semibold text-xl uppercase !mb-6">Links</h3>
           <div className="flex flex-col gap-4">
             {FOOTER.linksCol.map((item, index) => (
-              <Link to={item.url} key={index}>
+              <Link to={item.url} key={index} className='w-fit'>
                 <p className="text-[#F7F7F7]">{item.title}</p>
               </Link>
             ))}
@@ -66,7 +66,7 @@ export function Footer() {
           <h3 className="font-semibold text-xl uppercase !mb-6">Socials</h3>
           <div className="flex flex-col gap-4">
             {FOOTER.socialCol.map((item, index) => (
-              <Link to={item.url} key={index}>
+              <Link to={item.url} key={index} className='w-fit'>
                 <p className="text-[#F7F7F7]">{item.title}</p>
               </Link>
             ))}
@@ -79,7 +79,7 @@ export function Footer() {
             <h3 className="font-semibold text-lg uppercase !mb-6">Links</h3>
             <div className="flex flex-col gap-4">
               {FOOTER.linksCol.map((item, index) => (
-                <Link to={item.url} key={index}>
+                <Link to={item.url} key={index} className='w-fit'>
                   <p className="text-[#F7F7F7]">{item.title}</p>
                 </Link>
               ))}
@@ -89,7 +89,7 @@ export function Footer() {
             <h3 className="font-semibold text-lg uppercase !mb-6">Socials</h3>
             <div className="flex flex-col gap-4">
               {FOOTER.socialCol.map((item, index) => (
-                <Link to={item.url} key={index}>
+                <Link to={item.url} key={index} className='w-fit'>
                   <p className="text-[#F7F7F7]">{item.title}</p>
                 </Link>
               ))}
