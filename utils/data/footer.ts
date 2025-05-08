@@ -25,7 +25,7 @@ export const FOOTER = {
     addressOne: 'Australia —',
     addressTwo: 'Suite 1101, LEVEL 11, 338 Pitt St, Sydney NSW 2000',
     mail: 'hello@yeehaabox.com',
-    phone: '+1 300 932 344',
+    phone: '+61 1300 932 344',
   },
   linksCol: [
     {title: 'Home', url: '/'},
