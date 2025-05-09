@@ -57,7 +57,7 @@ export function DiscountCode() {
           </h2>
           <p className="text-white text-lg">
             Get 15% off on your first purchase by using code{' '}
-            <span className="font-bold">YEEHA15</span>. Start
+            <span className="font-bold">YEEHAA15</span>. Start
             shopping now and enjoy exclusive savings!
           </p>
         </div>
