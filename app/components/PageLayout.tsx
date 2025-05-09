@@ -13,6 +13,7 @@ import {SearchResultsPredictive} from '~/components/SearchResultsPredictive';
 import {TopHeader} from './TopHeader';
 import {ScrollProvider} from '~/context/ScrollContext';
 import {Image} from '@shopify/hydrogen';
+import {DiscountCode} from '~/components/DiscountCode';
 
 interface PageLayoutProps {
   cart: Promise<CartApiQueryFragment | null>;
@@ -48,6 +49,7 @@ export function PageLayout({
   }, []);
   return (
     <Aside.Provider>
+      <DiscountCode />
       <CartAside cart={cart} />
       <SearchAside />
       <MobileMenuAside header={header} publicStoreDomain={publicStoreDomain} />
