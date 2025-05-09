@@ -35,7 +35,7 @@ export function Footer() {
           <h3 className="font-semibold md:text-xl text-lg uppercase !mb-6">
             Office
           </h3>
-          <p className="text-[#CCCBC9] !mb-1">{FOOTER.officeCol.addressOne}</p>
+          {/* <p className="text-[#CCCBC9] !mb-1">{FOOTER.officeCol.addressOne}</p> */}
           <p className="text-[#CCCBC9] md:w-8/12 w-1/2 text-center md:text-start">
             {FOOTER.officeCol.addressTwo}
           </p>

@@ -35,8 +35,15 @@ export const FOOTER = {
     {title: 'Contacts', url: '/contact'},
   ],
   socialCol: [
-    {title: 'Facebook', url: 'https://www.facebook.com/share/15nXqSTiwZ/?mibextid=wwXIfr'},
-    {title: 'X', url: 'https://x.com/yeehaabox?s=21'},
-    {title: 'Instagram', url: 'https://www.instagram.com/yeehaabox?igsh=MTRuaXVqNzJ0dDdhZA=='},
+    {
+      title: 'Facebook',
+      url: 'https://www.facebook.com/share/15nXqSTiwZ/?mibextid=wwXIfr',
+    },
+    {
+      title: 'Instagram',
+      url: 'https://www.instagram.com/yeehaabox?igsh=MTRuaXVqNzJ0dDdhZA==',
+    },
+    {title: 'Pinterest', url: 'https://www.pinterest.com'},
+    {title: 'TikTok', url: 'https://www.tiktok.com'},
   ],
 };

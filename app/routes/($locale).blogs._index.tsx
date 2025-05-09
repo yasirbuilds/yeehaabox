@@ -93,7 +93,7 @@ export default function Blogs() {
                       className="group block overflow-hidden duration-300"
                     >
                       {article.image && (
-                        <div className="flex-1 flex items-center h-[320px]">
+                        <div className="flex items-center h-[320px]">
                           <Image
                             src={article.image.url}
                             alt={article.image.altText || article.title}

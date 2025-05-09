@@ -89,11 +89,11 @@ const RecentBlogSection: React.FC<RecentBlogSectionProps> = ({data}) => {
               className="embla__slide flex-grow-0 flex-shrink-0 basis-full md:basis-[24%]"
             >
               <div className="h-full flex flex-col md:mt-8 mt-5">
-                <div className="flex-1 flex items-center">
+                <div className="flex items-center h-[350px]">
                   <Image
                     src={article.node.image?.url || '/Images/Blog_Dummy_Image.webp'}
                     alt={article.node.image?.altText || article.node.title}
-                    className="object-cover w-full h-[370px]"
+                    className="object-cover w-full h-full"
                   />
                 </div>
                 <div className="text-sm flex items-center gap-5 mb-1">
