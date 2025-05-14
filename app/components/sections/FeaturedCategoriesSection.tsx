@@ -44,10 +44,10 @@ const FeaturedCategoriesSection: React.FC<ShopCategorySectionProps> = ({
           <Link
             to={`collections/${item.handle}`}
             key={index}
-            className="md:h-[370px] h-[160px] flex items-end md:p-6 p-3 bg-cover bg-center"
+            className="md:h-[370px] h-[160px] flex items-end bg-contain bg-no-repeat bg-center"
             style={{backgroundImage: `url(${item.image?.url})`}}
           >
-            <h3 className="md:text-2xl text-lg uppercase text-white">
+            <h3 className="md:text-2xl text-lg uppercase text-black">
               {item.title}
             </h3>
           </Link>

@@ -21,7 +21,8 @@ export default async function handleRequest(
       'https://cdn.shopify.com',
       'https://www.googletagmanager.com',
       'https://www.google-analytics.com',
-      // Add both hashes mentioned in the error
+      'https://static.klaviyo.com', // Klaviyo script source
+      'https://a.klaviyo.com', // Klaviyo API domain
       "'sha256-zn8yvnTx7PynxmxG0Q0KNHGe4aKpGZvzwEhdw0J7fFk='",
       "'sha256-6mr8Ar45quF21CJYeovhvdY0vU7X9dHx9GEqZ+raHu4='",
     ],
@@ -37,22 +38,37 @@ export default async function handleRequest(
       'https://*.analytics.google.com',
       'https://*.googletagmanager.com',
       'https://region1.google-analytics.com',
+      'https://a.klaviyo.com', // Klaviyo API domain
     ],
-    // Add frame-src and other directives directly in the config
     frameSrc: ["'self'", 'https://www.google.com'],
-    imgSrc: ["'self'", 'https:', 'data:'],
+    imgSrc: [
+      "'self'", 
+      'https:', 
+      'data:',
+      'https://static.klaviyo.com', // Klaviyo images
+    ],
     fontSrc: ["'self'", 'https:', 'data:'],
   });
 
-  // Update CSP with additional directives
-  const updatedCSP = header;// Allow fonts from any https source and data URIs
+  // Add Klaviyo script to the body
+  const klaviyoScript = `
+    (function() {
+      var script = document.createElement('script');
+      script.src = 'https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=YOUR_COMPANY_ID';
+      script.async = true;
+      document.head.appendChild(script);
+    })();
+  `;
 
   const body = await renderToReadableStream(
     <NonceProvider>
       <RemixServer context={remixContext} url={request.url} nonce={nonce} />
       <script
         dangerouslySetInnerHTML={{
-          __html: `window.__env = { nonce: "${nonce}" }`,
+          __html: `
+            window.__env = { nonce: "${nonce}" };
+            ${klaviyoScript}
+          `,
         }}
         nonce={nonce}
       />
@@ -72,7 +88,7 @@ export default async function handleRequest(
   }
 
   responseHeaders.set('Content-Type', 'text/html');
-  responseHeaders.set('Content-Security-Policy', updatedCSP);
+  responseHeaders.set('Content-Security-Policy', header);
   responseHeaders.set('X-Frame-Options', 'ALLOWALL');
 
   return new Response(body, {

@@ -1,6 +1,6 @@
 export const ALL_COLLECTIONS_QUERY = `#graphql
   query GetCollections {
-    collections(first: 5) {
+    collections(first: 4) {
       edges {
         node {
           id
@@ -174,3 +174,17 @@ export const FILTER_QUERY = `#graphql
     }
   }
 ` as const;
+
+export const HEADER_COLLECTIONS_QUERY = `#graphql
+  query GetHeaderCollections {
+    collections(first: 10, sortKey: TITLE) {
+      edges {
+        node {
+          id
+          title
+          handle
+        }
+      }
+    }
+  }
+`;

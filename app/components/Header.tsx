@@ -1,5 +1,5 @@
-import {Suspense, useState} from 'react';
-import {Await, Link, NavLink, useAsyncValue} from '@remix-run/react';
+import {Suspense, useState, useEffect} from 'react';
+import {Await, Link, NavLink, useAsyncValue, useLocation} from '@remix-run/react';
 import {
   type CartViewPayload,
   useAnalytics,
@@ -10,6 +10,7 @@ import {useAside} from '~/components/Aside';
 import {Logo} from './global/logo';
 import {Image} from '@shopify/hydrogen';
 import {HEADER} from 'utils/data/header';
+import {HEADER_COLLECTIONS_QUERY} from '~/lib/queries';
 
 interface HeaderProps {
   header: HeaderQuery;
@@ -28,13 +29,33 @@ export function Header({
 }: HeaderProps) {
   const {shop, menu} = header;
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [collections, setCollections] = useState([]);
+  const [isMobileCategoriesOpen, setMobileCategoriesOpen] = useState(false); // new state
+  const location = useLocation();
+  const isProductPage = location.pathname.includes('/products/');
+
+  // Fetch collections when component mounts
+  useEffect(() => {
+    async function fetchCollections() {
+      try {
+        const response = await fetch('/api/collections');
+        const data = await response.json();
+        setCollections(data.collections.edges);
+      } catch (error) {
+        console.error('Error fetching collections:', error);
+      }
+    }
+    fetchCollections();
+  }, []);
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
   };
 
   return (
-    <header className="flex justify-between items-center md:py-4 py-3 md:mx-16 mx-4 absolute z- top-12 right-0 left-0">
+    <header className={`flex justify-between items-center md:px-16 px-4 absolute top-[52px] right-0 left-0 ${
+      isProductPage ? 'bg-[url(/Images/Prod_Hero.jpg)] bg-center bg-no-repeat bg-cover py-2' : 'md:py-4 py-3'
+    }`}>
       {/* Desktop: Logo + Menu */}
       <div className="flex items-center flex-1">
         {/* Logo always left */}
@@ -44,10 +65,34 @@ export function Header({
         {/* Desktop Menu */}
         <div className="md:flex items-center gap-5 hidden">
           {HEADER.Menus.map((menu, index) => (
-            <div key={index} className="uppercase">
-              <Link to={menu.url}>
-                <p className="text-white">{menu.name}</p>
-              </Link>
+            <div key={index} className="uppercase relative group">
+              {menu.name === 'Categories' ? (
+                <>
+                  <Link to={menu.url}>
+                    <p className="text-white">{menu.name}</p>
+                  </Link>
+                  {/* Dropdown Menu */}
+                  <div className="absolute top-full left-0 mt-2 w-[400px] bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-in-out transform -translate-y-1 group-hover:translate-y-0">
+                    <div className="py-4 px-2 grid grid-cols-2">
+                      {collections.map(({node}, index) => (
+                        <Link
+                          key={node.id}
+                          to={`/collections/${node.handle}`}
+                          className={`block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 ${
+                            index < 5 ? 'border-b border-gray-100' : ''
+                          }`}
+                        >
+                          {node.title}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <Link to={menu.url}>
+                  <p className="text-white">{menu.name}</p>
+                </Link>
+              )}
             </div>
           ))}
         </div>
@@ -77,11 +122,45 @@ export function Header({
             </button>
           </div>
           <div className="flex flex-col space-y-4">
-            {HEADER.Menus.map((menu, index) => (
-              <Link key={index} to={menu.url} onClick={toggleSidebar}>
-                <p>{menu.name}</p>
-              </Link>
-            ))}
+            {HEADER.Menus.map((menu, index) => {
+              if (menu.name === 'Categories') {
+                return (
+                  <div key={index}>
+                    <button
+                      onClick={() => setMobileCategoriesOpen(!isMobileCategoriesOpen)}
+                      className="flex items-center justify-between w-full text-left"
+                    >
+                      <p>{menu.name}</p>
+                      <span>{isMobileCategoriesOpen ? '▲' : '▼'}</span>
+                    </button>
+                    {isMobileCategoriesOpen && (
+                      <div className="pl-4 flex flex-col space-y-3 mt-4">
+                        <Link
+                          to="/collections"
+                          onClick={toggleSidebar}
+                        >
+                          <p>All</p>
+                        </Link>
+                        {collections.map(({node}) => (
+                          <Link
+                            key={node.id}
+                            to={`/collections/${node.handle}`}
+                            onClick={toggleSidebar}
+                          >
+                            <p>{node.title}</p>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+              return (
+                <Link key={index} to={menu.url} onClick={toggleSidebar}>
+                  <p>{menu.name}</p>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </div>
