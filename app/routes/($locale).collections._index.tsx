@@ -102,16 +102,19 @@ function CollectionItem({
       to={`/collections/${collection.handle}`}
       prefetch="intent"
     >
-      {collection?.image && (
-        <Image
-          alt={collection.image.altText || collection.title}
-          aspectRatio="1/1"
-          data={collection.image}
-          loading={index < 3 ? 'eager' : undefined}
-          sizes="(min-width: 45em) 400px, 100vw"
-        />
-      )}
-      <h5 className='text-2xl mt-3 text-center uppercase'>{collection.title}</h5>
+      <div className="border border-[#DEDEDE] p-4 h-[400px] flex items-center justify-center overflow-hidden">
+        {collection?.image && (
+          <Image
+            alt={collection.image.altText || collection.title}
+            data={collection.image}
+            className="object-contain w-full h-full max-w-full max-h-[360px]"
+            loading={index < 3 ? 'eager' : undefined}
+          />
+        )}
+      </div>
+      <h4 className="md:text-xl text-lg font-semibold text-[#171414] mb-1 uppercase mt-3 text-center">
+        {collection.title}
+      </h4>
     </Link>
   );
 }

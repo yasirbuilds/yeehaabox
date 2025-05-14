@@ -448,6 +448,18 @@ export type CollectionFiltersQuery = {
   }>;
 };
 
+export type GetHeaderCollectionsQueryVariables = StorefrontAPI.Exact<{
+  [key: string]: never;
+}>;
+
+export type GetHeaderCollectionsQuery = {
+  collections: {
+    edges: Array<{
+      node: Pick<StorefrontAPI.Collection, 'id' | 'title' | 'handle'>;
+    }>;
+  };
+};
+
 export type FeaturedCollectionFragment = Pick<
   StorefrontAPI.Collection,
   'id' | 'title' | 'handle'
@@ -1395,7 +1407,7 @@ interface GeneratedQueryTypes {
     return: FooterQuery;
     variables: FooterQueryVariables;
   };
-  '#graphql\n  query GetCollections {\n    collections(first: 5) {\n      edges {\n        node {\n          id\n          title\n          handle\n          image {\n            url\n            altText\n          }\n        }\n      }\n    }\n  }\n': {
+  '#graphql\n  query GetCollections {\n    collections(first: 4) {\n      edges {\n        node {\n          id\n          title\n          handle\n          image {\n            url\n            altText\n          }\n        }\n      }\n    }\n  }\n': {
     return: GetCollectionsQuery;
     variables: GetCollectionsQueryVariables;
   };
@@ -1418,6 +1430,10 @@ interface GeneratedQueryTypes {
   '#graphql\n  query CollectionFilters(\n    $handle: String!\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(country: $country, language: $language) {\n    collection(handle: $handle) {\n      products(first: 10) {\n        filters {\n          id\n          label\n          values {\n            id\n            label\n            count\n            input\n          }\n        }\n      }\n    }\n  }\n': {
     return: CollectionFiltersQuery;
     variables: CollectionFiltersQueryVariables;
+  };
+  '#graphql\n  query GetHeaderCollections {\n    collections(first: 10, sortKey: TITLE) {\n      edges {\n        node {\n          id\n          title\n          handle\n        }\n      }\n    }\n  }\n': {
+    return: GetHeaderCollectionsQuery;
+    variables: GetHeaderCollectionsQueryVariables;
   };
   '#graphql\n  fragment FeaturedCollection on Collection {\n    id\n    title\n    image {\n      id\n      url\n      altText\n      width\n      height\n    }\n    handle\n  }\n  query FeaturedCollection($country: CountryCode, $language: LanguageCode)\n    @inContext(country: $country, language: $language) {\n    collections(first: 1, sortKey: UPDATED_AT, reverse: true) {\n      nodes {\n        ...FeaturedCollection\n      }\n    }\n  }\n': {
     return: FeaturedCollectionQuery;

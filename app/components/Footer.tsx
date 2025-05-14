@@ -1,8 +1,62 @@
 import {FOOTER} from 'utils/data/footer';
 import {Image} from '@shopify/hydrogen';
 import {Link} from '@remix-run/react';
+import {useState} from 'react';
 
 export function Footer() {
+  const [email, setEmail] = useState('');
+  const [isChecked, setIsChecked] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [message, setMessage] = useState('');
+  const [messageType, setMessageType] = useState<'success' | 'error'>('success');
+
+  const validateEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const handleSubmit = async () => {
+    if (!isChecked) {
+      setMessage('Please agree to the Privacy Policy');
+      setMessageType('error');
+      return;
+    }
+
+    if (!validateEmail(email)) {
+      setMessage('Please enter a valid email address');
+      setMessageType('error');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({email}),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Something went wrong');
+      }
+
+      setMessage(data.message || 'Thank you for subscribing!');
+      setMessageType('success');
+      setEmail('');
+      setIsChecked(false);
+    } catch (error) {
+      console.error('Error:', error);
+      setMessage(error.message || 'Something went wrong. Please try again later.');
+      setMessageType('error');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <footer className="bg-[url('/Images/Footer_BG_.png')] bg-cover bg-center bg-no-repeat text-white">
       <div className="flex justify-center items-center mt-12">
@@ -103,7 +157,7 @@ export function Footer() {
             Newsletter
           </h3>
           <div className="flex justify-between items-center border-b border-[#525252]">
-            <div className="flex">
+            <div className="flex flex-1">
               <Image
                 src="/Images/Mail.svg"
                 alt="Mail Icon"
@@ -113,24 +167,49 @@ export function Footer() {
               <input
                 type="email"
                 placeholder="Enter Your Email Address"
-                className="placeholder-[#CCCBC9] outline-none"
+                className="placeholder-[#CCCBC9] outline-none bg-transparent w-full px-2"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                onKeyPress={(e) => {
+                  if (e.key === 'Enter' && !submitting) {
+                    handleSubmit();
+                  }
+                }}
               />
             </div>
-            <div className="w-[50px] h-[50px]">
+            <button
+              onClick={handleSubmit}
+              disabled={submitting}
+              className="w-[50px] h-[50px] cursor-pointer disabled:opacity-50"
+            >
               <Image
                 src="/Images/Arrow_Right.svg"
-                alt="Mail Icon"
+                alt="Submit"
                 width={50}
                 height={50}
                 className="w-full h-full"
               />
-            </div>
+            </button>
           </div>
+          {message && (
+            <div
+              className={`text-sm mt-2 ${
+                messageType === 'error' ? 'text-red-300' : 'text-green-300'
+              }`}
+            >
+              {message}
+            </div>
+          )}
           <div className="flex gap-2 mt-5">
-            <input type="checkbox" className="" />
+            <input
+              type="checkbox"
+              checked={isChecked}
+              onChange={(e) => setIsChecked(e.target.checked)}
+              className="cursor-pointer"
+            />
             <p className="text-[#A5A19F]">I agree to the </p>
             <Link to="/">
-              <p className="border-b border-white  text-white">
+              <p className="border-b border-white text-white">
                 Privacy Policy
               </p>
             </Link>

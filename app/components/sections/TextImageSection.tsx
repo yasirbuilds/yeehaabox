@@ -3,7 +3,7 @@ import {Image} from '@shopify/hydrogen';
 const TextImageSection = () => {
   return (
     <section className="md:py-12 py-6 px-4 md:px-16">
-      <div className="flex items-center md:justify-between gap-2 md:leading-[160px] leading-[50px]">
+      <div className="flex items-center md:gap-5 gap-2 md:leading-[160px] leading-[50px]">
         <div className="md:w-[370px] w-[100px] md:h-[130px] h-[40px]">
           <Image
             src="/Images/image_text_1.webp"

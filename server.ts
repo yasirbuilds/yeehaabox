@@ -17,9 +17,16 @@ export default {
     executionContext: ExecutionContext,
   ): Promise<Response> {
     try {
+      // Ensure Klaviyo environment variables
+      const enhancedEnv = {
+        ...env,
+        KLAVIYO_PRIVATE_KEY: env.KLAVIYO_PRIVATE_KEY || process.env.KLAVIYO_PRIVATE_KEY,
+        KLAVIYO_LIST_ID: env.KLAVIYO_LIST_ID || process.env.KLAVIYO_LIST_ID,
+      };
+      
       const appLoadContext = await createAppLoadContext(
         request,
-        env,
+        enhancedEnv,
         executionContext,
       );
 

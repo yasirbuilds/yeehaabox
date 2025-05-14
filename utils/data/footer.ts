@@ -43,7 +43,7 @@ export const FOOTER = {
       title: 'Instagram',
       url: 'https://www.instagram.com/yeehaabox?igsh=MTRuaXVqNzJ0dDdhZA==',
     },
-    {title: 'Pinterest', url: 'https://www.pinterest.com'},
-    {title: 'TikTok', url: 'https://www.tiktok.com'},
+    // {title: 'Pinterest', url: 'https://www.pinterest.com'},
+    // {title: 'TikTok', url: 'https://www.tiktok.com'},
   ],
 };
