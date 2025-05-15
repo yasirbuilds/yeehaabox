@@ -30,7 +30,9 @@ const FeaturedCategoriesSection: React.FC<ShopCategorySectionProps> = ({
           Featured categories
         </h2>
         <div className="md:flex items-center gap-2 hidden">
-          <Link to="/collections" className="md:text-lg uppercase">Explore Collections</Link>
+          <Link to="/collections" className="md:text-lg uppercase">
+            Explore Collections
+          </Link>
           <Image
             src="/Images/Right_Arrow_Black.svg"
             alt="Right_Arrow"
@@ -41,20 +43,22 @@ const FeaturedCategoriesSection: React.FC<ShopCategorySectionProps> = ({
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 md:gap-5 gap-3 mt-7">
         {collections.map((item, index) => (
-          <Link
-            to={`collections/${item.handle}`}
-            key={index}
-            className="md:h-[370px] h-[160px] flex items-end bg-contain bg-no-repeat bg-center"
-            style={{backgroundImage: `url(${item.image?.url})`}}
-          >
+          <div className="" key={index}>
+            <Link
+              to={`collections/${item.handle}`}
+              className="md:h-[370px] h-[160px] flex items-end bg-contain bg-no-repeat bg-center"
+              style={{backgroundImage: `url(${item.image?.url})`}}
+            ></Link>
             <h3 className="md:text-2xl text-lg uppercase text-black">
               {item.title}
             </h3>
-          </Link>
+          </div>
         ))}
       </div>
-      <div className="flex justify-center items-center gap-2 md:hidden mt-6">
-        <Link to="/collections" className="md:text-lg uppercase">Explore Collections</Link>
+      <div className="flex justify-center items-center gap-2 md:hidden mt-12">
+        <Link to="/collections" className="md:text-lg uppercase">
+          Explore Collections
+        </Link>
         <Image
           src="/Images/Right_Arrow_Black.svg"
           alt="Right_Arrow"
