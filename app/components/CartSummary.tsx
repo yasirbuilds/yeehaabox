@@ -2,7 +2,8 @@ import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import type {CartLayout} from '~/components/CartMain';
 import {CartForm, Money, type OptimisticCart} from '@shopify/hydrogen';
 import {useRef} from 'react';
-import {FetcherWithComponents} from '@remix-run/react';
+import {FetcherWithComponents, Link} from '@remix-run/react';
+import {useAside} from './Aside';
 
 type CartSummaryProps = {
   cart: OptimisticCart<CartApiQueryFragment | null>;
@@ -34,12 +35,20 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
 }
 function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
   if (!checkoutUrl) return null;
+  const {close} = useAside();
 
   return (
-    <div className='mt-7'>
+    <div className="mt-7">
       <a href={checkoutUrl} target="_self">
-        <p className='bg-[#FD6E0E] text-white !py-2 text-center'>Continue to Checkout &rarr;</p>
+        <p className="bg-[#FD6E0E] text-white !py-2 text-center">
+          Continue to Checkout &rarr;
+        </p>
       </a>
+      <Link to="/collections" onClick={close}>
+        <p className="border border-[#FD6E0E] text-[#FD6E0E] !py-2 text-center !mt-2">
+          Continue Shopping
+        </p>
+      </Link>
       <br />
     </div>
   );
@@ -73,8 +82,13 @@ function CartDiscounts({
 
       {/* Show an input to apply a discount */}
       <UpdateDiscountForm discountCodes={codes}>
-        <div className='flex justify-between mt-3'>
-          <input type="text" name="discountCode" placeholder="Discount code" className='border border-gray-400 p-2' />
+        <div className="flex justify-between mt-3">
+          <input
+            type="text"
+            name="discountCode"
+            placeholder="Discount code"
+            className="border border-gray-400 p-2"
+          />
           &nbsp;
           <button type="submit">Apply</button>
         </div>
@@ -146,12 +160,12 @@ function CartGiftCard({
         giftCardCodes={appliedGiftCardCodes.current}
         saveAppliedCode={saveAppliedCode}
       >
-        <div className='flex justify-between'>
+        <div className="flex justify-between">
           <input
             type="text"
             name="giftCardCode"
             placeholder="Gift card code"
-            className='border border-gray-400 p-2'
+            className="border border-gray-400 p-2"
             ref={giftCardCodeInput}
           />
           &nbsp;
