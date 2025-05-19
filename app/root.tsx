@@ -10,6 +10,33 @@ import favicon from '~/assets/favicon.ico';
 import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
 import {ScrollToTop} from '~/components/ScrollRestoration';
 
+export function Meta() {
+  return (
+    <>
+      <meta charSet="utf-8" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <link rel="icon" href="~/assets/favicon.ico" />
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+      <meta
+        property="og:image"
+        content="https://yeehaabox.com/Images/Logo.png"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'Yeehaa Box',
+            url: 'https://yeehaabox.com',
+            logo: 'https://yeehaabox.com/Images/Logo.png',
+          }),
+        }}
+      />
+    </>
+  );
+}
+
 export type RootLoader = typeof loader;
 
 /**

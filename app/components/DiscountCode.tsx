@@ -76,7 +76,7 @@ export function DiscountCode() {
       <div className="relative flex flex-col md:flex-row md:w-[90%] w-[95%] h-[70vh] max-w-3xl rounded-lg overflow-hidden">
         <div className="md:w-1/2 w-full h-[50%] md:h-full">
           <Image
-            src="/Images/Home_Hero_Img.webp"
+            src="/Images/Shop_Hero.jpg"
             alt="Discount Offer"
             className="w-full h-full object-cover"
             width={400}
