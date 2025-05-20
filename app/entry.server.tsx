@@ -23,6 +23,8 @@ export default async function handleRequest(
       'https://www.google-analytics.com',
       'https://static.klaviyo.com', // Klaviyo script source
       'https://a.klaviyo.com', // Klaviyo API domain
+      'https://connect.facebook.net',
+      'https://www.facebook.com',
       "'sha256-zn8yvnTx7PynxmxG0Q0KNHGe4aKpGZvzwEhdw0J7fFk='",
       "'sha256-6mr8Ar45quF21CJYeovhvdY0vU7X9dHx9GEqZ+raHu4='",
     ],
@@ -39,13 +41,20 @@ export default async function handleRequest(
       'https://*.googletagmanager.com',
       'https://region1.google-analytics.com',
       'https://a.klaviyo.com', // Klaviyo API domain
+      'https://www.facebook.com',
+      'https://connect.facebook.net',
     ],
-    frameSrc: ["'self'", 'https://www.google.com'],
+    frameSrc: [
+      "'self'", 
+      'https://www.google.com',
+      'https://www.facebook.com'
+    ],
     imgSrc: [
       "'self'", 
       'https:', 
       'data:',
       'https://static.klaviyo.com', // Klaviyo images
+      'https://www.facebook.com'
     ],
     fontSrc: ["'self'", 'https:', 'data:'],
   });

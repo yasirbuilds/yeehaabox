@@ -12,6 +12,7 @@ import appStyles from '~/styles/app.css?url';
 import tailwindCss from './styles/tailwind.css?url';
 import {PageLayout} from '~/components/PageLayout';
 import {RootLoader} from './root';
+import { MetaPixel } from './components/MetaPixel';
 
 export default function Layout() {
   const nonce = useNonce();
@@ -29,6 +30,7 @@ export default function Layout() {
         <Links />
       </head>
       <body>
+        <MetaPixel />
         {data ? (
           <Analytics.Provider
             cart={data.cart}
