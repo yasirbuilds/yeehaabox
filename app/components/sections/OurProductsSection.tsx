@@ -78,7 +78,6 @@ const OurProductsSection: React.FC<OurProductsSectionProps> = ({data}) => {
                   <p className="text-[#7F7979]">
                     <ProductPrice
                       price={item.node.priceRange.minVariantPrice}
-                      compareAtPrice={item.node.priceRange.maxVariantPrice}
                     />
                   </p>
                 </div>
