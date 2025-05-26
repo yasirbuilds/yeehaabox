@@ -27,6 +27,8 @@ export default async function handleRequest(
       'https://www.facebook.com',
       "'sha256-zn8yvnTx7PynxmxG0Q0KNHGe4aKpGZvzwEhdw0J7fFk='",
       "'sha256-6mr8Ar45quF21CJYeovhvdY0vU7X9dHx9GEqZ+raHu4='",
+      "'sha256-ISbyssd8gtbBztoE8bOHmNA85gLqArQLDpBHx33PciM='", // Google Analytics script hash
+      "'sha256-1sEOhvzHz0MWcjT7vV3qQYNbZMgpCoZGcqi9r3ldDNU='", // Add the new hash from the error
     ],
     connectSrc: [
       "'self'",
@@ -76,6 +78,7 @@ export default async function handleRequest(
         dangerouslySetInnerHTML={{
           __html: `
             window.__env = { nonce: "${nonce}" };
+            window.__nonce = "${nonce}";
             ${klaviyoScript}
           `,
         }}

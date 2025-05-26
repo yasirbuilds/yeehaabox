@@ -32,9 +32,12 @@ export function PageLayout({
 }: PageLayoutProps) {
   useEffect(() => {
     if (typeof window !== 'undefined') {
+      const nonce = (window as any).__nonce;
+      
       const script1 = document.createElement('script');
       script1.src = 'https://www.googletagmanager.com/gtag/js?id=G-BXC25GHQ1W';
       script1.async = true;
+      if (nonce) script1.nonce = nonce;
       document.head.appendChild(script1);
 
       const script2 = document.createElement('script');
@@ -44,6 +47,7 @@ export function PageLayout({
         gtag('js', new Date());
         gtag('config', 'G-BXC25GHQ1W');
       `;
+      if (nonce) script2.nonce = nonce;
       document.head.appendChild(script2);
     }
   }, []);
