@@ -94,6 +94,7 @@ export async function loader(args: LoaderFunctionArgs) {
 
   const {storefront, env} = args.context;
 
+  // Ensure proper analytics initialization with all required fields
   return {
     ...deferredData,
     ...criticalData,
@@ -106,10 +107,10 @@ export async function loader(args: LoaderFunctionArgs) {
       checkoutDomain: env.PUBLIC_CHECKOUT_DOMAIN,
       storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
       withPrivacyBanner: false,
-      // localize the privacy banner
       country: args.context.storefront.i18n.country,
       language: args.context.storefront.i18n.language,
     },
+    storefrontId: env.PUBLIC_STOREFRONT_ID,  // Add storefront ID for analytics
   };
 }
 
