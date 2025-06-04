@@ -1,6 +1,7 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {Link, useLoaderData, type MetaFunction} from '@remix-run/react';
 import {type Shop} from '@shopify/hydrogen/storefront-api-types';
+import HeroSection from '~/components/sections/HeroSection';
 
 type SelectedPolicies = keyof Pick<
   Shop,
@@ -46,14 +47,21 @@ export default function Policy() {
 
   return (
     <div className="policy">
+      <HeroSection heading={policy.title} backgroundImage="/Images/Ab_h.jpg" />
       <br />
       <br />
-      <div>
-        <Link to="/policies">← Back to Policies</Link>
+      <div className="px-4 md:px-32 pb-20">
+        <div className='mb-10'>
+          <Link to="/policies">
+            <button className="uppercase bg-[#FD6E0E] text-white py-3 md:w-[200px] w-[160px] cursor-pointer">
+              Back to Policies
+            </button>
+          </Link>
+        </div>
+        <br />
+        <h1>{policy.title}</h1>
+        <div dangerouslySetInnerHTML={{__html: policy.body}} />
       </div>
-      <br />
-      <h1>{policy.title}</h1>
-      <div dangerouslySetInnerHTML={{__html: policy.body}} />
     </div>
   );
 }
