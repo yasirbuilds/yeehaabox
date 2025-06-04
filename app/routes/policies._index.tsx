@@ -1,5 +1,6 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, Link} from '@remix-run/react';
+import HeroSection from '~/components/sections/HeroSection';
 
 export async function loader({context}: LoaderFunctionArgs) {
   const data = await context.storefront.query(POLICIES_QUERY);
@@ -16,8 +17,13 @@ export default function Policies() {
   const {policies} = useLoaderData<typeof loader>();
 
   return (
+     <div className=''>
+      <HeroSection
+        heading="Policies"
+        backgroundImage="/Images/Ab_h.jpg"
+      />
     <div className="policies">
-      <h1>Policies</h1>
+      {/* <h1>Policies</h1> */}
       <div>
         {policies.map((policy) => {
           if (!policy) return null;
@@ -28,6 +34,7 @@ export default function Policies() {
           );
         })}
       </div>
+    </div>
     </div>
   );
 }
