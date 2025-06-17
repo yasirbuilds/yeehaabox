@@ -1,7 +1,7 @@
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import type {CartLayout} from '~/components/CartMain';
-import {CartForm, Money, type OptimisticCart} from '@shopify/hydrogen';
-import {useRef} from 'react';
+import {CartForm, Money, type OptimisticCart, useAnalytics} from '@shopify/hydrogen';
+import {useRef, useEffect} from 'react';
 import {FetcherWithComponents, Link} from '@remix-run/react';
 import {useAside} from './Aside';
 
@@ -36,10 +36,18 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
 function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
   if (!checkoutUrl) return null;
   const {close} = useAside();
+  const analytics = useAnalytics();
 
   return (
     <div className="mt-7">
-      <a href={checkoutUrl} target="_self">
+      <a 
+        href={checkoutUrl} 
+        target="_self" 
+        onClick={() => {
+          // This triggers an analytics event via Shopify's Analytics Provider
+          analytics.publish('checkout_began');
+        }}
+      >
         <p className="bg-[#FD6E0E] text-white !py-2 text-center">
           Continue to Checkout &rarr;
         </p>

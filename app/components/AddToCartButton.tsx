@@ -1,5 +1,5 @@
 import {type FetcherWithComponents} from '@remix-run/react';
-import {CartForm, type OptimisticCartLineInput} from '@shopify/hydrogen';
+import {CartForm, type OptimisticCartLineInput, useAnalytics} from '@shopify/hydrogen';
 
 export function AddToCartButton({
   analytics,
@@ -13,7 +13,8 @@ export function AddToCartButton({
   disabled?: boolean;
   lines: Array<OptimisticCartLineInput>;
   onClick?: () => void;
-}) {
+}) {  const shopifyAnalytics = useAnalytics();
+  
   return (
     <div className='w-full'>
     <CartForm route="/cart" inputs={{lines}} action={CartForm.ACTIONS.LinesAdd}>
@@ -28,7 +29,15 @@ export function AddToCartButton({
           <button
             type="submit"
             className='bg-black text-white py-[10px] px-10 cursor-pointer w-full'
-            onClick={onClick}
+            onClick={(e) => {
+              // Publish analytics event for add to cart
+              shopifyAnalytics.publish('product_added_to_cart', {
+                productVariants: lines,
+              });
+              
+              // Call the original onClick if provided
+              if (onClick) onClick();
+            }}
             disabled={disabled ?? fetcher.state !== 'idle'}
           >
             {children}
