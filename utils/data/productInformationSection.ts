@@ -70,7 +70,7 @@ export const PRODUCT_INFORMATION_SECTION = {
     support: {
       image: '/Images/Support_.svg',
       label: 'Need Help? Call Us ',
-      number: '+1 255 854 55 26',
+      number: '+61 1300 932 344',
       day: 'Monday - Friday 9:00 - 17:00',
     },
     checkout: {

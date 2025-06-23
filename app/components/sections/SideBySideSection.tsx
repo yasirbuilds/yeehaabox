@@ -15,11 +15,11 @@ const SideBySideSection = () => {
       <div className="flex flex-col md:flex-row justify-center items-center md:gap-12 gap-6 md:mt-20 mt-10">
         <div className="md:w-1/2 w-full md:h-[500px] h-[250px]">
           <Image
-            src="/Images/Healthy_Image.webp"
+            src="/Images/Healthy_Image_.jpg"
             alt=""
             height={500}
             width={500}
-            className="w-full h-full"
+            className="w-full h-full object-cover"
           />
         </div>
         <div className="md:w-1/2">
