@@ -14,6 +14,7 @@ import {TopHeader} from './TopHeader';
 import {ScrollProvider} from '~/context/ScrollContext';
 import {Image} from '@shopify/hydrogen';
 import {DiscountCode} from '~/components/DiscountCode';
+import { PurchaseNotification } from './PurchaseNotification';
 
 interface PageLayoutProps {
   cart: Promise<CartApiQueryFragment | null>;
@@ -53,6 +54,7 @@ export function PageLayout({
   }, []);
   return (
     <Aside.Provider>
+      <PurchaseNotification />
       <DiscountCode />
       <CartAside cart={cart} />
       <SearchAside />
