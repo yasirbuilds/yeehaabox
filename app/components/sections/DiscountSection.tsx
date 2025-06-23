@@ -18,11 +18,11 @@ const DiscountSection = () => {
       </div>
       <div className="md:w-1/2 w-full md:h-[500px] h-[250px]">
         <Image
-          src="/Images/Dis_3.png"
+          src="/Images/Dis_4.jpg"
           alt=""
           width={500}
           height={500}
-          className="h-full w-full object-cover object-right"
+          className="h-full w-full object-cover object-bottom"
         />
       </div>
     </section>
