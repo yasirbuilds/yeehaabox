@@ -1,6 +1,7 @@
 import {Link} from '@remix-run/react';
 import {Image} from '@shopify/hydrogen';
 import {ABOUT_SECTION} from 'utils/data/aboutSection';
+import {PRODUCT_INFORMATION_SECTION} from 'utils/data/productInformationSection';
 
 interface AboutSectionProps {
   leftImage?: string;
@@ -35,20 +36,28 @@ const AboutSection = ({
           )}
         </div>
         <div className="md:flex justify-end hidden">
-          <div className="w-[300px] h-[330px]">
-            <Image
-              src={leftImage}
-              alt=""
-              width={380}
-              height={420}
-              className="h-full w-full object-cover"
-            />
+          <div className="md:w-[70%] w-full">
+            <div className="flex justify-between items-center mb-6">
+              {PRODUCT_INFORMATION_SECTION.rightSide.information.map(
+                (item, index) => (
+                  <div
+                    key={index}
+                    className="flex flex-col justify-center items-center gap-2"
+                  >
+                    <img src={item.image} alt="" className="w-20 h-20" />
+                    <h3 className="uppercase md:text-xl text-center">
+                      {item.label}
+                    </h3>
+                  </div>
+                ),
+              )}
+            </div>
           </div>
         </div>
       </div>
-      <div className="md:w-1/2 w-full md:h-screen h-[250px] flex gap-3">
+      <div className="md:w-1/2 w-full md:h-screen flex flex-col gap-3">
         <div className="flex h-full items-end md:hidden">
-          <div className="w-[115px] h-[130px]">
+          {/* <div className="w-[115px] h-[130px]">
             <Image
               src={leftImage}
               alt=""
@@ -56,6 +65,23 @@ const AboutSection = ({
               height={420}
               className="h-full w-full object-cover"
             />
+          </div> */}
+           <div className="w-full">
+            <div className="flex justify-between items-center mb-6">
+              {PRODUCT_INFORMATION_SECTION.rightSide.information.map(
+                (item, index) => (
+                  <div
+                    key={index}
+                    className="flex flex-col justify-center items-center gap-2"
+                  >
+                    <img src={item.image} alt="" className="w-14 h-14" />
+                    <h3 className="uppercase md:text-xl text-center">
+                      {item.label}
+                    </h3>
+                  </div>
+                ),
+              )}
+            </div>
           </div>
         </div>
         <div>
