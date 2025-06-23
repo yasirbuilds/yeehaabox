@@ -181,6 +181,12 @@ export default function Product() {
               {collections.nodes[0].title}
             </p>
           )}
+          {/* Show SKU if available */}
+          {selectedVariant?.sku && (
+            <p className="text-xs text-gray-500 mt-1">
+              SKU: <span className="font-mono">{selectedVariant.sku}</span>
+            </p>
+          )}
           <div className="flex justify-between items-center mt-5">
             <div className="flex flex-col">
               <ProductPrice
