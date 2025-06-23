@@ -7,12 +7,14 @@ interface AboutSectionProps {
   leftImage?: string;
   rightImage?: string;
   showButton?: boolean;
+  showInformation?: boolean;
 }
 
 const AboutSection = ({
   leftImage = ABOUT_SECTION.lefttImage,
   rightImage = ABOUT_SECTION.rightImage,
   showButton = true,
+  showInformation = true,
 }: AboutSectionProps) => {
   return (
     <section className="py-12 px-4 md:px-16 flex flex-col md:flex-row justify-between md:gap-16 gap-8">
@@ -35,8 +37,9 @@ const AboutSection = ({
             </Link>
           )}
         </div>
-        <div className="md:flex justify-end hidden">
-          <div className="md:w-[70%] w-full">
+         {showInformation && (
+        <div className="md:flex justify-center hidden">
+          <div className="md:w-[75%] w-full">
             <div className="flex justify-between items-center mb-6">
               {PRODUCT_INFORMATION_SECTION.rightSide.information.map(
                 (item, index) => (
@@ -54,6 +57,7 @@ const AboutSection = ({
             </div>
           </div>
         </div>
+          )}
       </div>
       <div className="md:w-1/2 w-full md:h-screen flex flex-col gap-3">
         <div className="flex h-full items-end md:hidden">
