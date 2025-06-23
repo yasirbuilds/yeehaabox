@@ -55,6 +55,7 @@ export default function About() {
         leftImage="/Images/About_Image_02.webp"
         rightImage="/Images/About_Image_01.webp"
         showButton={false}
+        showInformation={false}
       />
       <SideBySideSection />
       <RecentBlogSection data={data?.blogs} />

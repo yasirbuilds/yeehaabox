@@ -1,4 +1,3 @@
-import {Image} from '@shopify/hydrogen';
 import {BRAND_SECTION} from 'utils/data/brandSection';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
@@ -32,15 +31,11 @@ const BrandSection = () => {
           {duplicatedSlides.map((item, index) => (
             <div
               key={index}
-              className="min-w-[50%] md:min-w-[20%] flex justify-center"
+              className="min-w-[50%] md:min-w-[20%] flex justify-center items-center p-4"
             >
-              <Image
-                src={item}
-                alt={`Brand logo ${index}`}
-                width={160}
-                height={160}
-                className="object-contain"
-              />
+              <div className="text-center font-semibold text-sm md:text-base text-gray-700 whitespace-nowrap uppercase">
+                {item}
+              </div>
             </div>
           ))}
         </div>

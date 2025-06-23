@@ -107,6 +107,31 @@ export default function Product() {
     selectedOrFirstAvailableVariant: selectedVariant,
   });
 
+  // Calculate discount information
+  const calculateDiscount = () => {
+    if (!selectedVariant?.price || !selectedVariant?.compareAtPrice) {
+      return null;
+    }
+    
+    const currentPrice = parseFloat(selectedVariant.price.amount);
+    const originalPrice = parseFloat(selectedVariant.compareAtPrice.amount);
+    
+    if (originalPrice <= currentPrice) {
+      return null;
+    }
+    
+    const savings = originalPrice - currentPrice;
+    const discountPercentage = Math.round((savings / originalPrice) * 100);
+    
+    return {
+      percentage: discountPercentage,
+      amount: savings,
+      currency: selectedVariant.price.currencyCode
+    };
+  };
+
+  const discountInfo = calculateDiscount();
+
   const {title, descriptionHtml, collections, media} = product;
 
   const mediaImages = media?.nodes || [];
@@ -157,12 +182,19 @@ export default function Product() {
             </p>
           )}
           <div className="flex justify-between items-center mt-5">
-            <ProductPrice
-              price={selectedVariant?.price}
-              compareAtPrice={selectedVariant?.compareAtPrice}
-              className="text-[#FFAB00] text-xl"
-            />
-            <div className="md:flex gap-1.5 hidden">
+            <div className="flex flex-col">
+              <ProductPrice
+                price={selectedVariant?.price}
+                compareAtPrice={selectedVariant?.compareAtPrice}
+                className="text-[#FFAB00] text-xl"
+              />
+              {discountInfo && (
+                <p className="text-green-600 font-medium text-sm mt-2">
+                  You Save {discountInfo.percentage}% (${discountInfo.amount.toFixed(2)})
+                </p>
+              )}
+            </div>
+            <div className="md:flex items-center gap-1.5 hidden">
               <Image
                 src="/Images/Star_Fill.svg"
                 alt="Rating"
@@ -193,6 +225,7 @@ export default function Product() {
                 width={13}
                 height={13}
               />
+              <p className='text-sm'>{metafieldsArray.find((mf: any) => mf.key === 'product_rating')?.value || '5.0'}</p>
             </div>
           </div>
           <br />
@@ -207,7 +240,9 @@ export default function Product() {
                       }
                     />
                   ) : (
-                    <p className="text-sm">{mf.value}</p>
+                    <p className="text-sm">
+                      {/* {mf.value} */}
+                      </p>
                   )}
                 </div>
               ))}
@@ -311,6 +346,7 @@ const PRODUCT_FRAGMENT = `#graphql
     }
     metafields(identifiers: [
       { namespace: "custom", key: "short_description" }
+      { namespace: "custom", key: "product_rating" }
     ]) {
       key
       value
