@@ -2,7 +2,7 @@ import {Link} from '@remix-run/react';
 
 const HomeHeroSection = () => {
   return (
-    <section className="md:bg-[url('/Images/Hero_F.jpg')] bg-[url('/Images/Hero_F.jpg')] bg-cover md:bg-center bg-no-repeat md:h-screen h-[80vh]">
+    <section className="md:bg-[url('/Images/Hero_F.jpg')] bg-[url('/Images/Hero_F.jpg')] bg-cover bg-center bg-no-repeat md:h-screen h-[80vh]">
       <div className="flex flex-col justify-end h-full md:pl-16 pl-4 pb-16">
         <p className='bg-[#FD6E0E] w-fit text-white !px-4 !py-1'>EOFY Sale</p>
         <h1 className="md:!text-7xl !text-[40px] leading-14 md:leading-[1.2] text-white uppercase !mt-3 !mb-7">

@@ -73,7 +73,7 @@ export function PurchaseNotification() {
       setTimeout(() => {
         setNotifications(prev => prev.filter(n => n.id !== newNotification.id));
       }, 5000);
-    }, 10000); // Show every 10 seconds
+    }, 100000); // Show every 1 min
 
     return () => clearInterval(interval);
   }, []);
@@ -83,7 +83,7 @@ export function PurchaseNotification() {
       {notifications.map((notification, index) => (
         <div
           key={notification.id}
-          className="bg-white border border-gray-200 rounded-lg shadow-lg p-4 max-w-sm animate-slide-in-left"
+          className="bg-white border border-gray-200 rounded-lg shadow-lg p-4 md:max-w-sm max-w-xs animate-slide-in-left"
           style={{
             animation: `slideInLeft 0.3s ease-out ${index * 0.1}s both`,
           }}
