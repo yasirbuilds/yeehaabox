@@ -37,40 +37,41 @@ const AboutSection = ({
             </Link>
           )}
         </div>
-         {showInformation && (
-        <div className="md:flex justify-center hidden">
-          <div className="md:w-[75%] w-full">
-            <div className="flex justify-between items-center mb-6">
-              {PRODUCT_INFORMATION_SECTION.rightSide.information.map(
-                (item, index) => (
-                  <div
-                    key={index}
-                    className="flex flex-col justify-center items-center gap-2"
-                  >
-                    <img src={item.image} alt="" className="w-20 h-20" />
-                    <h3 className="uppercase md:text-xl text-center">
-                      {item.label}
-                    </h3>
-                  </div>
-                ),
-              )}
+        {showInformation && (
+          <div className="md:flex justify-center hidden">
+            <div className="md:w-[75%] w-full">
+              <div className="flex justify-between items-center mb-6">
+                {PRODUCT_INFORMATION_SECTION.rightSide.information.map(
+                  (item, index) => (
+                    <div
+                      key={index}
+                      className="flex flex-col justify-center items-center gap-2"
+                    >
+                      <img src={item.image} alt="" className="w-20 h-20" />
+                      <h3 className="uppercase md:text-xl text-center">
+                        {item.label}
+                      </h3>
+                    </div>
+                  ),
+                )}
+              </div>
             </div>
           </div>
-        </div>
-          )}
+        )}
       </div>
-      <div className="md:w-1/2 w-full md:h-screen flex flex-col gap-3">
-        <div className="flex h-full items-end md:hidden">
-          {/* <div className="w-[115px] h-[130px]">
-            <Image
-              src={leftImage}
-              alt=""
-              width={380}
-              height={420}
-              className="h-full w-full object-cover"
-            />
-          </div> */}
-           <div className="w-full">
+      <div className="md:w-1/2 w-full md:h-auto flex flex-col justify-between relative">
+        <div className="mb-4">
+          <Image
+            src={rightImage}
+            alt=""
+            width={500}
+            height={500}
+            className="h-full w-full object-cover"
+          />
+        </div>
+
+        {showInformation && (
+          <div className="w-full md:hidden">
             <div className="flex justify-between items-center mb-6">
               {PRODUCT_INFORMATION_SECTION.rightSide.information.map(
                 (item, index) => (
@@ -87,16 +88,7 @@ const AboutSection = ({
               )}
             </div>
           </div>
-        </div>
-        <div>
-          <Image
-            src={rightImage}
-            alt=""
-            width={500}
-            height={500}
-            className="h-full w-full object-cover"
-          />
-        </div>
+        )}
       </div>
     </section>
   );

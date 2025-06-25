@@ -10,7 +10,6 @@ import {useAside} from '~/components/Aside';
 import {Logo} from './global/logo';
 import {Image} from '@shopify/hydrogen';
 import {HEADER} from 'utils/data/header';
-import {HEADER_COLLECTIONS_QUERY} from '~/lib/queries';
 
 interface HeaderProps {
   header: HeaderQuery;
@@ -33,6 +32,7 @@ export function Header({
   const [isMobileCategoriesOpen, setMobileCategoriesOpen] = useState(false); // new state
   const location = useLocation();
   const isProductPage = location.pathname.includes('/products/');
+  const isHomePage = location.pathname === '/'; // Add check for homepage
 
   // Fetch collections when component mounts
   useEffect(() => {
@@ -59,7 +59,7 @@ export function Header({
       {/* Desktop: Logo + Menu */}
       <div className="flex items-center flex-1">
         {/* Logo always left */}
-        <div className="mr-7">
+        <div className="mr-20">
           <Logo />
         </div>
         {/* Desktop Menu */}
@@ -69,7 +69,7 @@ export function Header({
               {menu.name === 'Categories' ? (
                 <>
                   <Link to={menu.url}>
-                    <p className="text-white">{menu.name}</p>
+                    <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-white"}>{menu.name}</p>
                   </Link>
                   {/* Dropdown Menu */}
                   <div className="absolute top-full left-0 mt-2 w-[400px] bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-in-out transform -translate-y-1 group-hover:translate-y-0">
@@ -90,7 +90,7 @@ export function Header({
                 </>
               ) : (
                 <Link to={menu.url}>
-                  <p className="text-white">{menu.name}</p>
+                  <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-white"}>{menu.name}</p>
                 </Link>
               )}
             </div>
