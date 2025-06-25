@@ -146,7 +146,7 @@ export default function Collection() {
     <>
       <HeroSection
         // heading={collection?.title}
-        backgroundImage="/Images/Col_Ban_1.png"
+        backgroundImage="/Images/Col_Ban_1.webp"
       />
       <div className="py-12 px-4 md:px-16">
         <div className="flex flex-col md:flex-row gap-10">
