@@ -48,12 +48,12 @@ export default function About() {
   return (
     <div>
       <HeroSection
-        heading="About"
-        backgroundImage="/Images/Ab_h.jpg"
+        heading=""
+        backgroundImage="/Images/Col_Ban.png"
       />
       <AboutSection
         leftImage="/Images/About_Image_02.webp"
-        rightImage="/Images/About_Image_01.webp"
+        rightImage="/Images/Ab_1.jpg"
         showButton={false}
         showInformation={false}
       />
