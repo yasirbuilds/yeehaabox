@@ -14,7 +14,7 @@ const ContactFormSection = () => {
 
           <div className="w-full md:h-[500px] h-[320px] md:mt-16 mt-6">
             <Image
-              src="/Images/Form_Image.webp"
+              src="/Images/Contact_Sec.jpg"
               alt=""
               height={500}
               width={500}
