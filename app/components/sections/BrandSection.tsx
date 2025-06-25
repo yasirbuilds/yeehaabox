@@ -31,10 +31,17 @@ const BrandSection = () => {
           {duplicatedSlides.map((item, index) => (
             <div
               key={index}
-              className="min-w-[50%] md:min-w-[20%] flex justify-center items-center p-4"
+              className="min-w-[50%] md:min-w-[20%] flex flex-col justify-center items-center p-4"
             >
-              <div className="text-center font-semibold text-sm md:text-base text-gray-700 whitespace-nowrap uppercase">
-                {item}
+              <div className="flex flex-col items-center gap-2">
+                <img
+                  src={item.image}
+                  alt={item.label}
+                  className="w-12 h-12 md:w-16 md:h-16 object-contain"
+                />
+                <div className="text-center font-semibold text-sm md:text-base text-gray-700 uppercase">
+                  {item.label}
+                </div>
               </div>
             </div>
           ))}
