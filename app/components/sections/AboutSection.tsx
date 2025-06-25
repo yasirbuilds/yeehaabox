@@ -94,7 +94,7 @@ const AboutSection = ({
             alt=""
             width={500}
             height={500}
-            className="h-full w-full"
+            className="h-full w-full object-cover"
           />
         </div>
       </div>

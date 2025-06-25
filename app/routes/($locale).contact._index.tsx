@@ -50,7 +50,7 @@ export default function About() {
     <div>
       <HeroSection
         heading="Contact us"
-        backgroundImage="/Images/Contact_Hero.jpg"
+        backgroundImage="/Images/Contact_Hero_.jpg"
       />
       <ContactFormSection />
       <div className="mb-12">
