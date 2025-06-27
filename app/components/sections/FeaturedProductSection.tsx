@@ -2,6 +2,7 @@ import {Image} from '@shopify/hydrogen';
 import {useState, useEffect} from 'react';
 import {Link} from '@remix-run/react';
 import {ProductPrice} from '../ProductPrice';
+import type {MoneyV2} from '@shopify/hydrogen/storefront-api-types';
 
 interface ProductNode {
   id: string;
@@ -10,13 +11,17 @@ interface ProductNode {
   variants: {
     nodes: Array<{
       availableForSale: boolean;
+      compareAtPrice?: MoneyV2 | null;
+      price: MoneyV2;
     }>;
   };
   featuredImage: {
     url: string;
     altText?: string;
   };
-  priceRange: any;
+  priceRange: {
+    minVariantPrice: MoneyV2;
+  };
 }
 
 interface FeaturedProductSectionProps {
@@ -64,8 +69,12 @@ const FeaturedProductSection: React.FC<FeaturedProductSectionProps> = ({
                 <h4 className="md:text-xl text-base font-semibold mb-1 uppercase text-white">
                   {item.node.title}
                 </h4>
-                <p className="!mb-3 text-white">
-                  <ProductPrice price={item.node.priceRange.minVariantPrice} />
+                <p className="!mb-3">
+                  <ProductPrice 
+                    price={item.node.variants.nodes[0]?.price || item.node.priceRange.minVariantPrice}
+                    compareAtPrice={item.node.variants.nodes[0]?.compareAtPrice}
+                    className="text-white"
+                  />
                 </p>
               </div>
             </div>

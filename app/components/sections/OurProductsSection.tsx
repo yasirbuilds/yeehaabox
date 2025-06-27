@@ -3,6 +3,7 @@ import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import {ProductPrice} from '../ProductPrice';
 import {Link} from '@remix-run/react';
+import type {MoneyV2} from '@shopify/hydrogen/storefront-api-types';
 
 interface ProductNode {
   id: string;
@@ -13,12 +14,14 @@ interface ProductNode {
     altText?: string;
   };
   priceRange: {
-    minVariantPrice: any;
-    maxVariantPrice: any;
+    minVariantPrice: MoneyV2;
+    maxVariantPrice: MoneyV2;
   };
   variants: {
     nodes: Array<{
       availableForSale: boolean;
+      compareAtPrice?: MoneyV2 | null;
+      price: MoneyV2;
     }>;
   };
 }
@@ -77,7 +80,8 @@ const OurProductsSection: React.FC<OurProductsSectionProps> = ({data}) => {
 
                   <p className="text-[#7F7979]">
                     <ProductPrice
-                      price={item.node.priceRange.minVariantPrice}
+                      price={item.node.variants.nodes[0]?.price || item.node.priceRange.minVariantPrice}
+                      compareAtPrice={item.node.variants.nodes[0]?.compareAtPrice}
                     />
                   </p>
                 </div>

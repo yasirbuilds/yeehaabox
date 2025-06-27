@@ -30,6 +30,14 @@ export const OUR_PRODUCTS_QUERY = `#graphql
               id
               availableForSale
               quantityAvailable
+              compareAtPrice {
+                amount
+                currencyCode
+              }
+              price {
+                amount
+                currencyCode
+              }
             }
           }
           featuredImage {
@@ -65,6 +73,14 @@ export const FEATURED_PRODUCTS_QUERY = `#graphql
             id
             availableForSale
             quantityAvailable
+            compareAtPrice {
+              amount
+              currencyCode
+            }
+            price {
+              amount
+              currencyCode
+            }
           }
         }
           featuredImage {

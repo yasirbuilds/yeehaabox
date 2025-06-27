@@ -7,9 +7,11 @@ import {
   Analytics,
 } from '@shopify/hydrogen';
 import type {ProductItemFragment} from 'storefrontapi.generated';
+import type {MoneyV2} from '@shopify/hydrogen/storefront-api-types';
 import {useVariantUrl} from '~/lib/variants';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import HeroSection from '~/components/sections/HeroSection';
+import {ProductPrice} from '~/components/ProductPrice';
 import {
   Accordion,
   AccordionContent,
@@ -192,8 +194,8 @@ export default function Collection() {
             >
               {({node: product, index}) => (
                 <ProductItem
-                  key={product.id}
-                  product={product}
+                  key={(product as any).id}
+                  product={product as any}
                   loading={index < 8 ? 'eager' : undefined}
                 />
               )}
@@ -269,10 +271,22 @@ function ProductItem({
   product,
   loading,
 }: {
-  product: ProductItemFragment;
+  product: ProductItemFragment & {
+    availableForSale?: boolean;
+    variants?: {
+      nodes: Array<{
+        id: string;
+        availableForSale: boolean;
+        compareAtPrice?: MoneyV2 | null;
+        price: MoneyV2;
+      }>;
+    };
+  };
   loading?: 'eager' | 'lazy';
 }) {
   const variantUrl = useVariantUrl(product.handle);
+  const firstVariant = product.variants?.nodes?.[0];
+  
   return (
     <Link
       className="product-item mb-6"
@@ -280,7 +294,7 @@ function ProductItem({
       prefetch="intent"
       to={variantUrl}
     >
-      <div className="border border-[#DEDEDE] p-4 h-[400px] flex items-center justify-center overflow-hidden">
+      <div className="border border-[#DEDEDE] p-4 h-[400px] flex items-center justify-center overflow-hidden relative">
         {product.featuredImage && (
           <Image
             alt={product.featuredImage.altText || product.title}
@@ -288,13 +302,21 @@ function ProductItem({
             className="object-contain w-full h-full max-w-full max-h-[360px]"
           />
         )}
+        {product.availableForSale === false && (
+          <div className="absolute top-2 right-2 bg-[#FD6E0E] flex justify-center items-center w-fit text-white text-sm px-3 py-1">
+            Sold Out
+          </div>
+        )}
       </div>
       <h4 className="md:text-xl text-lg font-semibold text-[#171414] mb-1 uppercase mt-3">
         {product.title}
       </h4>
-      <small className="text-[#6B6B6B] md:text-base">
-        <Money data={product.priceRange.minVariantPrice} />
-      </small>
+      <div className="text-[#6B6B6B] md:text-base">
+        <ProductPrice
+          price={firstVariant?.price || product.priceRange.minVariantPrice}
+          compareAtPrice={firstVariant?.compareAtPrice}
+        />
+      </div>
     </Link>
   );
 }
@@ -322,6 +344,19 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
     id
     handle
     title
+    availableForSale
+    variants(first: 1) {
+      nodes {
+        id
+        availableForSale
+        compareAtPrice {
+          ...MoneyProductItem
+        }
+        price {
+          ...MoneyProductItem
+        }
+      }
+    }
     featuredImage {
       id
       altText

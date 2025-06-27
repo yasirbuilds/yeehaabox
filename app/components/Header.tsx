@@ -69,7 +69,7 @@ export function Header({
               {menu.name === 'Categories' ? (
                 <>
                   <Link to={menu.url}>
-                    <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-white"}>{menu.name}</p>
+                    <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-[#FD6E0E] font-bold"}>{menu.name}</p>
                   </Link>
                   {/* Dropdown Menu */}
                   <div className="absolute top-full left-0 mt-2 w-[400px] bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-in-out transform -translate-y-1 group-hover:translate-y-0">
@@ -90,7 +90,7 @@ export function Header({
                 </>
               ) : (
                 <Link to={menu.url}>
-                  <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-white"}>{menu.name}</p>
+                  <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-[#FD6E0E] font-bold"}>{menu.name}</p>
                 </Link>
               )}
             </div>
@@ -130,8 +130,8 @@ export function Header({
                       onClick={() => setMobileCategoriesOpen(!isMobileCategoriesOpen)}
                       className="flex items-center justify-between w-full text-left"
                     >
-                      <p>{menu.name}</p>
-                      <span>{isMobileCategoriesOpen ? '▲' : '▼'}</span>
+                      <p className='text-[#FD6E0E]'>{menu.name}</p>
+                      <span className='text-[#FD6E0E]'>{isMobileCategoriesOpen ? '▲' : '▼'}</span>
                     </button>
                     {isMobileCategoriesOpen && (
                       <div className="pl-4 flex flex-col space-y-3 mt-4">
@@ -139,7 +139,7 @@ export function Header({
                           to="/collections"
                           onClick={toggleSidebar}
                         >
-                          <p>All</p>
+                          <p className='text-[#FD6E0E]'>All</p>
                         </Link>
                         {collections.map(({node}) => (
                           <Link
@@ -147,7 +147,7 @@ export function Header({
                             to={`/collections/${node.handle}`}
                             onClick={toggleSidebar}
                           >
-                            <p>{node.title}</p>
+                            <p className='text-[#FD6E0E]'>{node.title}</p>
                           </Link>
                         ))}
                       </div>
@@ -157,7 +157,7 @@ export function Header({
               }
               return (
                 <Link key={index} to={menu.url} onClick={toggleSidebar}>
-                  <p>{menu.name}</p>
+                  <p className='text-[#FD6E0E]'>{menu.name}</p>
                 </Link>
               );
             })}

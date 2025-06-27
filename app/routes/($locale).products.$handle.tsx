@@ -80,7 +80,9 @@ function loadDeferredData({context, params}: LoaderFunctionArgs) {
 
 export default function Product() {
   const {product, relatedProducts} = useLoaderData<typeof loader>();
-  const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(0);
+  const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
+    0,
+  );
 
   // MetaFields
   const metafieldsArray =
@@ -112,21 +114,21 @@ export default function Product() {
     if (!selectedVariant?.price || !selectedVariant?.compareAtPrice) {
       return null;
     }
-    
+
     const currentPrice = parseFloat(selectedVariant.price.amount);
     const originalPrice = parseFloat(selectedVariant.compareAtPrice.amount);
-    
+
     if (originalPrice <= currentPrice) {
       return null;
     }
-    
+
     const savings = originalPrice - currentPrice;
     const discountPercentage = Math.round((savings / originalPrice) * 100);
-    
+
     return {
       percentage: discountPercentage,
       amount: savings,
-      currency: selectedVariant.price.currencyCode
+      currency: selectedVariant.price.currencyCode,
     };
   };
 
@@ -136,45 +138,56 @@ export default function Product() {
 
   const mediaImages = media?.nodes || [];
 
-  const filteredRelatedProducts = relatedProducts.filter((item: any) => item.node.id !== product.id);
+  const filteredRelatedProducts = relatedProducts.filter(
+    (item: any) => item.node.id !== product.id,
+  );
 
   return (
     <>
       <div className="mt-40 mb-16 px-4 md:px-16 flex flex-col md:flex-row justify-between gap-10">
         <div className="flex flex-col-reverse md:flex-row  gap-3 md:w-[65%] w-full">
-        <div className="w-full md:w-[19%]">
-        <div className="grid md:grid-cols-1 grid-cols-4 md:gap-3 gap-1.5">
-          {mediaImages.slice(0, 4).map((media: any, index: number) => (
-            <div
-              key={index}
-              className={`col-span-1 border border-[#DEDEDE] p-2 cursor-pointer ${
-                selectedImageIndex === index ? 'border-[#FFAB00]' : ''
-              }`}
-              onClick={() => setSelectedImageIndex(index)} 
-            >
-              <Image
-                data={media.image}
-                alt={media.image.altText || 'Product Image'}
-                className="object-contain md:h-[160px] h-[80px]"
-              />
+          <div className="w-full md:w-[19%]">
+            <div className="grid md:grid-cols-1 grid-cols-4 md:gap-3 gap-1.5">
+              {mediaImages.slice(0, 4).map((media: any, index: number) => (
+                <div
+                  key={index}
+                  className={`col-span-1 border border-[#DEDEDE] p-2 cursor-pointer ${
+                    selectedImageIndex === index ? 'border-[#FFAB00]' : ''
+                  }`}
+                  onClick={() => setSelectedImageIndex(index)}
+                >
+                  <Image
+                    data={media.image}
+                    alt={media.image.altText || 'Product Image'}
+                    className="object-contain md:h-[160px] h-[80px]"
+                  />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </div>
-      
-      <div className="w-full md:w-[81%] border border-[#DEDEDE] p-4">
-        <Image
-          data={ mediaImages[selectedImageIndex]?.image || selectedVariant?.image }
-          alt={mediaImages[selectedImageIndex]?.image?.altText || selectedVariant?.image?.altText || 'Product Image'}
-          className="object-contain md:h-[700px] h-[400px]"
-        />
-      </div>
+          </div>
+
+          <div className="w-full md:w-[81%] border border-[#DEDEDE] p-4">
+            <Image
+              data={
+                mediaImages[selectedImageIndex]?.image || selectedVariant?.image
+              }
+              alt={
+                mediaImages[selectedImageIndex]?.image?.altText ||
+                selectedVariant?.image?.altText ||
+                'Product Image'
+              }
+              className="object-contain md:h-[700px] h-[400px]"
+            />
+          </div>
         </div>
 
         <div className="product-main md:w-[35%] w-full">
-          <div className='!text-[#6B6B6B] text-sm mb-5'>
-        <Link to="/" className='!text-[#6B6B6B]'>HOME</Link> / <span>PRODUCTS /</span> <span>{title}</span>
-        </div>
+          <div className="!text-[#6B6B6B] text-sm mb-5">
+            <Link to="/" className="!text-[#6B6B6B]">
+              HOME
+            </Link>{' '}
+            / <span>PRODUCTS /</span> <span>{title}</span>
+          </div>
           <h1 className="md:text-3xl text-2xl uppercase">{title}</h1>
           {product.collections?.nodes[0] && (
             <p className="text-[#6B6B6B] !pt-2.5 uppercase">
@@ -196,7 +209,8 @@ export default function Product() {
               />
               {discountInfo && (
                 <p className="text-green-600 font-medium text-sm mt-2">
-                  You Save {discountInfo.percentage}% (${discountInfo.amount.toFixed(2)})
+                  You Save {discountInfo.percentage}% ($
+                  {discountInfo.amount.toFixed(2)})
                 </p>
               )}
             </div>
@@ -231,7 +245,10 @@ export default function Product() {
                 width={13}
                 height={13}
               />
-              <p className='text-sm'>{metafieldsArray.find((mf: any) => mf.key === 'product_rating')?.value || '5.0'}</p>
+              <p className="text-sm">
+                {metafieldsArray.find((mf: any) => mf.key === 'product_rating')
+                  ?.value || '5.0'}
+              </p>
             </div>
           </div>
           <br />
@@ -246,9 +263,7 @@ export default function Product() {
                       }
                     />
                   ) : (
-                    <p className="text-sm">
-                      {/* {mf.value} */}
-                      </p>
+                    <p className="text-sm">{/* {mf.value} */}</p>
                   )}
                 </div>
               ))}
@@ -262,6 +277,22 @@ export default function Product() {
             setSelectedImageIndex={setSelectedImageIndex}
           />
           <br />
+          <div className="mt-6 flex flex-col items-center w-[250px] mx-auto bg-gray-200 p-2 rounded-lg">
+            <Image
+              src="/Images/afterpay.webp"
+              alt="afterpay_logo"
+              className="object-contain bg-[#b2fce4] md:w-[240px] !py-2 px-8 !rounded-lg"
+            />
+            <div className="text-2xl text-center mt-3">
+              <p> 4 x</p>
+              <span className="text-black font-semibold">
+                {selectedVariant?.price ? 
+                  ` $${(parseFloat(selectedVariant.price.amount) / 4).toFixed(2)} ${selectedVariant.price.currencyCode} ` : 
+                  ' $0.00 AUD '
+                }
+              </span>
+            </div>
+          </div>
         </div>
         <Analytics.ProductView
           data={{
