@@ -45,6 +45,7 @@ export default function Layout() {
           <Outlet />
         )}
         <ScrollRestoration nonce={nonce} />
+        <Script src="https://config.gorgias.chat/bundle-loader/01JYXBG6WX1VYE19G9C3WC4EM3" />
         <Scripts nonce={nonce} />
       </body>
     </html>
