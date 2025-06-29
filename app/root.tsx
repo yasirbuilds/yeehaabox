@@ -13,23 +13,155 @@ import {ScrollToTop} from '~/components/ScrollRestoration';
 export function Meta() {
   return (
     <>
+      {/* Essential Meta Tags */}
       <meta charSet="utf-8" />
       <meta name="viewport" content="width=device-width,initial-scale=1" />
-      <link rel="icon" href="~/assets/favicon.ico" />
-      <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-      <meta
-        property="og:image"
-        content="https://yeehaabox.com/Images/Logo.png"
+      
+      {/* Enhanced SEO Meta Tags */}
+      <title>YeehaaBox - Premium Boxing Gloves & Gym Equipment | Professional Training Gear</title>
+      <meta 
+        name="description" 
+        content="Discover premium boxing gloves, gym equipment, and fitness accessories at YeehaaBox. Professional-grade training gear for fighters, athletes, and fitness enthusiasts. Free shipping on orders over $50." 
       />
+      <meta 
+        name="keywords" 
+        content="boxing gloves, gym equipment, fitness accessories, boxing gear, training equipment, workout gear, professional boxing, fitness training, home gym, MMA gear" 
+      />
+      <meta name="author" content="YeehaaBox" />
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      <meta name="googlebot" content="index, follow" />
+      
+      {/* Enhanced Open Graph Tags */}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="YeehaaBox" />
+      <meta property="og:title" content="YeehaaBox - Premium Boxing Gloves & Gym Equipment" />
+      <meta 
+        property="og:description" 
+        content="Professional-grade boxing gloves, gym equipment, and fitness accessories. Built for fighters, athletes, and fitness enthusiasts. Shop high-performance training gear." 
+      />
+      <meta property="og:url" content="https://www.yeehaabox.com" />
+      <meta property="og:image" content="https://yeehaabox.com/Images/Logo.png" />
+      <meta property="og:image:alt" content="YeehaaBox Logo - Premium Boxing Equipment" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:locale" content="en_US" />
+      
+      {/* Twitter Card Tags */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content="YeehaaBox - Premium Boxing Gloves & Gym Equipment" />
+      <meta 
+        name="twitter:description" 
+        content="Professional-grade boxing gloves, gym equipment, and fitness accessories. Built for fighters, athletes, and fitness enthusiasts." 
+      />
+      <meta name="twitter:image" content="https://yeehaabox.com/Logo.png" />
+      <meta name="twitter:image:alt" content="YeehaaBox Logo - Premium Boxing Equipment" />
+      
+      {/* Favicon and Icons */}
+      <link rel="icon" href="~/assets/favicon.ico" sizes="any" />
+      <link rel="icon" href="~/assets/favicon.svg" type="image/svg+xml" />
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+      <link rel="manifest" href="/manifest.json" />
+      
+      {/* Theme and PWA */}
+      <meta name="theme-color" content="#000000" />
+      <meta name="application-name" content="YeehaaBox" />
+      <meta name="apple-mobile-web-app-title" content="YeehaaBox" />
+      <meta name="apple-mobile-web-app-capable" content="yes" />
+      <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+      
+      {/* Preconnect for Performance */}
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+      
+      {/* Enhanced Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'Organization',
-            name: 'Yeehaa Box',
-            url: 'https://yeehaabox.com',
-            logo: 'https://yeehaabox.com/Images/Logo.png',
+            '@graph': [
+              {
+                '@type': 'Organization',
+                '@id': 'https://www.yeehaabox.com/#organization',
+                name: 'YeehaaBox',
+                alternateName: 'Yeehaa Box',
+                url: 'https://www.yeehaabox.com',
+                logo: {
+                  '@type': 'ImageObject',
+                  url: 'https://yeehaabox.com/Images/Logo.png',
+                  width: 200,
+                  height: 200
+                },
+                sameAs: [
+                  'https://www.facebook.com/yeehaabox',
+                  'https://www.instagram.com/yeehaabox',
+                  'https://www.twitter.com/yeehaabox'
+                ],
+                contactPoint: {
+                  '@type': 'ContactPoint',
+                  contactType: 'customer service',
+                  availableLanguage: 'English'
+                }
+              },
+              {
+                '@type': 'WebSite',
+                '@id': 'https://www.yeehaabox.com/#website',
+                url: 'https://www.yeehaabox.com',
+                name: 'YeehaaBox',
+                description: 'Premium boxing gloves, gym equipment, and fitness accessories for professional training',
+                publisher: {
+                  '@id': 'https://www.yeehaabox.com/#organization'
+                },
+                potentialAction: {
+                  '@type': 'SearchAction',
+                  target: 'https://www.yeehaabox.com/search?q={search_term_string}',
+                  'query-input': 'required name=search_term_string'
+                }
+              },
+              {
+                '@type': 'Store',
+                '@id': 'https://www.yeehaabox.com/#store',
+                name: 'YeehaaBox',
+                description: 'Premium boxing and fitness equipment store',
+                url: 'https://www.yeehaabox.com',
+                logo: 'https://yeehaabox.com/Images/Logo.png',
+                image: 'https://yeehaabox.com/Images/Logo.png',
+                priceRange: '$$',
+                currenciesAccepted: 'AUD',
+                paymentAccepted: ['Credit Card', 'PayPal', 'Apple Pay', 'Google Pay', 'AfterPay'],
+                hasOfferCatalog: {
+                  '@type': 'OfferCatalog',
+                  name: 'Boxing and Fitness Equipment',
+                  itemListElement: [
+                    {
+                      '@type': 'Offer',
+                      category: 'Boxing Gloves'
+                    },
+                    {
+                      '@type': 'Offer', 
+                      category: 'Gym Equipment'
+                    },
+                    {
+                      '@type': 'Offer',
+                      category: 'Fitness Accessories'
+                    }
+                  ]
+                }
+              },
+              {
+                '@type': 'BreadcrumbList',
+                '@id': 'https://www.yeehaabox.com/#breadcrumb',
+                itemListElement: [
+                  {
+                    '@type': 'ListItem',
+                    position: 1,
+                    name: 'Home',
+                    item: 'https://www.yeehaabox.com'
+                  }
+                ]
+              }
+            ]
           }),
         }}
       />
@@ -82,6 +214,26 @@ export function links() {
       href: 'https://shop.app',
     },
     {rel: 'icon', type: 'image/svg+xml', href: favicon},
+      {
+      rel: 'dns-prefetch',
+      href: 'https://www.google-analytics.com',
+    },
+    {
+      rel: 'dns-prefetch',
+      href: 'https://www.googletagmanager.com',
+    },
+    {
+      rel: 'dns-prefetch',
+      href: 'https://config.gorgias.chat', // For your Gorgias chat widget
+    },
+    {
+      rel: 'dns-prefetch',
+      href: 'https://widget.gorgias.chat',
+    },
+    {
+      rel: 'dns-prefetch',
+      href: 'https://connect.facebook.net', // If using Facebook Pixel
+    },
   ];
 }
 
