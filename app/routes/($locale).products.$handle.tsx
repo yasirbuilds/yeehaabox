@@ -277,6 +277,7 @@ export default function Product() {
             setSelectedImageIndex={setSelectedImageIndex}
           />
           <br />
+          <div className='flex flex-col md:flex-row justify-center items-center gap-4'>
           <div className="mt-6 flex flex-col items-center w-[250px] mx-auto bg-gray-200 p-2 rounded-lg">
             <Image
               src="/Images/afterpay.webp"
@@ -292,6 +293,20 @@ export default function Product() {
                 }
               </span>
             </div>
+          </div>
+          <div className="mt-6 flex flex-col items-center w-[250px] mx-auto bg-gray-200 p-2 rounded-lg">
+            <Image
+              src="/Images/zip.webp"
+              alt="afterpay_logo"
+              className="object-contain bg-[#ffffff] md:w-[240px] !py-1.5 px-16 !rounded-lg"
+            />
+            <div className="text-2xl text-center mt-3">
+              <p> From</p>
+              <span className="text-black font-semibold">
+                $10/week
+              </span>
+            </div>
+          </div>
           </div>
         </div>
         <Analytics.ProductView
