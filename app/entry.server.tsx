@@ -21,10 +21,16 @@ export default async function handleRequest(
       'https://cdn.shopify.com',
       'https://www.googletagmanager.com',
       'https://www.google-analytics.com',
+      'https://www.google.com',
+      'https://googleads.g.doubleclick.net',
+      'https://*.doubleclick.net',
       'https://static.klaviyo.com', // Klaviyo script source
       'https://a.klaviyo.com', // Klaviyo API domain
       'https://connect.facebook.net',
       'https://www.facebook.com',
+      'https://config.gorgias.chat', // Gorgias chat script
+      'https://storage.googleapis.com', // Gorgias assets
+      'https://*.gorgias.chat', // Gorgias subdomains
       "'sha256-zn8yvnTx7PynxmxG0Q0KNHGe4aKpGZvzwEhdw0J7fFk='",
       "'sha256-6mr8Ar45quF21CJYeovhvdY0vU7X9dHx9GEqZ+raHu4='",
       "'sha256-ISbyssd8gtbBztoE8bOHmNA85gLqArQLDpBHx33PciM='", // Google Analytics script hash
@@ -41,24 +47,44 @@ export default async function handleRequest(
       'https://*.google-analytics.com',
       'https://*.analytics.google.com',
       'https://*.googletagmanager.com',
+      'https://www.google.com',
+      'https://googleads.g.doubleclick.net',
+      'https://*.doubleclick.net',
       'https://region1.google-analytics.com',
       'https://a.klaviyo.com', // Klaviyo API domain
       'https://www.facebook.com',
       'https://connect.facebook.net',
+      'https://config.gorgias.chat', // Gorgias chat API
+      'https://*.gorgias.chat', // Gorgias API subdomains
+      'wss://*.gorgias.chat', // Gorgias WebSocket
+      'https://storage.googleapis.com', // Gorgias file storage
     ],
     frameSrc: [
       "'self'", 
       'https://www.google.com',
-      'https://www.facebook.com'
+      'https://www.googletagmanager.com',
+      'https://td.doubleclick.net',
+      'https://*.doubleclick.net',
+      'https://www.facebook.com',
+      'https://*.gorgias.chat', // Gorgias chat iframe
     ],
     imgSrc: [
       "'self'", 
       'https:', 
       'data:',
       'https://static.klaviyo.com', // Klaviyo images
-      'https://www.facebook.com'
+      'https://www.facebook.com',
+      'https://*.gorgias.chat', // Gorgias images
+      'https://storage.googleapis.com', // Gorgias file storage
     ],
     fontSrc: ["'self'", 'https:', 'data:'],
+    styleSrc: [
+      "'self'",
+      "'unsafe-inline'",
+      'https://cdn.shopify.com',
+      'http://localhost:*',
+      'https://fonts.googleapis.com', // Google Fonts for Gorgias chat
+    ],
   });
 
   // Add Klaviyo script to the body

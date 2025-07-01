@@ -1,4 +1,4 @@
-import {useNonce, Analytics} from '@shopify/hydrogen';
+import {useNonce, Analytics, Script} from '@shopify/hydrogen';
 import {
   Links,
   Meta,
