@@ -53,10 +53,15 @@ export async function loader(args: LoaderFunctionArgs) {
     const relatedProductsResponse = await storefront.query(
       COLLECTION_PRODUCTS_QUERY,
       {
-        variables: {handle: collectionHandle},
+        variables: {handle: collectionHandle, first: 8}, // Get more products to filter current one
       },
     );
-    relatedProducts = relatedProductsResponse.collection?.products?.edges || [];
+    
+    // Filter out the current product from related products
+    const allProducts = relatedProductsResponse.collection?.products?.edges || [];
+    relatedProducts = allProducts.filter(
+      (item: any) => item.node.id !== product.id
+    );
   }
 
   return {
@@ -141,6 +146,9 @@ export default function Product() {
   const filteredRelatedProducts = relatedProducts.filter(
     (item: any) => item.node.id !== product.id,
   );
+
+  // Check if we have enough related products to show the section
+  const hasRelatedProducts = filteredRelatedProducts.length > 0;
 
   return (
     <>
@@ -326,7 +334,9 @@ export default function Product() {
         />
       </div>
       <ProductInformationSection descriptionHtml={descriptionHtml} />
-      <RelatedProductSection data={filteredRelatedProducts} />
+      {hasRelatedProducts && (
+        <RelatedProductSection data={filteredRelatedProducts} />
+      )}
       <TestimonialsSection />
     </>
   );

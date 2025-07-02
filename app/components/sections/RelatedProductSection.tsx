@@ -25,6 +25,11 @@ interface RelatedProductSectionProps {
 }
 
 const RelatedProductSection: React.FC<RelatedProductSectionProps> = ({data}) => {
+  // Don't render if there are no products to show
+  if (!data || data.length === 0) {
+    return null;
+  }
+
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
       loop: true,

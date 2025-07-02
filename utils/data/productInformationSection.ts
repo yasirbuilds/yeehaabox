@@ -80,6 +80,8 @@ export const PRODUCT_INFORMATION_SECTION = {
         '/Images/Payment2.svg',
         '/Images/Payment3.svg',
         '/Images/Payment4.svg',
+        '/Images/zip.webp',
+        '/Images/afterpay.webp',
       ],
     },
   },

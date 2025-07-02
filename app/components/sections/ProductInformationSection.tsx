@@ -105,10 +105,10 @@ const ProductInformationSection = ({
             <h3 className="uppercase md:text-sm font-medium mb-3">
               {PRODUCT_INFORMATION_SECTION.rightSide.checkout.label}
             </h3>
-            <div className="flex gap-3">
+            <div className="flex gap-3 items-center">
               {PRODUCT_INFORMATION_SECTION.rightSide.checkout.images.map(
                 (img, index) => (
-                  <div key={index}>
+                  <div key={index} className={` ${index === 4 ? 'bg-[#f4f4f4] border border-[#c6c6c6] rounded p-2' : ''} ${index === 5 ? 'bg-[#f4f4f4] border border-[#c6c6c6] rounded py-3 px-1' : ''}`}>
                     <img src={img} alt="Cards" className="w-12 h-auto" />
                   </div>
                 ),

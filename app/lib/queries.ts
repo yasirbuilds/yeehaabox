@@ -131,7 +131,7 @@ export const BLOGS_QUERY = `#graphql
 export const COLLECTION_PRODUCTS_QUERY = `#graphql
   query CollectionProducts(
     $handle: String!
-    $first: Int = 7
+    $first: Int = 8
     $country: CountryCode
     $language: LanguageCode
   ) @inContext(country: $country, language: $language) {

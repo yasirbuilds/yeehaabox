@@ -26,8 +26,11 @@ const AboutSection = ({
           <h2 className="md:text-[42px] text-4xl uppercase text-[#FD6E0E] oswald-bold font-bold">
             {ABOUT_SECTION.heading}
           </h2>
-          <p className="text-[#7F7979] !mt-5 !mb-8 text-sm md:text-base">
+          <p className="text-[#7F7979] !mt-6 !mb-8 text-sm md:text-base">
             {ABOUT_SECTION.description}
+          </p>
+          <p className="text-[#7F7979] !mb-8 text-sm md:text-base">
+            {ABOUT_SECTION.descTwo}
           </p>
           {showButton && (
             <Link to="/about">
