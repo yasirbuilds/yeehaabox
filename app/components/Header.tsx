@@ -53,8 +53,8 @@ export function Header({
   };
 
   return (
-    <header className={`flex justify-between items-center md:px-16 px-4 absolute top-[52px] right-0 left-0 ${
-      isProductPage ? 'bg-[url(/Images/Prod_Hero.jpg)] bg-center bg-no-repeat bg-cover py-2' : 'md:py-4 py-3'
+    <header className={`flex justify-between items-center md:px-16 px-4 py-2 absolute top-[52px] right-0 left-0 bg-black/50 ${
+      isProductPage ? 'bg-[url(/Images/Prod_Hero.jpg)] bg-center bg-no-repeat bg-cover py-2 bg-opacity-50' : ''
     }`}>
       {/* Desktop: Logo + Menu */}
       <div className="flex items-center flex-1">
@@ -69,10 +69,10 @@ export function Header({
               {menu.name === 'Categories' ? (
                 <>
                   <Link to={menu.url}>
-                    <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-[#FD6E0E] font-bold"}>{menu.name}</p>
+                    <p className={isHomePage ? "text-white font-bold" : "text-white font-bold"}>{menu.name}</p>
                   </Link>
                   {/* Dropdown Menu */}
-                  <div className="absolute top-full left-0 mt-2 w-[400px] bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-in-out transform -translate-y-1 group-hover:translate-y-0">
+                  <div className="absolute top-full left-0 mt-2 w-[400px] bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-in-out transform -translate-y-1 group-hover:translate-y-0 z-20">
                     <div className="py-4 px-2 grid grid-cols-2">
                       {collections.map(({node}, index) => (
                         <Link
@@ -90,7 +90,7 @@ export function Header({
                 </>
               ) : (
                 <Link to={menu.url}>
-                  <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-[#FD6E0E] font-bold"}>{menu.name}</p>
+                  <p className={isHomePage ? "text-white font-bold" : "text-white font-bold"}>{menu.name}</p>
                 </Link>
               )}
             </div>
@@ -130,8 +130,8 @@ export function Header({
                       onClick={() => setMobileCategoriesOpen(!isMobileCategoriesOpen)}
                       className="flex items-center justify-between w-full text-left"
                     >
-                      <p className='text-[#FD6E0E]'>{menu.name}</p>
-                      <span className='text-[#FD6E0E]'>{isMobileCategoriesOpen ? '▲' : '▼'}</span>
+                      <p className='text-black'>{menu.name}</p>
+                      <span className='text-black'>{isMobileCategoriesOpen ? '▲' : '▼'}</span>
                     </button>
                     {isMobileCategoriesOpen && (
                       <div className="pl-4 flex flex-col space-y-3 mt-4">
@@ -139,7 +139,7 @@ export function Header({
                           to="/collections"
                           onClick={toggleSidebar}
                         >
-                          <p className='text-[#FD6E0E]'>All</p>
+                          <p className='text-black'>All</p>
                         </Link>
                         {collections.map(({node}) => (
                           <Link
@@ -147,7 +147,7 @@ export function Header({
                             to={`/collections/${node.handle}`}
                             onClick={toggleSidebar}
                           >
-                            <p className='text-[#FD6E0E]'>{node.title}</p>
+                            <p className='text-black'>{node.title}</p>
                           </Link>
                         ))}
                       </div>
@@ -157,7 +157,7 @@ export function Header({
               }
               return (
                 <Link key={index} to={menu.url} onClick={toggleSidebar}>
-                  <p className='text-[#FD6E0E]'>{menu.name}</p>
+                  <p className='text-black'>{menu.name}</p>
                 </Link>
               );
             })}

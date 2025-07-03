@@ -56,11 +56,12 @@ export async function loader(args: LoaderFunctionArgs) {
         variables: {handle: collectionHandle, first: 8}, // Get more products to filter current one
       },
     );
-    
+
     // Filter out the current product from related products
-    const allProducts = relatedProductsResponse.collection?.products?.edges || [];
+    const allProducts =
+      relatedProductsResponse.collection?.products?.edges || [];
     relatedProducts = allProducts.filter(
-      (item: any) => item.node.id !== product.id
+      (item: any) => item.node.id !== product.id,
     );
   }
 
@@ -174,7 +175,7 @@ export default function Product() {
             </div>
           </div>
 
-          <div className="w-full md:w-[81%] border border-[#DEDEDE] p-4">
+          <div className="w-full md:w-[81%] border border-[#DEDEDE] p-4 relative">
             <Image
               data={
                 mediaImages[selectedImageIndex]?.image || selectedVariant?.image
@@ -186,6 +187,25 @@ export default function Product() {
               }
               className="object-contain md:h-[700px] h-[400px]"
             />
+            {/* Made in Australia Tag */}
+            <div className="absolute top-6 left-6 bg-[#FD6E0E  border border-[#FD6E0E] rounded-full flex flex-col items-center justify-center gap-1 md:w-[100px] md:h-[100px] w-[80px] h-[80px]">
+              <div className="w-6 h-6">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-full h-full text-green-600"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                  />
+                </svg>
+              </div>
+              <span className="md:text-sm text-xs font-semibold text-center leading-tight text-[#FD6E0E]">
+                Made in
+                <br />
+                Australia
+              </span>
+            </div>
           </div>
         </div>
 
@@ -285,36 +305,33 @@ export default function Product() {
             setSelectedImageIndex={setSelectedImageIndex}
           />
           <br />
-          <div className='flex flex-col md:flex-row justify-center items-center gap-4'>
-          <div className="mt-6 flex flex-col items-center w-[250px] mx-auto bg-gray-200 p-2 rounded-lg">
-            <Image
-              src="/Images/afterpay.webp"
-              alt="afterpay_logo"
-              className="object-contain bg-[#b2fce4] md:w-[240px] !py-2 px-8 !rounded-lg"
-            />
-            <div className="text-2xl text-center mt-3">
-              <p> 4 x</p>
-              <span className="text-black font-semibold">
-                {selectedVariant?.price ? 
-                  ` $${(parseFloat(selectedVariant.price.amount) / 4).toFixed(2)} ${selectedVariant.price.currencyCode} ` : 
-                  ' $0.00 AUD '
-                }
-              </span>
+          <div className="flex flex-col md:flex-row justify-center items-center gap-4">
+            <div className="mt-6 flex flex-col items-center w-[250px] mx-auto bg-gray-200 p-2 rounded-lg">
+              <Image
+                src="/Images/afterpay.webp"
+                alt="afterpay_logo"
+                className="object-contain bg-[#b2fce4] md:w-[240px] !py-2 px-8 !rounded-lg"
+              />
+              <div className="text-2xl text-center mt-3">
+                <p> 4 x</p>
+                <span className="text-black font-semibold">
+                  {selectedVariant?.price
+                    ? ` $${(parseFloat(selectedVariant.price.amount) / 4).toFixed(2)} ${selectedVariant.price.currencyCode} `
+                    : ' $0.00 AUD '}
+                </span>
+              </div>
             </div>
-          </div>
-          <div className="mt-6 flex flex-col items-center w-[250px] mx-auto bg-gray-200 p-2 rounded-lg">
-            <Image
-              src="/Images/zip.webp"
-              alt="afterpay_logo"
-              className="object-contain bg-[#ffffff] md:w-[240px] !py-1.5 px-16 !rounded-lg"
-            />
-            <div className="text-2xl text-center mt-3">
-              <p> From</p>
-              <span className="text-black font-semibold">
-                $10/week
-              </span>
+            <div className="mt-6 flex flex-col items-center w-[250px] mx-auto bg-gray-200 p-2 rounded-lg">
+              <Image
+                src="/Images/zip.webp"
+                alt="afterpay_logo"
+                className="object-contain bg-[#ffffff] md:w-[240px] !py-1.5 px-16 !rounded-lg"
+              />
+              <div className="text-2xl text-center mt-3">
+                <p> From</p>
+                <span className="text-black font-semibold">$10/week</span>
+              </div>
             </div>
-          </div>
           </div>
         </div>
         <Analytics.ProductView
