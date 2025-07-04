@@ -189,21 +189,16 @@ export default function Product() {
             />
             {/* Made in Australia Tag */}
             <div className="absolute top-6 left-6 bg-[#FD6E0E  border border-[#FD6E0E] rounded-full flex flex-col items-center justify-center gap-1 md:w-[100px] md:h-[100px] w-[80px] h-[80px]">
-              <div className="w-6 h-6">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="w-full h-full text-green-600"
-                >
-                  <path
-                    fill="currentColor"
-                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
-                  />
-                </svg>
+              <div className="">
+                <Image
+                  src="/Images/Flag.png"
+                  alt="Flag"
+                  width={30}
+                  height={20}
+                />
               </div>
               <span className="md:text-sm text-xs font-semibold text-center leading-tight text-[#FD6E0E]">
-                Made in
-                <br />
-                Australia
+                Australian Owned & Operated
               </span>
             </div>
           </div>
