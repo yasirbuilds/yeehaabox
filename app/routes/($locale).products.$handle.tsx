@@ -230,12 +230,12 @@ export default function Product() {
                 compareAtPrice={selectedVariant?.compareAtPrice}
                 className="text-[#FFAB00] text-xl"
               />
-              {discountInfo && (
+              {/* {discountInfo && (
                 <p className="text-green-600 font-medium text-sm mt-2">
                   You Save {discountInfo.percentage}% ($
                   {discountInfo.amount.toFixed(2)})
                 </p>
-              )}
+              )} */}
             </div>
             <div className="md:flex items-center gap-1.5 hidden">
               <Image
