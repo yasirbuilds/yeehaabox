@@ -193,7 +193,7 @@ export const FILTER_QUERY = `#graphql
 
 export const HEADER_COLLECTIONS_QUERY = `#graphql
   query GetHeaderCollections {
-    collections(first: 10, sortKey: TITLE) {
+    collections(first: 250, sortKey: TITLE) {
       edges {
         node {
           id

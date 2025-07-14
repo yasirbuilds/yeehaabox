@@ -10,6 +10,8 @@ import {useAside} from '~/components/Aside';
 import {Logo} from './global/logo';
 import {Image} from '@shopify/hydrogen';
 import {HEADER} from 'utils/data/header';
+import IconSearch from './icons/IconSearch';
+import IconBag from './icons/IconBag';
 
 interface HeaderProps {
   header: HeaderQuery;
@@ -53,8 +55,8 @@ export function Header({
   };
 
   return (
-    <header className={`flex justify-between items-center md:px-16 px-4 py-2 absolute top-[52px] right-0 left-0 bg-black/50 ${
-      isProductPage ? 'bg-[url(/Images/Prod_Hero.jpg)] bg-center bg-no-repeat bg-cover py-2 bg-opacity-50' : ''
+    <header className={`flex justify-between items-center md:px-16 px-4 py-2 absolute top-[52px] right-0 left-0 bg-white/90 ${
+      isProductPage ? 'bg-[url(/Images/About_Hero_Img.webp)] bg-center bg-no-repeat bg-cover py-2 bg-opacity-50' : ''
     }`}>
       {/* Desktop: Logo + Menu */}
       <div className="flex items-center flex-1">
@@ -69,11 +71,11 @@ export function Header({
               {menu.name === 'Categories' ? (
                 <>
                   <Link to={menu.url}>
-                    <p className={isHomePage ? "text-white font-bold" : "text-white font-bold"}>{menu.name}</p>
+                    <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-[#FD6E0E] font-bold"}>{menu.name}</p>
                   </Link>
                   {/* Dropdown Menu */}
-                  <div className="absolute top-full left-0 mt-2 w-[400px] bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-in-out transform -translate-y-1 group-hover:translate-y-0 z-20">
-                    <div className="py-4 px-2 grid grid-cols-2">
+                  <div className="absolute top-full left-0 mt-2 w-[900px] bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-in-out transform -translate-y-1 group-hover:translate-y-0 z-20">
+                    <div className="py-4 px-2 grid grid-cols-4">
                       {collections.map(({node}, index) => (
                         <Link
                           key={node.id}
@@ -90,7 +92,7 @@ export function Header({
                 </>
               ) : (
                 <Link to={menu.url}>
-                  <p className={isHomePage ? "text-white font-bold" : "text-white font-bold"}>{menu.name}</p>
+                  <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-[#FD6E0E] font-bold"}>{menu.name}</p>
                 </Link>
               )}
             </div>
@@ -102,13 +104,13 @@ export function Header({
       <div className="flex items-center gap-4">
         <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
         <button onClick={toggleSidebar} className="md:hidden">
-          <h3 className="text-white text-xl">☰</h3>
+          <h3 className="text-[#FD6E0E] text-xl">☰</h3>
         </button>
       </div>
 
       {/* Mobile Sidebar (from right) */}
       <div
-        className={`fixed inset-y-0 right-0 w-64 bg-white z-50 transform transition-transform duration-300 ease-in-out ${
+        className={`fixed inset-y-0 right-0 w-64 bg-white z-50 transform transition-transform duration-300 ease-in-out overflow-y-auto ${
           isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -130,8 +132,8 @@ export function Header({
                       onClick={() => setMobileCategoriesOpen(!isMobileCategoriesOpen)}
                       className="flex items-center justify-between w-full text-left"
                     >
-                      <p className='text-black'>{menu.name}</p>
-                      <span className='text-black'>{isMobileCategoriesOpen ? '▲' : '▼'}</span>
+                      <p className='text-[#FD6E0E]'>{menu.name}</p>
+                      <span className='text-[#FD6E0E]'>{isMobileCategoriesOpen ? '▲' : '▼'}</span>
                     </button>
                     {isMobileCategoriesOpen && (
                       <div className="pl-4 flex flex-col space-y-3 mt-4">
@@ -139,7 +141,7 @@ export function Header({
                           to="/collections"
                           onClick={toggleSidebar}
                         >
-                          <p className='text-black'>All</p>
+                          <p className='text-[#FD6E0E]'>All</p>
                         </Link>
                         {collections.map(({node}) => (
                           <Link
@@ -147,7 +149,7 @@ export function Header({
                             to={`/collections/${node.handle}`}
                             onClick={toggleSidebar}
                           >
-                            <p className='text-black'>{node.title}</p>
+                            <p className='text-[#FD6E0E]'>{node.title}</p>
                           </Link>
                         ))}
                       </div>
@@ -157,7 +159,7 @@ export function Header({
               }
               return (
                 <Link key={index} to={menu.url} onClick={toggleSidebar}>
-                  <p className='text-black'>{menu.name}</p>
+                  <p className='text-[#FD6E0E]'>{menu.name}</p>
                 </Link>
               );
             })}
@@ -272,7 +274,8 @@ function SearchToggle() {
   const {open} = useAside();
   return (
     <button className="reset cursor-pointer" onClick={() => open('search')}>
-      <Image src="/Images/Search.svg" alt="Cart Icon" width={20} height={20} />
+      {/* <Image src="/Images/Search.svg" alt="Cart Icon" width={20} height={20} /> */}
+      <IconSearch />
     </button>
   );
 }
@@ -296,7 +299,9 @@ function CartBadge({count}: {count: number | null}) {
         } as CartViewPayload);
       }}
     >
-      <Image src="/Images/Cart.svg" alt="Cart Icon" width={20} height={20} />{' '}
+      {/* <Image src="/Images/Cart.svg" alt="Cart Icon" width={20} height={20} /> */}
+      <IconBag />
+      {' '}
       <div className="absolute -bottom-1 -right-[2px] text-[10px] bg-[#D7362A] text-white rounded-full w-3 h-3 flex items-center justify-center">
         {count === null ? <span>&nbsp;</span> : count}
       </div>
