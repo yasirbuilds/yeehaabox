@@ -68,7 +68,7 @@ export function Header({
         <div className="md:flex items-center gap-5 hidden">
           {HEADER.Menus.map((menu, index) => (
             <div key={index} className="uppercase relative group">
-              {menu.name === 'Categories' ? (
+              {menu.name === 'Products' ? (
                 <>
                   <Link to={menu.url}>
                     <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-[#FD6E0E] font-bold"}>{menu.name}</p>
@@ -125,7 +125,7 @@ export function Header({
           </div>
           <div className="flex flex-col space-y-4">
             {HEADER.Menus.map((menu, index) => {
-              if (menu.name === 'Categories') {
+              if (menu.name === 'Products') {
                 return (
                   <div key={index}>
                     <button
