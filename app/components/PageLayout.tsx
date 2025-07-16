@@ -1,5 +1,5 @@
 import {Await, Link} from '@remix-run/react';
-import {Suspense, useEffect, useId} from 'react';
+import {Suspense, useEffect, useId, useState} from 'react';
 import type {CartApiQueryFragment, HeaderQuery} from 'storefrontapi.generated';
 import {Aside} from '~/components/Aside';
 import {Footer} from '~/components/Footer';
@@ -15,6 +15,8 @@ import {ScrollProvider} from '~/context/ScrollContext';
 import {Image} from '@shopify/hydrogen';
 import {DiscountCode} from '~/components/DiscountCode';
 import { PurchaseNotification } from './PurchaseNotification';
+import { TopBar } from './TopBar';
+import { MorganResellerPopup } from './MorganResellerPopup';
 
 interface PageLayoutProps {
   cart: Promise<CartApiQueryFragment | null>;
@@ -24,6 +26,8 @@ interface PageLayoutProps {
   children?: React.ReactNode;
 }
 
+
+
 export function PageLayout({
   cart,
   children = null,
@@ -31,6 +35,40 @@ export function PageLayout({
   isLoggedIn,
   publicStoreDomain,
 }: PageLayoutProps) {
+  const [showMorganPopup, setShowMorganPopup] = useState(false);
+  const [showDiscountPopup, setShowDiscountPopup] = useState(false);
+
+  // Show MorganResellerPopup after 10s every visit
+  useEffect(() => {
+    const morganTimer = setTimeout(() => {
+      setShowMorganPopup(true);
+    }, 10000);
+    return () => clearTimeout(morganTimer);
+  }, []);
+
+  // Handler for closing MorganResellerPopup
+  const handleMorganClose = () => {
+    setShowMorganPopup(false);
+    // Only show DiscountCode if not seen before, after 10s
+    if (typeof window !== 'undefined') {
+      const hasSeenDiscount = localStorage.getItem('hasSeenDiscountModal');
+      if (!hasSeenDiscount) {
+        setTimeout(() => {
+          setShowDiscountPopup(true);
+        }, 10000);
+      }
+    }
+  };
+
+  // Handler for closing DiscountCode
+  const handleDiscountClose = () => {
+    setShowDiscountPopup(false);
+    // Set localStorage flag so it won't show again
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('hasSeenDiscountModal', 'true');
+    }
+  };
+
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const nonce = (window as any).__nonce;
@@ -55,18 +93,22 @@ export function PageLayout({
   return (
     <Aside.Provider>
       <PurchaseNotification />
-      <DiscountCode />
+      <MorganResellerPopup visible={showMorganPopup} onClose={handleMorganClose} />
+      <DiscountCode visible={showDiscountPopup} onClose={handleDiscountClose} />
       <CartAside cart={cart} />
       <SearchAside />
       <MobileMenuAside header={header} publicStoreDomain={publicStoreDomain} />
       <TopHeader />
       {header && (
-        <Header
-          header={header}
-          cart={cart}
-          isLoggedIn={isLoggedIn}
-          publicStoreDomain={publicStoreDomain}
-        />
+        <>
+          <Header
+            header={header}
+            cart={cart}
+            isLoggedIn={isLoggedIn}
+            publicStoreDomain={publicStoreDomain}
+          />
+          <TopBar />
+        </>
       )}
       <ScrollProvider>{children}</ScrollProvider>
       <Footer />
@@ -202,3 +244,4 @@ function MobileMenuAside({
     )
   );
 }
+ 

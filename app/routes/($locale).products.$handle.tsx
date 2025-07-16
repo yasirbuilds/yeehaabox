@@ -153,8 +153,8 @@ export default function Product() {
 
   return (
     <>
-      <div className="mt-40 mb-16 px-4 md:px-16 flex flex-col md:flex-row justify-between gap-10">
-        <div className="flex flex-col-reverse md:flex-row  gap-3 md:w-[65%] w-full">
+      <div className="mt-20 mb-16 px-4 md:px-16 flex flex-col md:flex-row justify-between gap-10">
+        <div className="flex flex-col-reverse md:flex-row gap-3 md:w-[65%] w-full">
           <div className="w-full md:w-[19%]">
             <div className="grid md:grid-cols-1 grid-cols-4 md:gap-3 gap-1.5">
               {mediaImages.slice(0, 4).map((media: any, index: number) => (

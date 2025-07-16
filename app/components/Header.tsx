@@ -55,9 +55,7 @@ export function Header({
   };
 
   return (
-    <header className={`flex justify-between items-center md:px-16 px-4 py-2 absolute top-[52px] right-0 left-0 bg-white/90 ${
-      isProductPage ? 'bg-[url(/Images/About_Hero_Img.webp)] bg-center bg-no-repeat bg-cover py-2 bg-opacity-50' : ''
-    }`}>
+    <header className={`flex justify-between items-center md:px-16 px-4 py-2 bg-white mt-[52px]`}>
       {/* Desktop: Logo + Menu */}
       <div className="flex items-center flex-1">
         {/* Logo always left */}

@@ -1,26 +1,20 @@
 import {useEffect, useState} from 'react';
 import {Image} from '@shopify/hydrogen';
 
-export function DiscountCode() {
-  const [showModal, setShowModal] = useState(false);
+export function DiscountCode({visible, onClose}: {visible: boolean; onClose?: () => void}) {
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState<'success' | 'error'>('success');
 
-  useEffect(() => {
-    const hasSeenModal = localStorage.getItem('hasSeenDiscountModal');
-    if (!hasSeenModal) {
-      const timer = setTimeout(() => {
-        setShowModal(true);
-      }, 15000);
-      return () => clearTimeout(timer);
-    }
-  }, []);
+  // Remove modal timing logic, just use visible prop
+  if (!visible) return null;
 
   const handleClose = () => {
-    setShowModal(false);
-    localStorage.setItem('hasSeenDiscountModal', 'true');
+    if (onClose) onClose();
+    setMessage('');
+    setEmail('');
+    // localStorage.setItem('hasSeenDiscountModal', 'true'); // <-- remove, handled in parent
   };
 
   const validateEmail = (email: string) => {
@@ -54,11 +48,9 @@ export function DiscountCode() {
       setMessage('Thank you for subscribing!');
       setMessageType('success');
       setEmail('');
-      // Store modal state in localStorage on successful submission
-      localStorage.setItem('hasSeenDiscountModal', 'true');
-      // Close modal after successful submission
+      // localStorage.setItem('hasSeenDiscountModal', 'true'); // <-- remove, handled in parent
       setTimeout(() => {
-        setShowModal(false);
+        handleClose();
       }, 2000);
     } catch (error) {
       console.error('Error:', error);
@@ -68,8 +60,6 @@ export function DiscountCode() {
       setSubmitting(false);
     }
   };
-
-  if (!showModal) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">

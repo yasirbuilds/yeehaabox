@@ -64,18 +64,36 @@ export function ProductForm({
                       to={`/products/${handle}?${variantUriQuery}`}
                       style={{
                         border:
-                          option.name.toLowerCase() !== 'color'
-                            ? selected
-                              ? '1px solid black'
-                              : '1px solid transparent'
-                            : 'none',
+                          option.name.toLowerCase() === 'color'
+                            ? swatch?.color &&
+                              (
+                                swatch.color.toLowerCase() === '#fff' ||
+                                swatch.color.toLowerCase() === '#ffffff' ||
+                                swatch.color.toLowerCase() === 'white'
+                              )
+                              ? selected
+                                ? '2px solid #FFAB00'
+                                : '1px solid #C6C6C6'
+                              : selected
+                                ? '2px solid #FFAB00'
+                                : 'none'
+                            : selected
+                            ? '1px solid black'
+                            : '1px solid transparent',
                         borderRadius:
-                          option.name.toLowerCase() !== 'color'
-                            ? selected
-                              ? ''
-                              : '1px solid transparent'
-                            : 'none',
+                          option.name.toLowerCase() === 'color'
+                            ? '50%'
+                            : undefined,
                         opacity: available ? 1 : 0.3,
+                        padding: option.name.toLowerCase() === 'color' ? '0' : undefined,
+                        width: option.name.toLowerCase() === 'color' ? '24px' : undefined,
+                        height: option.name.toLowerCase() === 'color' ? '24px' : undefined,
+                        minWidth: option.name.toLowerCase() === 'color' ? '24px' : undefined,
+                        minHeight: option.name.toLowerCase() === 'color' ? '24px' : undefined,
+                        boxSizing: 'border-box',
+                        display: option.name.toLowerCase() === 'color' ? 'inline-flex' : undefined,
+                        alignItems: option.name.toLowerCase() === 'color' ? 'center' : undefined,
+                        justifyContent: option.name.toLowerCase() === 'color' ? 'center' : undefined,
                       }}
                     >
                       <ProductOptionSwatch swatch={swatch} name={name} />
@@ -97,15 +115,32 @@ export function ProductForm({
                       style={{
                         border:
                           option.name.toLowerCase() === 'color'
-                            ? selected
-                              ? '2px solid #FFAB00' // Highlight border for selected color
-                              : '1px solid transparent'
+                            ? swatch?.color &&
+                              (
+                                swatch.color.toLowerCase() === '#fff' ||
+                                swatch.color.toLowerCase() === '#ffffff' ||
+                                swatch.color.toLowerCase() === 'white'
+                              )
+                              ? selected
+                                ? '2px solid #FFAB00'
+                                : '1px solid #C6C6C6'
+                              : selected
+                                ? '2px solid #FFAB00'
+                                : 'none'
                             : selected
-                            ? '2px solid #C6C6C6'
-                            : '1px solid transparent',
+                              ? '2px solid #C6C6C6'
+                              : '1px solid transparent',
+                        borderRadius: option.name.toLowerCase() === 'color' ? '50%' : undefined,
                         opacity: available ? 1 : 0.3,
                         padding: option.name.toLowerCase() === 'color' ? '0' : undefined,
-                        borderRadius: option.name.toLowerCase() === 'color' ? '0%' : undefined,
+                        width: option.name.toLowerCase() === 'color' ? '24px' : undefined,
+                        height: option.name.toLowerCase() === 'color' ? '24px' : undefined,
+                        minWidth: option.name.toLowerCase() === 'color' ? '24px' : undefined,
+                        minHeight: option.name.toLowerCase() === 'color' ? '24px' : undefined,
+                        boxSizing: 'border-box',
+                        display: option.name.toLowerCase() === 'color' ? 'inline-flex' : undefined,
+                        alignItems: option.name.toLowerCase() === 'color' ? 'center' : undefined,
+                        justifyContent: option.name.toLowerCase() === 'color' ? 'center' : undefined,
                       }}
                       disabled={!exists}
                       onClick={() => {
@@ -197,12 +232,20 @@ function ProductOptionSwatch({
       className="product-option-label-swatch"
       style={{
         backgroundColor: color || 'transparent',
-        borderRadius: color ? '50%' : undefined,
-        width: color ? '20px' : undefined,
-        height: color ? '20px' : undefined,
+        borderRadius: '50%',
+        width: '20px',
+        height: '20px',
+        minWidth: '20px',
+        minHeight: '20px',
+        boxSizing: 'border-box',
+        overflow: 'hidden',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: 0,
       }}
     >
-      {!!image && <img src={image} alt={name} className="rounded-full" />}
+      {!!image && <img src={image} alt={name} style={{width: '100%', height: '100%', borderRadius: '50%'}} />}
     </div>
   );
 }
