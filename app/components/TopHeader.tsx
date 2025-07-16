@@ -6,12 +6,12 @@ export const TopHeader = () => {
     'Free Delivery',
     'Exclusive discounts for new customers',
     'Same Day Dispatch',
-    'Order above $75 for free shipping',
+    'Free Shipping for orders above $75',
     'Upto 15% off',
     'Free Delivery',
     'Exclusive discounts for new customers',
     'Same Day Dispatch',
-    'Order above $75 for free shipping',
+    'Free Shipping for orders above $75',
   ];
 
   const [Marquee, setMarquee] = useState<any>(null);

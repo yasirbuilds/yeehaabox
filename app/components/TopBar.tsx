@@ -2,13 +2,13 @@ import {Link} from '@remix-run/react';
 
 export function TopBar() {
   return (
-    <div className="w-full flex items-center justify-between px-4 md:px-16 py-2 bg-[#F7F7F7] text-sm border-b border-[#E5E5E5]">
+    <div className="w-full flex items-center justify-between px-4 md:px-16 py-2 bg-black text-white text-sm border-b border-[#E5E5E5]">
       <div className="flex items-center gap-2 text-[#FD6E0E] font-semibold">
         <svg
           width="18"
           height="18"
           fill="none"
-          stroke="#000"
+          stroke="#fff"
           viewBox="0 0 24 24"
           className="mr-1"
         >
@@ -19,8 +19,8 @@ export function TopBar() {
             d="M22 16.92V19a2 2 0 01-2.18 2A19.86 19.86 0 013 5.18 2 2 0 015 3h2.09a2 2 0 012 1.72c.13 1.05.37 2.07.72 3.05a2 2 0 01-.45 2.11l-1.27 1.27a16 16 0 006.58 6.58l1.27-1.27a2 2 0 012.11-.45c.98.35 2 .59 3.05.72a2 2 0 011.72 2z"
           />
         </svg>
-        <Link to="tel:+61480016300" className="hover:underline">
-          +61 1300 932 344
+        <Link to="tel:+61480016300">
+         <p className='text-white hover:underline'>+61 1300 932 344</p>
         </Link>
       </div>
       <div className="flex items-center md:gap-4 gap-2">
@@ -34,7 +34,7 @@ export function TopBar() {
           <svg
             width="18"
             height="18"
-            fill="#000000"
+            fill="#fff"
             viewBox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -55,7 +55,7 @@ export function TopBar() {
           <svg
             width="18"
             height="18"
-            fill="#000000"
+            fill="#fff"
             viewBox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -74,7 +74,7 @@ export function TopBar() {
           <svg
             width="18"
             height="18"
-            fill="#000000"
+            fill="#fff"
             viewBox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -91,7 +91,7 @@ export function TopBar() {
           <svg
             width="18"
             height="18"
-            fill="#000000"
+            fill="#fff"
             viewBox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg"
           >
