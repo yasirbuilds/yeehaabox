@@ -3,9 +3,7 @@ import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import {ProductPrice} from '../ProductPrice';
 import {Link} from '@remix-run/react';
-import {ProductQuickViewModal} from '../ProductQuickViewModal';
 import type {MoneyV2} from '@shopify/hydrogen/storefront-api-types';
-import {useState} from 'react';
 
 interface ProductNode {
   id: string;
@@ -48,19 +46,6 @@ const OurProductsSection: React.FC<OurProductsSectionProps> = ({data}) => {
     ],
   );
 
-  const [quickViewOpen, setQuickViewOpen] = useState(false);
-  const [quickViewProduct, setQuickViewProduct] = useState<ProductNode | null>(null);
-
-  const handleQuickView = (product: ProductNode) => {
-    setQuickViewProduct(product);
-    setQuickViewOpen(true);
-  };
-
-  const closeQuickView = () => {
-    setQuickViewOpen(false);
-    setQuickViewProduct(null);
-  };
-
   return (
     <section className="py-12 px-4 md:px-16">
       <h2 className="md:text-[42px] text-4xl text-center md:text-start uppercase !mb-8">
@@ -86,19 +71,6 @@ const OurProductsSection: React.FC<OurProductsSectionProps> = ({data}) => {
                     Sold Out
                   </div>
                 )}
-                {/* Quick View Button */}
-                <button
-                  type="button"
-                  className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition bg-black/30"
-                  onClick={e => {
-                    e.preventDefault();
-                    handleQuickView(item.node);
-                  }}
-                >
-                  <span className="bg-[#FD6E0E] text-white px-4 py-2 rounded uppercase font-semibold shadow-lg">
-                    Quick View
-                  </span>
-                </button>
               </div>
               <div className="mt-2.5">
                 <h4 className="md:text-xl text-lg font-semibold text-[#171414] mb-1 uppercase">
@@ -115,11 +87,6 @@ const OurProductsSection: React.FC<OurProductsSectionProps> = ({data}) => {
           ))}
         </div>
       </div>
-      <ProductQuickViewModal
-        product={quickViewProduct}
-        open={quickViewOpen}
-        onClose={closeQuickView}
-      />
     </section>
   );
 };

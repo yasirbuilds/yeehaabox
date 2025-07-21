@@ -193,8 +193,8 @@ export default function Product() {
                 <Image
                   src="/Images/Flag.png"
                   alt="Flag"
-                  width={30}
-                  height={20}
+                  width={25}
+                  height={16}
                 />
               </div>
               <span className="md:text-sm text-xs font-semibold text-center leading-tight text-[#FD6E0E]">

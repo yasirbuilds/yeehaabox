@@ -2,22 +2,26 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import {Link} from '@remix-run/react';
 // @ts-ignore
 import EmblaCarousel from 'embla-carousel';
+import {Image} from '@shopify/hydrogen';
 
 const slides = [
   {
     img: '/Images/Home_H_.jpg',
     title: 'Train Strong,',
     subtitle: 'Compete Stronger',
+    desc: 'Official Morgan Sports Partner - Authentic Gear Only',
   },
   {
     img: '/Images/Hero_4.jpg',
     title: 'Authorised Morgan',
     subtitle: 'Sports Reseller',
+    desc: 'Authorized Morgan Sports Dealer - Genuine Products Guaranteed',
   },
   {
     img: '/Images/Contact_Sec.jpg',
     title: 'Up to 15% Off',
     subtitle: 'Sitewide',
+    desc: 'Official Authorized Morgan Sports Retailer',
   },
 ];
 
@@ -71,10 +75,13 @@ const HomeHeroSection = () => {
             >
               {/* Overlay content */}
               <div className="flex flex-col justify-center h-full md:pl-16 pl-4 pb-16 bg-black/30">
-                <h1 className="md:!text-7xl !text-5xl text-white uppercase !mb-7">
+                <h1 className="md:!text-7xl !text-5xl text-white uppercase !mb-5">
                   {slide.title} <br />
                   <span className="!w-5/12 md:w-full">{slide.subtitle}</span>
                 </h1>
+                <p className="md:text-2xl text-xl text-white !mb-7">
+                  {slide.desc}
+                </p>
                 <Link to="/collections" className="inline-block w-fit">
                   <button className="uppercase bg-[#FD6E0E] text-white py-3 md:w-[200px] w-[160px] cursor-pointer">
                     Explore Now
@@ -84,6 +91,15 @@ const HomeHeroSection = () => {
             </div>
           ))}
         </div>
+      </div>
+      {/* Made in Australia Tag */}
+      <div className="absolute top-8 right-8 bg-[#FD6E0E  border border-[#FD6E0E] rounded-full flex flex-col items-center justify-center gap-1 md:w-[100px] md:h-[100px] w-[80px] h-[80px]">
+        <div className="">
+          <Image src="/Images/Flag.png" alt="Flag" width={25} height={16} />
+        </div>
+        <span className="md:text-sm text-xs font-semibold text-center leading-tight text-[#FD6E0E]">
+          Australian Owned & Operated
+        </span>
       </div>
       {/* Dots navigation */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-10">

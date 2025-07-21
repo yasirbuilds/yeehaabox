@@ -65,38 +65,47 @@ export function ProductForm({
                       style={{
                         border:
                           option.name.toLowerCase() === 'color'
-                            ? swatch?.color &&
-                              (
+                            ? swatch?.color && name.length <= 10
+                              ? (
                                 swatch.color.toLowerCase() === '#fff' ||
                                 swatch.color.toLowerCase() === '#ffffff' ||
                                 swatch.color.toLowerCase() === 'white'
                               )
-                              ? selected
-                                ? '2px solid #FFAB00'
-                                : '1px solid #C6C6C6'
+                                ? selected
+                                  ? '2px solid #FFAB00'
+                                  : '1px solid #C6C6C6'
+                                : selected
+                                  ? '2px solid #FFAB00'
+                                  : 'none'
                               : selected
                                 ? '2px solid #FFAB00'
-                                : 'none'
+                                : '1px solid #C6C6C6'
                             : selected
                             ? '1px solid black'
                             : '1px solid transparent',
                         borderRadius:
-                          option.name.toLowerCase() === 'color'
+                          option.name.toLowerCase() === 'color' && swatch?.color && name.length <= 10
                             ? '50%'
-                            : undefined,
+                            : '4px',
                         opacity: available ? 1 : 0.3,
-                        padding: option.name.toLowerCase() === 'color' ? '0' : undefined,
-                        width: option.name.toLowerCase() === 'color' ? '24px' : undefined,
-                        height: option.name.toLowerCase() === 'color' ? '24px' : undefined,
-                        minWidth: option.name.toLowerCase() === 'color' ? '24px' : undefined,
-                        minHeight: option.name.toLowerCase() === 'color' ? '24px' : undefined,
+                        padding: option.name.toLowerCase() === 'color' && swatch?.color && name.length <= 10 ? '0' : '8px 12px',
+                        width: option.name.toLowerCase() === 'color' && swatch?.color && name.length <= 10 ? '24px' : 'auto',
+                        height: option.name.toLowerCase() === 'color' && swatch?.color && name.length <= 10 ? '24px' : 'auto',
+                        minWidth: option.name.toLowerCase() === 'color' && swatch?.color && name.length <= 10 ? '24px' : 'auto',
+                        minHeight: option.name.toLowerCase() === 'color' && swatch?.color && name.length <= 10 ? '24px' : 'auto',
                         boxSizing: 'border-box',
-                        display: option.name.toLowerCase() === 'color' ? 'inline-flex' : undefined,
-                        alignItems: option.name.toLowerCase() === 'color' ? 'center' : undefined,
-                        justifyContent: option.name.toLowerCase() === 'color' ? 'center' : undefined,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: option.name.toLowerCase() === 'color' && (!swatch?.color || name.length > 10) ? '14px' : undefined,
+                        whiteSpace: 'nowrap',
                       }}
                     >
-                      <ProductOptionSwatch swatch={swatch} name={name} />
+                      {option.name.toLowerCase() === 'color' && (!swatch?.color || name.length > 10) ? (
+                        name
+                      ) : (
+                        <ProductOptionSwatch swatch={swatch} name={name} />
+                      )}
                     </Link>
                   );
                 } else {
@@ -115,32 +124,37 @@ export function ProductForm({
                       style={{
                         border:
                           option.name.toLowerCase() === 'color'
-                            ? swatch?.color &&
-                              (
+                            ? swatch?.color && name.length <= 10
+                              ? (
                                 swatch.color.toLowerCase() === '#fff' ||
                                 swatch.color.toLowerCase() === '#ffffff' ||
                                 swatch.color.toLowerCase() === 'white'
                               )
-                              ? selected
-                                ? '2px solid #FFAB00'
-                                : '1px solid #C6C6C6'
+                                ? selected
+                                  ? '2px solid #FFAB00'
+                                  : '1px solid #C6C6C6'
+                                : selected
+                                  ? '2px solid #FFAB00'
+                                  : 'none'
                               : selected
                                 ? '2px solid #FFAB00'
-                                : 'none'
+                                : '1px solid #C6C6C6'
                             : selected
                               ? '2px solid #C6C6C6'
                               : '1px solid transparent',
-                        borderRadius: option.name.toLowerCase() === 'color' ? '50%' : undefined,
+                        borderRadius: option.name.toLowerCase() === 'color' && swatch?.color && name.length <= 10 ? '50%' : '4px',
                         opacity: available ? 1 : 0.3,
-                        padding: option.name.toLowerCase() === 'color' ? '0' : undefined,
-                        width: option.name.toLowerCase() === 'color' ? '24px' : undefined,
-                        height: option.name.toLowerCase() === 'color' ? '24px' : undefined,
-                        minWidth: option.name.toLowerCase() === 'color' ? '24px' : undefined,
-                        minHeight: option.name.toLowerCase() === 'color' ? '24px' : undefined,
+                        padding: option.name.toLowerCase() === 'color' && swatch?.color && name.length <= 10 ? '0' : '8px 12px',
+                        width: option.name.toLowerCase() === 'color' && swatch?.color && name.length <= 10 ? '24px' : 'auto',
+                        height: option.name.toLowerCase() === 'color' && swatch?.color && name.length <= 10 ? '24px' : 'auto',
+                        minWidth: option.name.toLowerCase() === 'color' && swatch?.color && name.length <= 10 ? '24px' : 'auto',
+                        minHeight: option.name.toLowerCase() === 'color' && swatch?.color && name.length <= 10 ? '24px' : 'auto',
                         boxSizing: 'border-box',
-                        display: option.name.toLowerCase() === 'color' ? 'inline-flex' : undefined,
-                        alignItems: option.name.toLowerCase() === 'color' ? 'center' : undefined,
-                        justifyContent: option.name.toLowerCase() === 'color' ? 'center' : undefined,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: option.name.toLowerCase() === 'color' && (!swatch?.color || name.length > 10) ? '14px' : undefined,
+                        whiteSpace: 'nowrap',
                       }}
                       disabled={!exists}
                       onClick={() => {
@@ -153,7 +167,11 @@ export function ProductForm({
                         }
                       }}
                     >
-                      <ProductOptionSwatch swatch={swatch} name={name} />
+                      {option.name.toLowerCase() === 'color' && (!swatch?.color || name.length > 10) ? (
+                        name
+                      ) : (
+                        <ProductOptionSwatch swatch={swatch} name={name} />
+                      )}
                     </button>
                   );
                 }
