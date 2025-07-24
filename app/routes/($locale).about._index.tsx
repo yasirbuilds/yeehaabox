@@ -6,7 +6,9 @@ import TestimonialsSection from '~/components/sections/TestimonialSection';
 import {BLOGS_QUERY} from '~/lib/queries';
 import {LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {MetaFunction, useLoaderData} from '@remix-run/react';
-import { seoData } from '~/lib/seoData';
+import {seoData} from '~/lib/seoData';
+import TrainingTipSection from '~/components/sections/TrainingTipSection';
+import WhyMorganSection from '~/components/sections/WhyMorganSection';
 
 export const meta: MetaFunction = () => {
   return [
@@ -22,7 +24,10 @@ export const meta: MetaFunction = () => {
     {property: 'og:image', content: seoData.about.image},
     {property: 'og:image:width', content: '1200'},
     {property: 'og:image:height', content: '630'},
-    {property: 'og:image:alt', content: 'About YeehaaBox – Premium Fight & Fitness Gear'},
+    {
+      property: 'og:image:alt',
+      content: 'About YeehaaBox – Premium Fight & Fitness Gear',
+    },
   ];
 };
 
@@ -47,10 +52,7 @@ export default function About() {
   const data = useLoaderData<typeof loader>();
   return (
     <div>
-      <HeroSection
-        heading=""
-        backgroundImage="/Images/Col_Ban.png"
-      />
+      <HeroSection heading="" backgroundImage="/Images/Col_Ban.png" />
       <AboutSection
         leftImage="/Images/About_Image_02.webp"
         rightImage="/Images/Ab_1.jpg"
@@ -58,6 +60,8 @@ export default function About() {
         showInformation={false}
       />
       <SideBySideSection />
+      <TrainingTipSection />
+      <WhyMorganSection />
       <RecentBlogSection data={data?.blogs} />
       <TestimonialsSection />
     </div>

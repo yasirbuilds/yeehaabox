@@ -17,6 +17,8 @@ import TestimonialsSection from '~/components/sections/TestimonialSection';
 import ProductInformationSection from '~/components/sections/ProductInformationSection';
 import RichTextRenderer from '~/components/RichTextRendrer';
 import {useState} from 'react';
+import TrainingTipSection from '~/components/sections/TrainingTipSection';
+import WhyMorganSection from '~/components/sections/WhyMorganSection';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [
@@ -349,6 +351,8 @@ export default function Product() {
       {hasRelatedProducts && (
         <RelatedProductSection data={filteredRelatedProducts} />
       )}
+      <TrainingTipSection />
+      <WhyMorganSection />
       <TestimonialsSection />
     </>
   );

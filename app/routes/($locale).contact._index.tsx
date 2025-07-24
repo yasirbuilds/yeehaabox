@@ -5,6 +5,8 @@ import {LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {BLOGS_QUERY} from '~/lib/queries';
 import {MetaFunction, useLoaderData} from '@remix-run/react';
 import {seoData} from '~/lib/seoData';
+import TrainingTipSection from '~/components/sections/TrainingTipSection';
+import WhyMorganSection from '~/components/sections/WhyMorganSection';
 
 export const meta: MetaFunction = () => {
   return [
@@ -53,6 +55,8 @@ export default function About() {
         backgroundImage="/Images/Contact_Hero_.jpg"
       />
       <ContactFormSection />
+      <TrainingTipSection />
+      <WhyMorganSection />
       <div className="mb-12">
         <RecentBlogSection data={data?.blogs} />
       </div>

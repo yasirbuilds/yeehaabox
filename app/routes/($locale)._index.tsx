@@ -1,11 +1,5 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {Await, useLoaderData, Link, type MetaFunction} from '@remix-run/react';
-import {Suspense} from 'react';
-import {Image, Money} from '@shopify/hydrogen';
-import type {
-  FeaturedCollectionFragment,
-  RecommendedProductsQuery,
-} from 'storefrontapi.generated';
+import {useLoaderData, type MetaFunction} from '@remix-run/react';
 //
 import HomeHeroSection from '~/components/sections/HomeHeroSection';
 import BrandSection from '~/components/sections/BrandSection';
@@ -17,8 +11,15 @@ import DiscountSection from '~/components/sections/DiscountSection';
 import FeaturedProductSection from '~/components/sections/FeaturedProductSection';
 import RecentBlogSection from '~/components/sections/RecentBlogSection';
 import TestimonialsSection from '~/components/sections/TestimonialSection';
-import {ALL_COLLECTIONS_QUERY, BLOGS_QUERY, FEATURED_PRODUCTS_QUERY, OUR_PRODUCTS_QUERY} from '~/lib/queries';
-import { seoData } from '~/lib/seoData';
+import {
+  ALL_COLLECTIONS_QUERY,
+  BLOGS_QUERY,
+  FEATURED_PRODUCTS_QUERY,
+  OUR_PRODUCTS_QUERY,
+} from '~/lib/queries';
+import {seoData} from '~/lib/seoData';
+import TrainingTipSection from '~/components/sections/TrainingTipSection';
+import WhyMorganSection from '~/components/sections/WhyMorganSection';
 
 export const meta: MetaFunction = () => {
   return [
@@ -34,7 +35,10 @@ export const meta: MetaFunction = () => {
     {property: 'og:image', content: seoData.home.image},
     {property: 'og:image:width', content: '1200'},
     {property: 'og:image:height', content: '630'},
-    {property: 'og:image:alt', content: 'YeehaaBox – Premium Boxing & Gym Equipment'},
+    {
+      property: 'og:image:alt',
+      content: 'YeehaaBox – Premium Boxing & Gym Equipment',
+    },
   ];
 };
 
@@ -100,8 +104,6 @@ export default function Homepage() {
   const data = useLoaderData<typeof loader>();
   return (
     <div className="home">
-      {/* <FeaturedCollection collection={data.featuredCollection} />
-      <RecommendedProducts products={data.recommendedProducts} /> */}
       <HomeHeroSection />
       <BrandSection />
       <FeaturedCategoriesSection data={data?.allCollections} />
@@ -110,70 +112,12 @@ export default function Homepage() {
       <OurProductsSection data={data?.ourProducts} />
       <DiscountSection />
       <FeaturedProductSection data={data?.featuredProducts} />
+
+      <TrainingTipSection />
+      <WhyMorganSection />
+
       <RecentBlogSection data={data?.blogs} />
       <TestimonialsSection />
-    </div>
-  );
-}
-
-function FeaturedCollection({
-  collection,
-}: {
-  collection: FeaturedCollectionFragment;
-}) {
-  if (!collection) return null;
-  const image = collection?.image;
-  return (
-    <Link
-      className="featured-collection"
-      to={`/collections/${collection.handle}`}
-    >
-      {image && (
-        <div className="featured-collection-image">
-          <Image data={image} sizes="100vw" />
-        </div>
-      )}
-      <h1>{collection.title}</h1>
-    </Link>
-  );
-}
-
-function RecommendedProducts({
-  products,
-}: {
-  products: Promise<RecommendedProductsQuery | null>;
-}) {
-  return (
-    <div className="recommended-products">
-      <h2>Recommended Products</h2>
-      <Suspense fallback={<div>Loading...</div>}>
-        <Await resolve={products}>
-          {(response) => (
-            <div className="recommended-products-grid">
-              {response
-                ? response.products.nodes.map((product) => (
-                    <Link
-                      key={product.id}
-                      className="recommended-product"
-                      to={`/products/${product.handle}`}
-                    >
-                      <Image
-                        data={product.images.nodes[0]}
-                        aspectRatio="1/1"
-                        sizes="(min-width: 45em) 20vw, 50vw"
-                      />
-                      <h4>{product.title}</h4>
-                      <small>
-                        <Money data={product.priceRange.minVariantPrice} />
-                      </small>
-                    </Link>
-                  ))
-                : null}
-            </div>
-          )}
-        </Await>
-      </Suspense>
-      <br />
     </div>
   );
 }
