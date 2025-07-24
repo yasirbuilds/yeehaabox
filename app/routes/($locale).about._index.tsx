@@ -9,6 +9,9 @@ import {MetaFunction, useLoaderData} from '@remix-run/react';
 import {seoData} from '~/lib/seoData';
 import TrainingTipSection from '~/components/sections/TrainingTipSection';
 import WhyMorganSection from '~/components/sections/WhyMorganSection';
+import AustralianOwnershipSectionV3 from '~/components/sections/AustralianOwnershipSectionV3';
+import FounderStorySectionV3 from '~/components/sections/FounderStorySectionV3';
+import WhyChooseSection from '~/components/sections/WhyChooseSection';
 
 export const meta: MetaFunction = () => {
   return [
@@ -52,7 +55,9 @@ export default function About() {
   const data = useLoaderData<typeof loader>();
   return (
     <div>
+      <AustralianOwnershipSectionV3 />
       <HeroSection heading="" backgroundImage="/Images/Col_Ban.png" />
+      <FounderStorySectionV3 />
       <AboutSection
         leftImage="/Images/About_Image_02.webp"
         rightImage="/Images/Ab_1.jpg"
@@ -61,6 +66,7 @@ export default function About() {
       />
       <SideBySideSection />
       <TrainingTipSection />
+      <WhyChooseSection />
       <WhyMorganSection />
       <RecentBlogSection data={data?.blogs} />
       <TestimonialsSection />
