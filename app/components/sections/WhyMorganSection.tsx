@@ -83,7 +83,7 @@ const WhyMorganSection = () => {
           <div className="inline-flex items-center bg-[#171414] text-white md:px-8 px-4 py-4 rounded-2xl !mb-6">
             <Shield className="md:w-6 md:h-6 w-8 h-8 md:mr-3 mr-2" />
             <span className="font-bold">
-              Join thousands of Australian boxers who trust YeehaaBox
+              Join thousands of Australian boxers who trust Yeehaa Box
             </span>
           </div>
           <br />
