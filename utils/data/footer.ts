@@ -31,8 +31,8 @@ export const FOOTER = {
     {title: 'Home', url: '/'},
     {title: 'Blogs', url: '/blogs'},
     {title: 'About Us', url: '/about'},
-    {title: 'Store', url: '/collections'},
-    {title: 'Contacts', url: '/contact'},
+    {title: 'Products', url: '/collections'},
+    {title: 'Contact us', url: '/contact'},
   ],
   socialCol: [
     {

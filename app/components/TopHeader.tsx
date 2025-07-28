@@ -3,12 +3,10 @@ import {useState, useEffect} from 'react';
 export const TopHeader = () => {
   const promotionalTexts = [
     'Upto 15% off',
-    'Free Delivery',
     'Exclusive discounts for new customers',
     'Same Day Dispatch',
     'Free Shipping for orders above $75',
     'Upto 15% off',
-    'Free Delivery',
     'Exclusive discounts for new customers',
     'Same Day Dispatch',
     'Free Shipping for orders above $75',
