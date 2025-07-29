@@ -12,6 +12,7 @@ import {Image} from '@shopify/hydrogen';
 import {HEADER} from 'utils/data/header';
 import IconSearch from './icons/IconSearch';
 import IconBag from './icons/IconBag';
+import {HeaderSearch} from './HeaderSearch';
 
 interface HeaderProps {
   header: HeaderQuery;
@@ -30,7 +31,7 @@ export function Header({
 }: HeaderProps) {
   const {shop, menu} = header;
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [collections, setCollections] = useState([]);
+  const [collections, setCollections] = useState<any[]>([]);
   const [isMobileCategoriesOpen, setMobileCategoriesOpen] = useState(false); // new state
   const location = useLocation();
   const isProductPage = location.pathname.includes('/products/');
@@ -55,7 +56,7 @@ export function Header({
   };
 
   return (
-    <header className={`flex justify-between items-center md:px-16 px-4 py-2 bg-white mt-[52px]`}>
+    <header className={`flex justify-between items-center md:px-16 px-4 py-2 bg-white mt-[52px] relative z-20`}>
       {/* Desktop: Logo + Menu */}
       <div className="flex items-center flex-1">
         {/* Logo always left */}
@@ -98,9 +99,13 @@ export function Header({
         </div>
       </div>
 
-      {/* Header CTAs (Cart, Search, Login) */}
+      {/* Header Search & CTAs */}
       <div className="flex items-center gap-4">
-        <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
+        {/* Desktop Search */}
+        <div className="hidden md:block w-80">
+          <HeaderSearch />
+        </div>
+        <HeaderCtas cart={cart} />
         <button onClick={toggleSidebar} className="md:hidden">
           <h3 className="text-[#FD6E0E] text-xl">☰</h3>
         </button>
@@ -120,6 +125,11 @@ export function Header({
             <button onClick={toggleSidebar} className="mb-5">
               ✕
             </button>
+          </div>
+          
+          {/* Mobile Search */}
+          <div className="mb-6">
+            <HeaderSearch className="w-full" />
           </div>
           <div className="flex flex-col space-y-4">
             {HEADER.Menus.map((menu, index) => {
@@ -232,14 +242,16 @@ export function HeaderMenu({
 }
 
 function HeaderCtas({
-  isLoggedIn,
   cart,
-}: Pick<HeaderProps, 'isLoggedIn' | 'cart'>) {
+}: Pick<HeaderProps, 'cart'>) {
   return (
-    <nav className="header-ctas" role="navigation">
+    <nav className="header-ctas flex items-center gap-4" role="navigation">
       {/* <HeaderMenuMobileToggle /> */}
       <CartToggle cart={cart} />
-      <SearchToggle />
+      {/* Mobile Search Toggle - hide search toggle on desktop since we have HeaderSearch */}
+      <div className="md:hidden">
+        <SearchToggle />
+      </div>
       {/* <NavLink
         prefetch="intent"
         to="/account"
@@ -256,17 +268,6 @@ function HeaderCtas({
   );
 }
 
-function HeaderMenuMobileToggle() {
-  const {open} = useAside();
-  return (
-    <button
-      className="header-menu-mobile-toggle reset"
-      onClick={() => open('mobile')}
-    >
-      <h3>☰</h3>
-    </button>
-  );
-}
 
 function SearchToggle() {
   const {open} = useAside();
