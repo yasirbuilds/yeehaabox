@@ -101,7 +101,16 @@ export function Meta() {
                 contactPoint: {
                   '@type': 'ContactPoint',
                   contactType: 'customer service',
-                  availableLanguage: 'English'
+                  availableLanguage: 'English',
+                  telephone: '+61 1300 932 344'
+                },
+                address: {
+                  '@type': 'PostalAddress',
+                  streetAddress: '338 Pitt St',
+                  addressLocality: 'Sydney',
+                  addressRegion: 'NSW',
+                  postalCode: '2000',
+                  addressCountry: 'AU'
                 }
               },
               {
@@ -145,6 +154,69 @@ export function Meta() {
                     {
                       '@type': 'Offer',
                       category: 'Fitness Accessories'
+                    }
+                  ]
+                }
+              },
+              {
+                '@type': 'LocalBusiness',
+                '@id': 'https://www.yeehaabox.com/#localbusiness',
+                name: 'Yeehaa Box',
+                alternateName: 'YeehaaBox',
+                url: 'https://www.yeehaabox.com',
+                telephone: '+61 1300 932 344',
+                email: 'info@yeehaabox.com',
+                address: {
+                  '@type': 'PostalAddress',
+                  streetAddress: '338 Pitt St',
+                  addressLocality: 'Sydney',
+                  addressRegion: 'NSW',
+                  postalCode: '2000',
+                  addressCountry: 'AU'
+                },
+                geo: {
+                  '@type': 'GeoCoordinates',
+                  latitude: -33.875908,
+                  longitude: 151.207916
+                },
+                openingHours: 'Mo-Su 00:00-23:59',
+                areaServed: {
+                  '@type': 'Country',
+                  name: 'Australia'
+                },
+                currenciesAccepted: 'AUD',
+                paymentAccepted: ['Credit Card', 'PayPal', 'Apple Pay', 'Google Pay', 'AfterPay'],
+                priceRange: '$$',
+                logo: 'https://yeehaabox.com/Images/Logo.png',
+                image: 'https://yeehaabox.com/Images/Logo.png',
+                description: 'Premium boxing gloves, gym equipment, and fitness accessories. Australian owned and operated sports equipment retailer serving customers nationwide.',
+                foundingDate: '2020',
+                legalName: 'Yeehaa Box',
+                taxID: '77 686 418 066',
+                sameAs: [
+                  'https://www.facebook.com/yeehaabox',
+                  'https://www.instagram.com/yeehaabox',
+                  'https://www.twitter.com/yeehaabox',
+                  'https://g.co/kgs/WQt4QZS'
+                ],
+                hasOfferCatalog: {
+                  '@type': 'OfferCatalog',
+                  name: 'Boxing and Fitness Equipment',
+                  itemListElement: [
+                    {
+                      '@type': 'Offer',
+                      category: 'Boxing Gloves',
+                      areaServed: 'Australia'
+                    },
+                    {
+                      '@type': 'Offer', 
+                      category: 'Gym Equipment',
+                      areaServed: 'Australia'
+                    },
+                    {
+                      '@type': 'Offer',
+                      category: 'Fitness Accessories',
+                      areaServed: 'Australia'
                     }
                   ]
                 }

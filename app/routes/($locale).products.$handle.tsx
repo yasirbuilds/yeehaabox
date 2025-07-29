@@ -21,12 +21,34 @@ import TrainingTipSection from '~/components/sections/TrainingTipSection';
 import WhyMorganSection from '~/components/sections/WhyMorganSection';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
+  const product = data?.product;
+  const productTitle = product?.title ?? '';
+  const productDescription = product?.seo?.description || product?.description || `${productTitle} - Premium boxing equipment from Australia's leading sports gear retailer.`;
+  
   return [
-    {title: `YeehaaBox | ${data?.product.title ?? ''}`},
+    {title: `${productTitle} | YeehaaBox Australia - Premium Boxing Equipment`},
+    {
+      name: 'description',
+      content: `${productDescription} Australian owned and operated. Fast shipping across Australia. Shop premium boxing gear in Sydney and nationwide.`,
+    },
+    {
+      name: 'keywords',
+      content: `${productTitle}, boxing equipment australia, gym gear sydney, australian boxing store, premium boxing gloves, fitness equipment australia, yeehaa box`,
+    },
     {
       rel: 'canonical',
-      href: `/products/${data?.product.handle}`,
+      href: `https://www.yeehaabox.com/products/${data?.product.handle}`,
     },
+    {property: 'og:title', content: `${productTitle} | YeehaaBox Australia`},
+    {property: 'og:description', content: productDescription},
+    {property: 'og:type', content: 'product'},
+    {property: 'og:url', content: `https://www.yeehaabox.com/products/${data?.product.handle}`},
+    {property: 'og:image', content: product?.media?.nodes?.[0]?.image?.url || 'https://yeehaabox.com/Images/Logo.png'},
+    {property: 'og:image:alt', content: product?.media?.nodes?.[0]?.image?.altText || productTitle},
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: `${productTitle} | YeehaaBox Australia`},
+    {name: 'twitter:description', content: productDescription},
+    {name: 'twitter:image', content: product?.media?.nodes?.[0]?.image?.url || 'https://yeehaabox.com/Images/Logo.png'},
   ];
 };
 
