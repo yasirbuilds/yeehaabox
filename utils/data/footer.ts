@@ -30,9 +30,9 @@ export const FOOTER = {
   },
   linksCol: [
     {title: 'Home', url: '/'},
-    {title: 'Blogs', url: '/blogs'},
-    {title: 'About Us', url: '/about'},
+    {title: 'About', url: '/about'},
     {title: 'Products', url: '/collections'},
+    {title: 'Blogs', url: '/blogs'},
     {title: 'Contact us', url: '/contact'},
   ],
   socialCol: [
