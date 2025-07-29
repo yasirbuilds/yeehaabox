@@ -1,5 +1,6 @@
 import HeroSection from '~/components/sections/HeroSection';
 import ContactFormSection from '~/components/sections/ContactFormSection';
+import BusinessInfoSection from '~/components/sections/BusinessInfoSection';
 import RecentBlogSection from '~/components/sections/RecentBlogSection';
 import {LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {BLOGS_QUERY} from '~/lib/queries';
@@ -26,6 +27,16 @@ export const meta: MetaFunction = () => {
       property: 'og:image:alt',
       content: 'Contact YeehaaBox – Gym & Boxing Equipment Support',
     },
+    {
+      rel: 'canonical',
+      href: 'https://www.yeehaabox.com/contact',
+    },
+    {
+      name: 'keywords',
+      content: 'contact yeehaa box, boxing equipment support, gym gear help, australian boxing store contact, sydney boxing equipment',
+    },
+    {property: 'og:type', content: 'website'},
+    {property: 'og:url', content: 'https://www.yeehaabox.com/contact'},
   ];
 };
 
@@ -46,7 +57,7 @@ async function loadCriticalData({context}: LoaderFunctionArgs) {
   };
 }
 
-export default function About() {
+export default function Contact() {
   const data = useLoaderData<typeof loader>();
   return (
     <div>
@@ -55,6 +66,7 @@ export default function About() {
         backgroundImage="/Images/Contact_Hero_.jpg"
       />
       <ContactFormSection />
+      <BusinessInfoSection />
       <TrainingTipSection />
       <WhyMorganSection />
       <div className="mb-12">

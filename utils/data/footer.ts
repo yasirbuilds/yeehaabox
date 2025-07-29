@@ -26,6 +26,7 @@ export const FOOTER = {
     addressTwo: 'Suite 1101, LEVEL 11, 338 Pitt St, Sydney NSW 2000',
     mail: 'hello@yeehaabox.com',
     phone: '+61 1300 932 344',
+    abn: 'ABN: 77 686 418 066',
   },
   linksCol: [
     {title: 'Home', url: '/'},

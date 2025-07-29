@@ -31,7 +31,33 @@ import {useState} from 'react';
 import IconClose from '~/components/icons/IconClose';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [{title: `YeehaaBox | ${data?.collection.title ?? ''} Collection`}];
+  const collection = data?.collection;
+  const collectionTitle = collection?.title ?? '';
+  const collectionDescription = collection?.description || `Shop premium ${collectionTitle.toLowerCase()} at YeehaaBox Australia. Professional-grade boxing and fitness equipment with fast Australia-wide shipping.`;
+  
+  return [
+    {title: `${collectionTitle} Collection | YeehaaBox Australia - Premium Boxing Equipment`},
+    {
+      name: 'description',
+      content: `${collectionDescription} Australian owned and operated sports equipment store in Sydney. Browse our ${collectionTitle.toLowerCase()} collection.`,
+    },
+    {
+      name: 'keywords',
+      content: `${collectionTitle.toLowerCase()}, boxing equipment australia, gym gear sydney, australian boxing store, fitness equipment collection, yeehaa box australia`,
+    },
+    {
+      rel: 'canonical',
+      href: `https://www.yeehaabox.com/collections/${collection?.handle}`,
+    },
+    {property: 'og:title', content: `${collectionTitle} Collection | YeehaaBox Australia`},
+    {property: 'og:description', content: collectionDescription},
+    {property: 'og:type', content: 'website'},
+    {property: 'og:url', content: `https://www.yeehaabox.com/collections/${collection?.handle}`},
+    {property: 'og:image', content: 'https://yeehaabox.com/Images/Col_Ban_1.webp'},
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: `${collectionTitle} Collection | YeehaaBox Australia`},
+    {name: 'twitter:description', content: collectionDescription},
+  ];
 };
 
 export async function loader(args: LoaderFunctionArgs) {
