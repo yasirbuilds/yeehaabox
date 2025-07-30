@@ -56,15 +56,15 @@ export function Header({
   };
 
   return (
-    <header className={`flex justify-between items-center md:px-16 px-4 py-2 bg-white mt-[52px] relative z-20`}>
+    <header className={`flex justify-between items-center px-4 lg:px-8 xl:px-16 py-2 bg-white mt-[52px] relative z-20 min-h-[60px]`}>
       {/* Desktop: Logo + Menu */}
-      <div className="flex items-center flex-1">
+      <div className="flex items-center flex-1 min-w-0">
         {/* Logo always left */}
-        <div className="mr-20">
+        <div className="mr-4 lg:mr-12 xl:mr-20 flex-shrink-0">
           <Logo />
         </div>
         {/* Desktop Menu */}
-        <div className="md:flex items-center gap-5 hidden">
+        <div className="lg:flex items-center gap-3 xl:gap-5 hidden overflow-hidden">
           {HEADER.Menus.map((menu, index) => (
             <div key={index} className="uppercase relative group">
               {menu.name === 'Products' ? (
@@ -100,13 +100,13 @@ export function Header({
       </div>
 
       {/* Header Search & CTAs */}
-      <div className="flex items-center gap-4">
-        {/* Desktop Search */}
-        <div className="hidden md:block w-80">
+      <div className="flex items-center gap-2 lg:gap-4 flex-shrink-0">
+        {/* Desktop Search - only show on lg+ screens */}
+        <div className="hidden lg:block w-64 xl:w-80 flex-shrink-0">
           <HeaderSearch />
         </div>
         <HeaderCtas cart={cart} />
-        <button onClick={toggleSidebar} className="md:hidden">
+        <button onClick={toggleSidebar} className="lg:hidden flex-shrink-0">
           <h3 className="text-[#FD6E0E] text-xl">☰</h3>
         </button>
       </div>
@@ -125,11 +125,6 @@ export function Header({
             <button onClick={toggleSidebar} className="mb-5">
               ✕
             </button>
-          </div>
-          
-          {/* Mobile Search */}
-          <div className="mb-6">
-            <HeaderSearch className="w-full" />
           </div>
           <div className="flex flex-col space-y-4">
             {HEADER.Menus.map((menu, index) => {
@@ -180,6 +175,10 @@ export function Header({
         <div
           className="fixed inset-0 bg-black/80 bg-opacity-50 z-40"
           onClick={toggleSidebar}
+          onKeyDown={(e) => e.key === 'Escape' && toggleSidebar()}
+          role="button"
+          tabIndex={0}
+          aria-label="Close sidebar"
         ></div>
       )}
     </header>
@@ -249,7 +248,7 @@ function HeaderCtas({
       {/* <HeaderMenuMobileToggle /> */}
       <CartToggle cart={cart} />
       {/* Mobile Search Toggle - hide search toggle on desktop since we have HeaderSearch */}
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <SearchToggle />
       </div>
       {/* <NavLink

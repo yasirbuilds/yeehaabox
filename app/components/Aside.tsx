@@ -55,15 +55,33 @@ export function Aside({
   return (
     <div
       aria-modal
-      className={`overlay ${expanded ? 'expanded' : ''} z-50`}
+      className={`overlay ${expanded ? 'expanded' : ''}`}
+      style={{zIndex: expanded ? 99999 : 10}}
       role="dialog"
     >
       <button className="close-outside" onClick={close} />
       <aside>
         <header>
           <h3>{heading}</h3>
-          <button className="close reset" onClick={close} aria-label="Close">
-            &times;
+          <button 
+            className="close reset" 
+            onClick={close} 
+            aria-label="Close"
+            style={{
+              fontSize: '24px',
+              color: '#333',
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              padding: '4px 8px',
+              minWidth: '32px',
+              minHeight: '32px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
+          >
+            ×
           </button>
         </header>
         <main>{children}</main>

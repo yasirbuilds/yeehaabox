@@ -3,6 +3,7 @@ import {Link} from '@remix-run/react';
 import {Image, Money} from '@shopify/hydrogen';
 import {SearchFormPredictive} from './SearchFormPredictive';
 import {SearchResultsPredictive} from './SearchResultsPredictive';
+import {useAside} from './Aside';
 import IconSearch from './icons/IconSearch';
 
 interface HeaderSearchProps {
@@ -16,6 +17,16 @@ export function HeaderSearch({className = ''}: HeaderSearchProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
   const [selectedIndex, setSelectedIndex] = useState(-1);
+
+  // Check if we're in a mobile aside context
+  let asideContext;
+  try {
+    asideContext = useAside();
+  } catch {
+    // Not in aside context
+    asideContext = null;
+  }
+  const isMobileSearch = asideContext?.type === 'search';
 
   // Close search when clicking outside
   useEffect(() => {
@@ -91,31 +102,50 @@ export function HeaderSearch({className = ''}: HeaderSearchProps) {
   };
 
   const handleInputFocus = () => {
-    if (searchTerm.trim().length > 0) {
+    if (searchTerm.trim().length > 0 || isMobileSearch) {
       setIsOpen(true);
     }
   };
+
+  // Auto-focus input when mobile search aside opens
+  useEffect(() => {
+    if (isMobileSearch && inputRef.current) {
+      const timer = setTimeout(() => {
+        inputRef.current?.focus();
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [isMobileSearch]);
 
   const closeSearch = () => {
     setIsOpen(false);
     setSearchTerm('');
     setSelectedIndex(-1);
     inputRef.current?.blur();
+    // If we're in mobile search, also close the aside
+    if (isMobileSearch && asideContext) {
+      asideContext.close();
+    }
   };
 
   return (
     <div ref={searchRef} className={`relative z-[9999] ${className}`}>
       <SearchFormPredictive>
-        {({fetchResults, inputRef: formInputRef, fetcher}) => {
-          // Sync refs
-          useEffect(() => {
-            if (formInputRef.current) {
-              inputRef.current = formInputRef.current;
-            }
-          }, [formInputRef]);
+        {({fetchResults, inputRef: formInputRef}) => {
+          // Sync refs - using a separate component to avoid hooks-in-callback issue
+          const SyncedSearchInput = () => {
+            useEffect(() => {
+              if (formInputRef.current && inputRef.current !== formInputRef.current) {
+                (inputRef as React.MutableRefObject<HTMLInputElement | null>).current = formInputRef.current;
+              }
+            }, [formInputRef]);
+
+            return null;
+          };
 
           return (
             <>
+              <SyncedSearchInput />
               {/* Search Input */}
               <div className="relative">
                 <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
@@ -135,6 +165,7 @@ export function HeaderSearch({className = ''}: HeaderSearchProps) {
                   aria-label="Search products"
                   aria-expanded={isOpen}
                   aria-haspopup="listbox"
+                  aria-controls="search-results"
                   role="combobox"
                   aria-autocomplete="list"
                 />
@@ -144,7 +175,12 @@ export function HeaderSearch({className = ''}: HeaderSearchProps) {
               {isOpen && (
                 <div 
                   ref={resultsRef}
-                  className="absolute top-full right-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-[9999] max-h-96 overflow-y-auto w-96"
+                  id="search-results"
+                  className={`absolute top-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-[9999] max-h-96 overflow-y-auto ${
+                    isMobileSearch 
+                      ? 'left-0 right-0 w-full' 
+                      : 'right-0 w-80 lg:w-96'
+                  }`}
                   role="listbox"
                 >
                   <SearchResultsPredictive>
@@ -160,7 +196,7 @@ export function HeaderSearch({className = ''}: HeaderSearchProps) {
                       if (total === 0 && searchTerm.trim()) {
                         return (
                           <div className="p-4 text-center text-gray-500">
-                            No results found for "{searchTerm}"
+                            No results found for &ldquo;{searchTerm}&rdquo;
                           </div>
                         );
                       }
@@ -304,18 +340,6 @@ export function HeaderSearch({className = ''}: HeaderSearchProps) {
                             </div>
                           )}
 
-                          {/* View All Results */}
-                          {total > 0 && (
-                            <div className="border-t pt-2">
-                              <Link
-                                to={`/search?q=${encodeURIComponent(searchTerm)}`}
-                                onClick={closeSearch}
-                                className="block px-4 py-3 text-sm text-center text-[#FD6E0E] hover:bg-gray-50 font-medium"
-                              >
-                                View all {total} results
-                              </Link>
-                            </div>
-                          )}
                         </div>
                       );
                     }}

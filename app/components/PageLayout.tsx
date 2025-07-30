@@ -1,14 +1,11 @@
-import {Await, Link} from '@remix-run/react';
+import {Await} from '@remix-run/react';
 import {Suspense, useEffect, useId, useState} from 'react';
 import type {CartApiQueryFragment, HeaderQuery} from 'storefrontapi.generated';
 import {Aside} from '~/components/Aside';
 import {Footer} from '~/components/Footer';
 import {Header, HeaderMenu} from '~/components/Header';
 import {CartMain} from '~/components/CartMain';
-import {
-  SEARCH_ENDPOINT,
-  SearchFormPredictive,
-} from '~/components/SearchFormPredictive';
+import {SearchFormPredictive} from '~/components/SearchFormPredictive';
 import {SearchResultsPredictive} from '~/components/SearchResultsPredictive';
 import {TopHeader} from './TopHeader';
 import {ScrollProvider} from '~/context/ScrollContext';
@@ -135,89 +132,78 @@ function SearchAside() {
   return (
     <Aside type="search" heading="SEARCH">
       <div className="predictive-search">
-        <br />
-        <SearchFormPredictive>
-          {({fetchResults, goToSearch, inputRef}) => (
-            <>
-              <div className="relative w-full">
-                <input
-                  name="q"
-                  onChange={fetchResults}
-                  onFocus={fetchResults}
-                  placeholder="Search"
-                  ref={inputRef}
-                  type="search"
-                  list={queriesDatalistId}
-                  className="rounded-md border border-gray-400 pl-3 pr-12 py-1 w-full outline-none"
-                />
-                <button onClick={goToSearch} className="absolute right-3 top-2">
-                  {' '}
-                  <Image
-                    src="/Images/Search.png"
-                    alt="Cart Icon"
-                    width={15}
-                    height={15}
-                  />
-                </button>
-              </div>
-            </>
-          )}
-        </SearchFormPredictive>
-
-        <SearchResultsPredictive>
-          {({items, total, term, state, closeSearch}) => {
-            const {articles, collections, pages, products, queries} = items;
-
-            if (state === 'loading' && term.current) {
-              return <div>Loading...</div>;
-            }
-
-            if (!total) {
-              return <SearchResultsPredictive.Empty term={term} />;
-            }
-
-            return (
+        <div className="p-4">
+          <SearchFormPredictive>
+            {({fetchResults, goToSearch, inputRef}) => (
               <>
-                <SearchResultsPredictive.Queries
-                  queries={queries}
-                  queriesDatalistId={queriesDatalistId}
-                />
-                <SearchResultsPredictive.Products
-                  products={products}
-                  closeSearch={closeSearch}
-                  term={term}
-                />
-                <SearchResultsPredictive.Collections
-                  collections={collections}
-                  closeSearch={closeSearch}
-                  term={term}
-                />
-                <SearchResultsPredictive.Pages
-                  pages={pages}
-                  closeSearch={closeSearch}
-                  term={term}
-                />
-                <SearchResultsPredictive.Articles
-                  articles={articles}
-                  closeSearch={closeSearch}
-                  term={term}
-                />
-                {/* {term.current && total ? (
-                  <Link
-                    onClick={closeSearch}
-                    to={`${SEARCH_ENDPOINT}?q=${term.current}`}
-                    className='bg-[#233059]'
-                  >
-                    <p>
-                      View all results for <q>{term.current}</q>
-                      &nbsp; →
-                    </p>
-                  </Link>
-                ) : null} */}
+                <div className="relative w-full">
+                  <input
+                    name="q"
+                    onChange={fetchResults}
+                    onFocus={fetchResults}
+                    placeholder="Search products..."
+                    ref={inputRef}
+                    type="search"
+                    list={queriesDatalistId}
+                    className="rounded-md border-2 border-gray-300 pl-3 pr-12 py-3 w-full outline-none focus:ring-2 focus:ring-[#FD6E0E] focus:border-[#FD6E0E] text-base bg-white"
+                    autoFocus
+                  />
+                  <button onClick={goToSearch} className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1">
+                    <Image
+                      src="/Images/Search.png"
+                      alt="Search Icon"
+                      width={18}
+                      height={18}
+                    />
+                  </button>
+                </div>
               </>
-            );
-          }}
-        </SearchResultsPredictive>
+            )}
+          </SearchFormPredictive>
+
+          <SearchResultsPredictive>
+            {({items, total, term, state, closeSearch}) => {
+              const {articles, collections, pages, products, queries} = items;
+
+              if (state === 'loading' && term.current) {
+                return <div className="p-4 text-center">Loading...</div>;
+              }
+
+              if (!total) {
+                return <SearchResultsPredictive.Empty term={term} />;
+              }
+
+              return (
+                <>
+                  <SearchResultsPredictive.Queries
+                    queries={queries}
+                    queriesDatalistId={queriesDatalistId}
+                  />
+                  <SearchResultsPredictive.Products
+                    products={products}
+                    closeSearch={closeSearch}
+                    term={term}
+                  />
+                  <SearchResultsPredictive.Collections
+                    collections={collections}
+                    closeSearch={closeSearch}
+                    term={term}
+                  />
+                  <SearchResultsPredictive.Pages
+                    pages={pages}
+                    closeSearch={closeSearch}
+                    term={term}
+                  />
+                  <SearchResultsPredictive.Articles
+                    articles={articles}
+                    closeSearch={closeSearch}
+                    term={term}
+                  />
+                </>
+              );
+            }}
+          </SearchResultsPredictive>
+        </div>
       </div>
     </Aside>
   );
