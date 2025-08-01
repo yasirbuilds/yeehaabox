@@ -71,7 +71,7 @@ export function PageLayout({
       const nonce = (window as any).__nonce;
       
       const script1 = document.createElement('script');
-      script1.src = 'https://www.googletagmanager.com/gtag/js?id=G-BXC25GHQ1W';
+      script1.src = 'https://www.googletagmanager.com/gtag/js?id=G-RNBRNXSL70';
       script1.async = true;
       if (nonce) script1.nonce = nonce;
       document.head.appendChild(script1);
@@ -81,7 +81,7 @@ export function PageLayout({
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-BXC25GHQ1W');
+        gtag('config', 'G-RNBRNXSL70');
       `;
       if (nonce) script2.nonce = nonce;
       document.head.appendChild(script2);
