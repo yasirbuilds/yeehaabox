@@ -82,6 +82,7 @@ export function PageLayout({
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'G-RNBRNXSL70');
+        gtag('config', 'AW-17420998179');
       `;
       if (nonce) script2.nonce = nonce;
       document.head.appendChild(script2);

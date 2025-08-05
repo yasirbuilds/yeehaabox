@@ -5,6 +5,17 @@ import {useRef, useEffect} from 'react';
 import {FetcherWithComponents, Link} from '@remix-run/react';
 import {useAside} from './Aside';
 
+// TypeScript declarations for gtag
+declare global {
+  interface Window {
+    gtag: (
+      command: 'config' | 'event' | 'js',
+      targetId: string | Date,
+      config?: Record<string, any>
+    ) => void;
+  }
+}
+
 type CartSummaryProps = {
   cart: OptimisticCart<CartApiQueryFragment | null>;
   layout: CartLayout;
@@ -44,8 +55,14 @@ function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
         href={checkoutUrl} 
         target="_self" 
         onClick={() => {
-          // This triggers an analytics event via Shopify's Analytics Provider
-          analytics.publish('checkout_began');
+          // Track Google Ads conversion for checkout begin
+          if (typeof window !== 'undefined' && window.gtag) {
+            window.gtag('event', 'conversion', {
+              'send_to': 'AW-17420998179/Q2rGCMelj_4aEKOs_fJA',
+              'value': 1.0,
+              'currency': 'AUD'
+            });
+          }
         }}
       >
         <p className="bg-[#FD6E0E] text-white !py-2 text-center">
