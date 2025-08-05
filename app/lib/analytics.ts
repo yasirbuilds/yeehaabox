@@ -3,6 +3,18 @@
  * This file contains functions to help with tracking analytics events.
  */
 
+// TypeScript declarations for gtag
+declare global {
+  interface Window {
+    gtag: (
+      command: 'config' | 'event' | 'js',
+      targetId: string | Date,
+      config?: Record<string, any>
+    ) => void;
+    dataLayer: any[];
+  }
+}
+
 // Function to track page views
 export function trackPageView(type?: string, data?: Record<string, any>) {
   // Analytics are handled by Hydrogen's Analytics component
@@ -81,5 +93,45 @@ export function trackBeginCheckout(cart: any) {
       value: parseFloat(cart.cost?.totalAmount?.amount || '0'),
       items: items
     });
+  }
+}
+
+// Function to track Google Ads conversions
+export function trackGoogleAdsConversion(transactionId?: string, value?: number, currency: string = 'AUD') {
+  if (typeof window !== 'undefined' && window.gtag) {
+    window.gtag('event', 'conversion', {
+      'send_to': 'AW-17420998179/Q2rGCMelj_4aEKOs_fJA',
+      'value': value || 1.0,
+      'currency': currency,
+      'transaction_id': transactionId || ''
+    });
+  }
+}
+
+// Function to track purchase completion (for conversion tracking)
+export function trackPurchase(orderData: any) {
+  if (typeof window !== 'undefined' && window.gtag && orderData) {
+    const items = orderData.lineItems?.map((line: any, index: number) => ({
+      item_id: line.variant?.id || line.merchandise?.id,
+      item_name: line.title || line.merchandise?.product?.title,
+      price: parseFloat(line.price?.amount || line.cost?.amountPerQuantity?.amount || '0'),
+      quantity: line.quantity,
+      index: index + 1,
+    })) || [];
+
+    // Track the purchase event for Analytics
+    window.gtag('event', 'purchase', {
+      transaction_id: orderData.orderNumber || orderData.id,
+      value: parseFloat(orderData.totalPrice?.amount || orderData.cost?.totalAmount?.amount || '0'),
+      currency: orderData.totalPrice?.currencyCode || orderData.cost?.totalAmount?.currencyCode || 'AUD',
+      items: items
+    });
+
+    // Track the conversion for Google Ads
+    trackGoogleAdsConversion(
+      orderData.orderNumber || orderData.id,
+      parseFloat(orderData.totalPrice?.amount || orderData.cost?.totalAmount?.amount || '0'),
+      orderData.totalPrice?.currencyCode || orderData.cost?.totalAmount?.currencyCode || 'AUD'
+    );
   }
 }

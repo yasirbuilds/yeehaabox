@@ -50,6 +50,8 @@ export default async function handleRequest(
       'https://www.google.com',
       'https://googleads.g.doubleclick.net',
       'https://*.doubleclick.net',
+      'https://www.googleadservices.com', // Google Ads conversion tracking
+      'https://googleads.g.doubleclick.net', // Google Ads
       'https://region1.google-analytics.com',
       'https://a.klaviyo.com', // Klaviyo API domain
       'https://www.facebook.com',
