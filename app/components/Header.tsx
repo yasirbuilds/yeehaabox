@@ -32,10 +32,10 @@ export function Header({
   const {shop, menu} = header;
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [collections, setCollections] = useState<any[]>([]);
-  const [isMobileCategoriesOpen, setMobileCategoriesOpen] = useState(false); // new state
+  const [isMobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
   const location = useLocation();
   const isProductPage = location.pathname.includes('/products/');
-  const isHomePage = location.pathname === '/'; // Add check for homepage
+  const isHomePage = location.pathname === '/';
 
   // Fetch collections when component mounts
   useEffect(() => {
@@ -56,7 +56,7 @@ export function Header({
   };
 
   return (
-    <header className={`flex justify-between items-center px-4 lg:px-8 xl:px-16 py-2 bg-white mt-[52px] relative z-20 min-h-[60px]`}>
+    <header className={`flex justify-between items-center px-4 lg:px-8 xl:px-16 py-2 bg-white mt-[52px] relative z-10 min-h-[60px]`}>
       {/* Desktop: Logo + Menu */}
       <div className="flex items-center flex-1 min-w-0">
         {/* Logo always left */}
@@ -64,24 +64,22 @@ export function Header({
           <Logo />
         </div>
         {/* Desktop Menu */}
-        <div className="lg:flex items-center gap-3 xl:gap-5 hidden overflow-hidden">
+        <div className="lg:flex items-center gap-3 xl:gap-5 hidden overflow-visible relative">
           {HEADER.Menus.map((menu, index) => (
             <div key={index} className="uppercase relative group">
               {menu.name === 'Products' ? (
                 <>
-                  <Link to={menu.url}>
+                  <Link to={menu.url} className="block py-2">
                     <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-[#FD6E0E] font-bold"}>{menu.name}</p>
                   </Link>
                   {/* Dropdown Menu */}
-                  <div className="absolute top-full left-0 mt-2 w-[900px] bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-in-out transform -translate-y-1 group-hover:translate-y-0 z-20">
-                    <div className="py-4 px-2 grid grid-cols-4">
+                  <div className="absolute top-full left-0 mt-0 w-[900px] bg-white rounded-md shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-in-out transform translate-y-2 group-hover:translate-y-0 z-50">
+                    <div className="py-6 px-4 grid grid-cols-4 gap-2">
                       {collections.map(({node}, index) => (
                         <Link
                           key={node.id}
                           to={`/collections/${node.handle}`}
-                          className={`block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 ${
-                            index < 5 ? 'border-b border-gray-100' : ''
-                          }`}
+                          className="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#FD6E0E] rounded transition-colors duration-150"
                         >
                           {node.title}
                         </Link>
@@ -90,7 +88,7 @@ export function Header({
                   </div>
                 </>
               ) : (
-                <Link to={menu.url}>
+                <Link to={menu.url} className="block py-2">
                   <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-[#FD6E0E] font-bold"}>{menu.name}</p>
                 </Link>
               )}
@@ -377,3 +375,4 @@ function activeLinkStyle({
     color: isPending ? 'grey' : 'black',
   };
 }
+  
