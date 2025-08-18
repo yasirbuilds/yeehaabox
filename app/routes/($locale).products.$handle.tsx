@@ -108,6 +108,148 @@ function loadDeferredData({context, params}: LoaderFunctionArgs) {
   return {};
 }
 
+// Function to generate Product Schema markup
+function generateProductSchema(product: any, selectedVariant: any) {
+  const schema: any = {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": product.title,
+    "description": product.description || product.seo?.description || product.title,
+    "sku": selectedVariant?.sku || product.id,
+    "brand": {
+      "@type": "Brand",
+      "name": product.vendor || "YeehaaBox"
+    },
+    "manufacturer": {
+      "@type": "Organization",
+      "name": "YeehaaBox",
+      "url": "https://www.yeehaabox.com"
+    },
+    "url": `https://www.yeehaabox.com/products/${product.handle}`,
+    "image": product.media?.nodes?.map((media: any) => media.image?.url).filter(Boolean) || [],
+    "offers": {
+      "@type": "Offer",
+      "url": `https://www.yeehaabox.com/products/${product.handle}`,
+      "priceCurrency": selectedVariant?.price?.currencyCode || "AUD",
+      "price": selectedVariant?.price?.amount || "0",
+      "priceValidUntil": new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
+      "availability": selectedVariant?.availableForSale ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      "seller": {
+        "@type": "Organization",
+        "name": "YeehaaBox",
+        "url": "https://www.yeehaabox.com"
+      },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "AU"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "businessDays": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday", 
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ]
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 5,
+            "unitCode": "DAY"
+          }
+        }
+      }
+    }
+  };
+
+  // Add high price if there's a compare at price
+  if (selectedVariant?.compareAtPrice?.amount) {
+    schema.offers.highPrice = selectedVariant.compareAtPrice.amount;
+  }
+
+  // Add category if available
+  if (product.collections?.nodes?.[0]?.title) {
+    schema.category = product.collections.nodes[0].title;
+  }
+
+  // Add aggregateRating if we have rating data in metafields
+  const ratingMetafield = product.metafields?.find((mf: any) => mf && mf.key === 'product_rating');
+  if (ratingMetafield?.value) {
+    try {
+      const ratingData = JSON.parse(ratingMetafield.value) as any;
+      if (ratingData.rating && ratingData.count) {
+        schema.aggregateRating = {
+          "@type": "AggregateRating",
+          "ratingValue": ratingData.rating,
+          "reviewCount": ratingData.count,
+          "bestRating": "5",
+          "worstRating": "1"
+        };
+      }
+    } catch (e) {
+      // Ignore parsing errors
+    }
+  }
+
+  return schema;
+}
+
+// Function to generate BreadcrumbList Schema markup
+function generateBreadcrumbSchema(product: any) {
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.yeehaabox.com"
+      },
+      {
+        "@type": "ListItem", 
+        "position": 2,
+        "name": "Products",
+        "item": "https://www.yeehaabox.com/products"
+      }
+    ]
+  };
+
+  // Add collection breadcrumb if available
+  if (product.collections?.nodes?.[0]) {
+    breadcrumbSchema.itemListElement.push({
+      "@type": "ListItem",
+      "position": 3,
+      "name": product.collections.nodes[0].title,
+      "item": `https://www.yeehaabox.com/collections/${product.collections.nodes[0].handle}`
+    });
+    
+    // Add product as final item
+    breadcrumbSchema.itemListElement.push({
+      "@type": "ListItem",
+      "position": 4,
+      "name": product.title,
+      "item": `https://www.yeehaabox.com/products/${product.handle}`
+    });
+  } else {
+    // Add product as final item without collection
+    breadcrumbSchema.itemListElement.push({
+      "@type": "ListItem",
+      "position": 3,
+      "name": product.title,
+      "item": `https://www.yeehaabox.com/products/${product.handle}`
+    });
+  }
+
+  return breadcrumbSchema;
+}
+
 export default function Product() {
   const {product, relatedProducts} = useLoaderData<typeof loader>();
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
@@ -117,10 +259,12 @@ export default function Product() {
   // MetaFields
   const metafieldsArray =
     (product?.metafields &&
-      product?.metafields?.map((metafield: any) => ({
-        key: metafield?.key,
-        value: metafield?.value ? JSON?.parse(metafield?.value) : '',
-      }))) ||
+      product?.metafields
+        ?.filter((metafield: any) => metafield != null) // Filter out null metafields
+        ?.map((metafield: any) => ({
+          key: metafield?.key,
+          value: metafield?.value ? JSON?.parse(metafield?.value) : '',
+        }))) ||
     [];
 
   const validMetafields = metafieldsArray.filter(
@@ -175,8 +319,26 @@ export default function Product() {
   // Check if we have enough related products to show the section
   const hasRelatedProducts = filteredRelatedProducts.length > 0;
 
+  // Generate schema markup
+  const productSchema = generateProductSchema(product, selectedVariant);
+  const breadcrumbSchema = generateBreadcrumbSchema(product);
+
   return (
     <>
+      {/* Product Schema markup for SEO */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productSchema),
+        }}
+      />
+      {/* Breadcrumb Schema markup for SEO */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema),
+        }}
+      />
       <div className="mt-20 mb-16 px-4 md:px-16 flex flex-col md:flex-row justify-between gap-10">
         <div className="flex flex-col-reverse md:flex-row gap-3 md:w-[65%] w-full">
           <div className="w-full md:w-[19%]">
@@ -202,12 +364,14 @@ export default function Product() {
           <div className="w-full md:w-[81%] border border-[#DEDEDE] p-4 relative">
             <Image
               data={
-                mediaImages[selectedImageIndex]?.image || selectedVariant?.image
+                selectedImageIndex !== null ? mediaImages[selectedImageIndex]?.image : selectedVariant?.image
               }
               alt={
-                mediaImages[selectedImageIndex]?.image?.altText ||
-                selectedVariant?.image?.altText ||
-                'Product Image'
+                selectedImageIndex !== null ? 
+                  (mediaImages[selectedImageIndex]?.image?.altText ||
+                  selectedVariant?.image?.altText ||
+                  'Product Image') :
+                  (selectedVariant?.image?.altText || 'Product Image')
               }
               className="object-contain md:h-[700px] h-[400px]"
             />
@@ -293,8 +457,10 @@ export default function Product() {
                 height={13}
               />
               <p className="text-sm">
-                {metafieldsArray.find((mf: any) => mf.key === 'product_rating')
-                  ?.value || '5.0'}
+                {(() => {
+                  const rating = metafieldsArray.find((mf: any) => mf && mf.key === 'product_rating')?.value;
+                  return rating ? String(rating) : '5.0';
+                })()}
               </p>
             </div>
           </div>
