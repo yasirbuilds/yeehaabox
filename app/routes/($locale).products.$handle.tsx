@@ -43,12 +43,12 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {property: 'og:description', content: productDescription},
     {property: 'og:type', content: 'product'},
     {property: 'og:url', content: `https://www.yeehaabox.com/products/${data?.product.handle}`},
-    {property: 'og:image', content: product?.media?.nodes?.[0]?.image?.url || 'https://yeehaabox.com/Images/Logo.png'},
+    {property: 'og:image', content: product?.media?.nodes?.[0]?.image?.url || 'https://www.yeehaabox.com/Images/Logo.png'},
     {property: 'og:image:alt', content: product?.media?.nodes?.[0]?.image?.altText || productTitle},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: `${productTitle} | YeehaaBox Australia`},
     {name: 'twitter:description', content: productDescription},
-    {name: 'twitter:image', content: product?.media?.nodes?.[0]?.image?.url || 'https://yeehaabox.com/Images/Logo.png'},
+    {name: 'twitter:image', content: product?.media?.nodes?.[0]?.image?.url || 'https://www.yeehaabox.com/Images/Logo.png'},
   ];
 };
 

@@ -1,38 +1,38 @@
 export const seoData = {
   home: {
-    title: 'Yeehaa Box – Premium Boxing & Gym Equipment | Train Like a Pro',
+    title: 'YeehaaBox Australia – Premium Boxing & Gym Equipment | Australian Owned',
     description:
-      'Yeehaa Box delivers top-tier boxing gloves, gym gear, and fitness accessories. Built for fighters, athletes, and fitness enthusiasts. Shop high-performance equipment for your toughest workouts.',
+      'YeehaaBox Australia delivers top-tier boxing gloves, gym gear, and fitness accessories across Australia. Australian owned and operated with fast nationwide shipping. Built for fighters, athletes, and fitness enthusiasts. Quality guaranteed.',
     image:
-      'https://cdn.shopify.com/oxygen-v2/42894/37539/78918/1741971/Images/Ab_h.jpg',
+      'https://www.yeehaabox.com/Images/Ab_h.jpg',
   },
   about: {
-    title: 'About Yeehaa Box – Premium Fight & Fitness Gear | Our Story',
+    title: 'About YeehaaBox Australia – Premium Fight & Fitness Gear | Our Story',
     description:
-      'YeehaaBox is your ultimate source for pro-grade boxing gloves, gym gear, and training equipment. Founded by athletes, for athletes. Discover our commitment to quality and performance.',
+      'YeehaaBox is Australia\'s premier source for professional-grade boxing gloves, gym equipment, and training accessories. Founded by Australian athletes, for athletes. Discover our commitment to quality, performance, and supporting the Australian fitness community.',
     image:
-      'https://yeehabox-454a25153b815ed6eb7b.o2.myshopify.dev/Images/About-Hero.jpg',
+      'https://www.yeehaabox.com/Images/About-Hero.jpg',
   },
   contact: {
-    title: 'Contact Yeehaa Box – Gym & Boxing Equipment Support',
+    title: 'Contact YeehaaBox Australia – Boxing Equipment Support & Service',
     description:
-      'Need help? Contact YeehaaBox for product questions, bulk orders, or fitness advice. Our team is here to help you gear up for victory. Reach out today!',
+      'Need help? Contact YeehaaBox Australia for product questions, bulk orders, or fitness advice. Our Australian team is here to help you gear up for victory. Fast support across Sydney, Melbourne, Brisbane, Perth and all of Australia.',
     image:
-      'https://yeehabox-454a25153b815ed6eb7b.o2.myshopify.dev/Images/Contact_Hero.jpg',
+      'https://www.yeehaabox.com/Images/Contact_Hero.jpg',
   },
   collectionPage: {
-    title: 'Collections | Yeehaa Box – Pro Boxing & Gym Gear',
+    title: 'Collections | YeehaaBox Australia – Professional Boxing & Gym Equipment',
     description:
-      'Browse our collections at Yeehaa Box. Premium boxing gloves, wraps, and gym accessories designed for durability and performance. Train harder, fight smarter.',
+      'Browse our premium collections at YeehaaBox Australia. Professional boxing gloves, wraps, gym accessories, and training equipment designed for durability and performance. Australian owned with nationwide shipping. Train harder, fight smarter.',
     image:
-      'https://yeehabox-454a25153b815ed6eb7b.o2.myshopify.dev/Images/Shop_Hero.jpg',
+      'https://www.yeehaabox.com/Images/Shop_Hero.jpg',
   },
   blogPage: {
     title:
-      'Fitness & Boxing Tips | Yeehaa Box Blog – Train Smarter, Fight Harder',
+      'Fitness & Boxing Tips | YeehaaBox Australia Blog – Train Smarter, Fight Harder',
     description:
-      'Level up your training with the Yeehaa Box Blog! Get expert boxing tips, workout routines, gear guides, and athlete insights. Learn how to maximize performance with pro-grade equipment.',
+      'Level up your training with the YeehaaBox Australia Blog! Get expert boxing tips from Australian trainers, workout routines, gear guides, and athlete insights. Learn how to maximize performance with professional-grade equipment available across Australia.',
     image:
-      'https://yeehabox-454a25153b815ed6eb7b.o2.myshopify.dev/Images/Blog_H.jpg',
+      'https://www.yeehaabox.com/Images/Blog_H.jpg',
   },
 };
