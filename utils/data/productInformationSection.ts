@@ -3,7 +3,7 @@ export const PRODUCT_INFORMATION_SECTION = {
     {
       label: 'Description',
       description:
-        'Dicta sunt explicabo. Nemo enim ipsam voluptatem voluptas sit odit aut fugit, sed quia consequuntur. Lorem ipsum dolor. Aquia sit amet, elitr, sed diam nonum eirmod tempor invidunt labore et dolore magna aliquyam.erat, sed diam voluptua. At vero accusam et justo duo dolores et ea rebum. Stet clitain vidunt ut labore eirmod tempor invidunt magna aliquyam.',
+        'Premium quality boxing and fitness equipment designed for professional training and home gym use. Our products are crafted from high-grade materials to ensure durability and performance. Each item meets Australian safety standards and is backed by our quality guarantee. Perfect for fighters, athletes, and fitness enthusiasts seeking professional-grade equipment.',
     },
     {
       label: 'Delivery Info',

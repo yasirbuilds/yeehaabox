@@ -1,0 +1,32 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://www.yeehaabox.com/sitemap.xml
+
+# Block development and admin areas
+Disallow: /admin/
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /cart/
+Disallow: /account/login
+Disallow: /account/register
+
+# Allow product and collection pages
+Allow: /products/
+Allow: /collections/
+Allow: /blogs/
+
+# Allow static assets
+Allow: /Images/
+Allow: /assets/
+Allow: /fonts/
+
+# Block search parameters
+Disallow: /*?*sort=
+Disallow: /*?*filter=
+Disallow: /*&sort=
+Disallow: /*&filter=
+
+# Crawl delay for good behavior
+Crawl-delay: 1

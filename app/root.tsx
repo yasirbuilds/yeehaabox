@@ -40,7 +40,7 @@ export function Meta() {
         content="Professional-grade boxing gloves, gym equipment, and fitness accessories. Built for fighters, athletes, and fitness enthusiasts. Shop high-performance training gear." 
       />
       <meta property="og:url" content="https://www.yeehaabox.com" />
-      <meta property="og:image" content="https://yeehaabox.com/Images/Logo.png" />
+      <meta property="og:image" content="https://www.yeehaabox.com/Images/Logo.png" />
       <meta property="og:image:alt" content="YeehaaBox Logo - Premium Boxing Equipment" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
@@ -53,7 +53,7 @@ export function Meta() {
         name="twitter:description" 
         content="Professional-grade boxing gloves, gym equipment, and fitness accessories. Built for fighters, athletes, and fitness enthusiasts." 
       />
-      <meta name="twitter:image" content="https://yeehaabox.com/Logo.png" />
+      <meta name="twitter:image" content="https://www.yeehaabox.com/Images/Logo.png" />
       <meta name="twitter:image:alt" content="YeehaaBox Logo - Premium Boxing Equipment" />
       
       {/* Favicon and Icons */}
@@ -89,7 +89,7 @@ export function Meta() {
                 url: 'https://www.yeehaabox.com',
                 logo: {
                   '@type': 'ImageObject',
-                  url: 'https://yeehaabox.com/Images/Logo.png',
+                  url: 'https://www.yeehaabox.com/Images/Logo.png',
                   width: 200,
                   height: 200
                 },

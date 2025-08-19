@@ -32,13 +32,32 @@ export const meta: MetaFunction = () => {
       name: 'description',
       content: seoData.home.description,
     },
+    {
+      name: 'keywords',
+      content: 'boxing gloves australia, gym equipment sydney, australian boxing store, fitness equipment australia, boxing gear melbourne, professional training equipment, yeehaa box, morgan boxing, australian owned fitness',
+    },
+    {
+      rel: 'canonical',
+      href: 'https://www.yeehaabox.com/',
+    },
     {property: 'og:image', content: seoData.home.image},
     {property: 'og:image:width', content: '1200'},
     {property: 'og:image:height', content: '630'},
+    {property: 'og:type', content: 'website'},
+    {property: 'og:url', content: 'https://www.yeehaabox.com/'},
+    {property: 'og:site_name', content: 'YeehaaBox Australia'},
+    {property: 'og:locale', content: 'en_AU'},
     {
       property: 'og:image:alt',
-      content: 'YeehaaBox – Premium Boxing & Gym Equipment',
+      content: 'YeehaaBox Australia – Premium Boxing & Gym Equipment',
     },
+    {name: 'twitter:card', content: 'summary_large_image'},
+    {name: 'twitter:title', content: seoData.home.title},
+    {name: 'twitter:description', content: seoData.home.description},
+    {name: 'twitter:image', content: seoData.home.image},
+    {name: 'geo.region', content: 'AU'},
+    {name: 'geo.placename', content: 'Australia'},
+    {name: 'geo.position', content: '-33.8688;151.2093'}, // Sydney coordinates
   ];
 };
 

@@ -33,17 +33,17 @@ import IconClose from '~/components/icons/IconClose';
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const collection = data?.collection;
   const collectionTitle = collection?.title ?? '';
-  const collectionDescription = collection?.description || `Shop premium ${collectionTitle.toLowerCase()} at YeehaaBox Australia. Professional-grade boxing and fitness equipment with fast Australia-wide shipping.`;
+  const collectionDescription = collection?.description || `Shop premium ${collectionTitle.toLowerCase()} at YeehaaBox Australia. Professional-grade boxing and fitness equipment with fast Australia-wide shipping. Australian owned and operated with quality guaranteed.`;
   
   return [
     {title: `${collectionTitle} Collection | YeehaaBox Australia - Premium Boxing Equipment`},
     {
       name: 'description',
-      content: `${collectionDescription} Australian owned and operated sports equipment store in Sydney. Browse our ${collectionTitle.toLowerCase()} collection.`,
+      content: `${collectionDescription} Browse our complete ${collectionTitle.toLowerCase()} collection with detailed product information, specifications, and Australian warranty coverage.`,
     },
     {
       name: 'keywords',
-      content: `${collectionTitle.toLowerCase()}, boxing equipment australia, gym gear sydney, australian boxing store, fitness equipment collection, yeehaa box australia`,
+      content: `${collectionTitle.toLowerCase()}, boxing equipment australia, gym gear sydney, australian boxing store, fitness equipment collection, yeehaa box australia, professional training equipment`,
     },
     {
       rel: 'canonical',
