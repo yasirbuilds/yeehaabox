@@ -72,13 +72,13 @@ export default function Article() {
             article.tags.map((tag: string) => (
               <span
                 key={tag}
-                className="text-sm text-white bg-[#FD6E0E] px-4 py-1"
+                className="text-sm text-white bg-[#F5A759] px-4 py-1"
               >
                 {tag}
               </span>
             ))
           ) : (
-            <span className="text-sm text-white bg-[#FD6E0E] px-4 py-1">blog</span>
+            <span className="text-sm text-white bg-[#F5A759] px-4 py-1">blog</span>
           )}
         </div>
         <h1 className="font-bold md:text-5xl text-center text-2xl uppercase">{title}</h1>

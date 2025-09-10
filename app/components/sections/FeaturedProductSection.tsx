@@ -40,7 +40,7 @@ const FeaturedProductSection: React.FC<FeaturedProductSectionProps> = ({
   }, []);
 
   return (
-    <section className="bg-[#FD6E0E] py-12 text-white">
+    <section className="bg-[#F5A759] py-12 text-white">
       <h2 className="md:text-[42px] text-4xl uppercase text-center !mb-8">
         Featured products
       </h2>
@@ -60,7 +60,7 @@ const FeaturedProductSection: React.FC<FeaturedProductSectionProps> = ({
                   className="object-contain w-full h-full"
                 />
                 {!item.node.variants.nodes[0]?.availableForSale && (
-                  <div className="absolute top-2 right-0 bg-[#FD6E0E] flex justify-center items-center w-fit text-white text-sm px-3">
+                  <div className="absolute top-2 right-0 bg-[#F5A759] flex justify-center items-center w-fit text-white text-sm px-3">
                     Sold Out
                   </div>
                 )}

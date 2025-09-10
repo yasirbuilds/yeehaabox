@@ -4,7 +4,7 @@ export const IconBag = () => {
       width="22"
       height="22"
       fill="none"
-      stroke="#fd6e0e"
+      stroke="#000000"
       stroke-linecap="round"
       stroke-linejoin="round"
       stroke-width="1.5"

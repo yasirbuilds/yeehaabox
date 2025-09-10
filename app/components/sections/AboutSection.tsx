@@ -23,7 +23,7 @@ const AboutSection = ({
           <h3 className="md:text-3xl text-2xl uppercase">
             {ABOUT_SECTION.title}
           </h3>
-          <h2 className="md:text-[42px] text-4xl uppercase text-[#FD6E0E] oswald-bold font-bold">
+          <h2 className="md:text-[42px] text-4xl uppercase text-[#F5A759] oswald-bold font-bold">
             {ABOUT_SECTION.heading}
           </h2>
           <p className="text-[#7F7979] !mt-6 !mb-8 text-sm md:text-base">
@@ -34,7 +34,7 @@ const AboutSection = ({
           </p>
           {showButton && (
             <Link to="/about">
-              <button className="uppercase bg-[#FD6E0E] text-white md:py-3 py-2 text-sm md:text-base md:w-[180px] w-[160px] cursor-pointer">
+              <button className="uppercase bg-[#F5A759] text-white md:py-3 py-2 text-sm md:text-base md:w-[180px] w-[160px] cursor-pointer">
                 {ABOUT_SECTION.buttonText}
               </button>
             </Link>

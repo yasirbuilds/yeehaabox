@@ -67,7 +67,7 @@ const RelatedProductSection: React.FC<RelatedProductSectionProps> = ({data}) => 
                     className="object-contain w-full h-full"
                   />
                   {!item.node.variants.nodes[0]?.availableForSale && (
-                    <div className="absolute top-2 right-0 bg-[#FD6E0E] flex justify-center items-center w-fit text-white text-sm px-3">
+                    <div className="absolute top-2 right-0 bg-[#F5A759] flex justify-center items-center w-fit text-white text-sm px-3">
                       Sold Out
                     </div>
                   )}

@@ -5,7 +5,7 @@ const FounderStorySectionV3 = () => {
     <section className="py-16 px-4 md:px-16 bg-white text-black">
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
-          <div className="bg-[#FD6E0E] rounded-full p-3 w-fit mx-auto mb-4">
+          <div className="bg-[#F5A759] rounded-full p-3 w-fit mx-auto mb-4">
             <Quote className="w-6 h-6 text-white" />
           </div>
           <h2 className="text-3xl font-bold uppercase mb-4">Our Story</h2>
@@ -21,7 +21,7 @@ const FounderStorySectionV3 = () => {
             
             <div className="flex justify-center mb-6">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 text-[#FD6E0E] fill-current" />
+                <Star key={i} className="w-5 h-5 text-[#F5A759] fill-current" />
               ))}
             </div>
             
@@ -32,8 +32,8 @@ const FounderStorySectionV3 = () => {
             </p>
           </div>
           
-          <div className="absolute md:top-0 -top-10 left-0 text-8xl text-[#FD6E0E] opacity-60 font-serif">"</div>
-          <div className="absolute md:bottom-0 -bottom-6 right-0 text-8xl text-[#FD6E0E] opacity-60 font-serif rotate-180">"</div>
+          <div className="absolute md:top-0 -top-10 left-0 text-8xl text-[#F5A759] opacity-60 font-serif">"</div>
+          <div className="absolute md:bottom-0 -bottom-6 right-0 text-8xl text-[#F5A759] opacity-60 font-serif rotate-180">"</div>
         </div>
       </div>
     </section>

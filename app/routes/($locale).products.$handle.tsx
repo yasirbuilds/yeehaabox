@@ -376,7 +376,7 @@ export default function Product() {
               className="object-contain md:h-[700px] h-[400px]"
             />
             {/* Made in Australia Tag */}
-            <div className="absolute top-6 left-6 bg-[#FD6E0E  border border-[#FD6E0E] rounded-full flex flex-col items-center justify-center gap-1 md:w-[100px] md:h-[100px] w-[80px] h-[80px]">
+            <div className="absolute top-6 left-6 bg-[#F5A759  border border-[#F5A759] rounded-full flex flex-col items-center justify-center gap-1 md:w-[100px] md:h-[100px] w-[80px] h-[80px]">
               <div className="">
                 <Image
                   src="/Images/Flag.png"
@@ -385,7 +385,7 @@ export default function Product() {
                   height={16}
                 />
               </div>
-              <span className="md:text-sm text-xs font-semibold text-center leading-tight text-[#FD6E0E]">
+              <span className="md:text-sm text-xs font-semibold text-center leading-tight text-[#F5A759]">
                 Australian Owned & Operated
               </span>
             </div>

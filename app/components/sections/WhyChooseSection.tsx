@@ -14,7 +14,7 @@ const WhyChooseSection = () => {
           {/* Authorised Retailer */}
           <div className="bg-white rounded-2xl md:p-8 p-4 shadow-lg border border-gray-100">
             <div className="flex items-center mb-6">
-              <div className="bg-[#FD6E0E] rounded-full p-3 mr-4">
+              <div className="bg-[#F5A759] rounded-full p-3 mr-4">
                 <Award className="w-6 h-6 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-[#171414] uppercase">
@@ -53,7 +53,7 @@ const WhyChooseSection = () => {
           {/* Fair Dinkum Service */}
           <div className="bg-white rounded-2xl md:p-8 p-4 shadow-lg border border-gray-100">
             <div className="flex items-center mb-6">
-              <div className="bg-[#FD6E0E] rounded-full p-3 mr-4">
+              <div className="bg-[#F5A759] rounded-full p-3 mr-4">
                 <Users className="w-6 h-6 text-white" />
               </div>
               <h3 className="text-2xl font-bold text-[#171414] uppercase">

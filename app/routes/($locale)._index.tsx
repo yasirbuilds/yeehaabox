@@ -16,10 +16,15 @@ import {
   BLOGS_QUERY,
   FEATURED_PRODUCTS_QUERY,
   OUR_PRODUCTS_QUERY,
+  SPECIFIC_COLLECTIONS_PRODUCTS_QUERY,
 } from '~/lib/queries';
 import {seoData} from '~/lib/seoData';
 import TrainingTipSection from '~/components/sections/TrainingTipSection';
 import WhyMorganSection from '~/components/sections/WhyMorganSection';
+import CollectionSection from '~/components/sections/CollectionSection';
+import JoinSection from '~/components/sections/JoinSection';
+import ContactSection from '~/components/sections/ContactSection';
+import CollectionProductSection from '~/components/sections/CollectionProductSection';
 
 export const meta: MetaFunction = () => {
   return [
@@ -62,13 +67,10 @@ export const meta: MetaFunction = () => {
 };
 
 export async function loader(args: LoaderFunctionArgs) {
-  // Start fetching non-critical data without blocking time to first byte
-  const deferredData = loadDeferredData(args);
-
   // Await the critical data required to render initial state of the page
   const criticalData = await loadCriticalData(args);
 
-  return {...deferredData, ...criticalData};
+  return { ...criticalData};
 }
 
 /**
@@ -82,12 +84,14 @@ async function loadCriticalData({context}: LoaderFunctionArgs) {
     {products: ourProducts},
     {products: featuredProducts},
     {blogs: blogs},
+    collectionsWithProducts,
   ] = await Promise.all([
     context.storefront.query(FEATURED_COLLECTION_QUERY),
     context.storefront.query(ALL_COLLECTIONS_QUERY),
     context.storefront.query(OUR_PRODUCTS_QUERY),
     context.storefront.query(FEATURED_PRODUCTS_QUERY),
     context.storefront.query(BLOGS_QUERY),
+    context.storefront.query(SPECIFIC_COLLECTIONS_PRODUCTS_QUERY),
   ]);
 
   return {
@@ -97,25 +101,7 @@ async function loadCriticalData({context}: LoaderFunctionArgs) {
     ourProducts: ourProducts.edges,
     featuredProducts: featuredProducts.edges,
     blogs: blogs.edges,
-  };
-}
-
-/**
- * Load data for rendering content below the fold. This data is deferred and will be
- * fetched after the initial page load. If it's unavailable, the page should still 200.
- * Make sure to not throw any errors here, as it will cause the page to 500.
- */
-function loadDeferredData({context}: LoaderFunctionArgs) {
-  const recommendedProducts = context.storefront
-    .query(RECOMMENDED_PRODUCTS_QUERY)
-    .catch((error) => {
-      // Log query errors, but don't throw them so the page can still render
-      console.error(error);
-      return null;
-    });
-
-  return {
-    recommendedProducts,
+    collectionsWithProducts,
   };
 }
 
@@ -124,19 +110,21 @@ export default function Homepage() {
   return (
     <div className="home">
       <HomeHeroSection />
-      <BrandSection />
+      {/* <BrandSection /> */}
       <FeaturedCategoriesSection data={data?.allCollections} />
-      <AboutSection />
+      <CollectionProductSection data={data?.collectionsWithProducts} />
+      <JoinSection />
+      <ContactSection />
+      <CollectionSection />
+      {/* <AboutSection />
       <TextImageSection />
       <OurProductsSection data={data?.ourProducts} />
       <DiscountSection />
       <FeaturedProductSection data={data?.featuredProducts} />
-
       <TrainingTipSection />
-      <WhyMorganSection />
-
-      <RecentBlogSection data={data?.blogs} />
-      <TestimonialsSection />
+      <WhyMorganSection /> */}
+      {/* <RecentBlogSection data={data?.blogs} />
+      <TestimonialsSection /> */}
     </div>
   );
 }
@@ -164,33 +152,3 @@ const FEATURED_COLLECTION_QUERY = `#graphql
   }
 ` as const;
 
-const RECOMMENDED_PRODUCTS_QUERY = `#graphql
-  fragment RecommendedProduct on Product {
-    id
-    title
-    handle
-    priceRange {
-      minVariantPrice {
-        amount
-        currencyCode
-      }
-    }
-    images(first: 1) {
-      nodes {
-        id
-        url
-        altText
-        width
-        height
-      }
-    }
-  }
-  query RecommendedProducts ($country: CountryCode, $language: LanguageCode)
-    @inContext(country: $country, language: $language) {
-    products(first: 4, sortKey: UPDATED_AT, reverse: true) {
-      nodes {
-        ...RecommendedProduct
-      }
-    }
-  }
-` as const;

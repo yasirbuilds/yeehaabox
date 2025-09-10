@@ -31,7 +31,7 @@ export const FOOTER = {
   linksCol: [
     {title: 'Home', url: '/'},
     {title: 'About', url: '/about'},
-    {title: 'Products', url: '/collections'},
+    // {title: 'Products', url: '/collections'},
     {title: 'Blogs', url: '/blogs'},
     {title: 'Contact us', url: '/contact'},
   ],
@@ -46,5 +46,23 @@ export const FOOTER = {
     },
     {title: 'Pinterest', url: 'https://pin.it/7vTheyw9v'},
     {title: 'TikTok', url: 'https://www.tiktok.com/@yeehaabox'},
+  ],
+  productCol: [
+    {
+      title: 'Boxing Gloves',
+      url: '/collections/boxing-gloves',
+    },
+    {
+      title: 'Boxing Gloves',
+      url: '/collections/boxing-gloves',
+    },
+    {
+      title: 'Boxing Gloves',
+      url: '/collections/boxing-gloves',
+    },
+    {
+      title: 'Boxing Gloves',
+      url: '/collections/boxing-gloves',
+    },
   ],
 };

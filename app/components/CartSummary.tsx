@@ -65,12 +65,12 @@ function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
           }
         }}
       >
-        <p className="bg-[#FD6E0E] text-white !py-2 text-center">
+        <p className="bg-[#F5A759] text-white !py-2 text-center">
           Continue to Checkout &rarr;
         </p>
       </a>
       <Link to="/collections" onClick={close}>
-        <p className="border border-[#FD6E0E] text-[#FD6E0E] !py-2 text-center !mt-2">
+        <p className="border border-[#F5A759] text-[#F5A759] !py-2 text-center !mt-2">
           Continue Shopping
         </p>
       </Link>

@@ -593,7 +593,8 @@ button.reset:hover:not(:has(> *)) {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #fd6e0e;
+  background: #F5A759;
+  border-radius: 10px;
 }
 
 /*  */
@@ -617,10 +618,6 @@ button.reset:hover:not(:has(> *)) {
   font-style: normal;
 }
 
-body {
-  font-family: 'Oswald', sans-serif !important;
-}
-
 @font-face {
   font-family: 'Oswald';
   src: url('/Fonts/Oswald-Bold.ttf') format('truetype');
@@ -639,11 +636,16 @@ body {
   font-style: normal;
 }
 
-p,
+body {
+  font-family: 'DMSans', sans-serif !important;
+  background-color: #FDFAF7;
+}
+
+/* p,
 input,
 .DMSans {
   font-family: 'DMSans', sans-serif !important;
-}
+} */
 
 /*  */
 

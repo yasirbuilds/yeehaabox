@@ -4,7 +4,7 @@ export const IconSearch = () => {
       width="22"
       height="22"
       fill="none"
-      stroke="#fd6e0e"
+      stroke="#000000"
       stroke-linecap="round"
       stroke-width="1.5"
       viewBox="0 0 24 24"

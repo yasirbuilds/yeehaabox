@@ -1,6 +1,6 @@
 export const ALL_COLLECTIONS_QUERY = `#graphql
   query GetCollections {
-    collections(first: 4) {
+    collections(first: 12) {
       edges {
         node {
           id
@@ -199,6 +199,296 @@ export const HEADER_COLLECTIONS_QUERY = `#graphql
           id
           title
           handle
+        }
+      }
+    }
+  }
+`;
+
+export const SPECIFIC_COLLECTIONS_PRODUCTS_QUERY = `#graphql
+  query GetSpecificCollectionsProducts(
+    $country: CountryCode
+    $language: LanguageCode
+  ) @inContext(country: $country, language: $language) {
+    boxingGloves: collection(handle: "boxing-gloves") {
+      id
+      title
+      handle
+      products(first: 6, sortKey: BEST_SELLING) {
+        edges {
+          node {
+            id
+            title
+            handle
+            priceRange {
+              minVariantPrice {
+                amount
+                currencyCode
+              }
+            }
+            images(first: 2) {
+              edges {
+                node {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+            options {
+              id
+              name
+              values
+            }
+            variants(first: 10) {
+              edges {
+                node {
+                  id
+                  availableForSale
+                  selectedOptions {
+                    name
+                    value
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    balls: collection(handle: "balls") {
+      id
+      title
+      handle
+      products(first: 6, sortKey: BEST_SELLING) {
+        edges {
+          node {
+            id
+            title
+            handle
+            priceRange {
+              minVariantPrice {
+                amount
+                currencyCode
+              }
+            }
+            images(first: 2) {
+              edges {
+                node {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+            options {
+              id
+              name
+              values
+            }
+            variants(first: 10) {
+              edges {
+                node {
+                  id
+                  availableForSale
+                  selectedOptions {
+                    name
+                    value
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    racks: collection(handle: "racks") {
+      id
+      title
+      handle
+      products(first: 6, sortKey: BEST_SELLING) {
+        edges {
+          node {
+            id
+            title
+            handle
+            priceRange {
+              minVariantPrice {
+                amount
+                currencyCode
+              }
+            }
+            images(first: 2) {
+              edges {
+                node {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+            options {
+              id
+              name
+              values
+            }
+            variants(first: 10) {
+              edges {
+                node {
+                  id
+                  availableForSale
+                  selectedOptions {
+                    name
+                    value
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    riser: collection(handle: "riser") {
+      id
+      title
+      handle
+      products(first: 6, sortKey: BEST_SELLING) {
+        edges {
+          node {
+            id
+            title
+            handle
+            priceRange {
+              minVariantPrice {
+                amount
+                currencyCode
+              }
+            }
+            images(first: 2) {
+              edges {
+                node {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+            options {
+              id
+              name
+              values
+            }
+            variants(first: 10) {
+              edges {
+                node {
+                  id
+                  availableForSale
+                  selectedOptions {
+                    name
+                    value
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    keychain: collection(handle: "keychain") {
+      id
+      title
+      handle
+      products(first: 6, sortKey: BEST_SELLING) {
+        edges {
+          node {
+            id
+            title
+            handle
+            priceRange {
+              minVariantPrice {
+                amount
+                currencyCode
+              }
+            }
+            images(first: 2) {
+              edges {
+                node {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+            options {
+              id
+              name
+              values
+            }
+            variants(first: 10) {
+              edges {
+                node {
+                  id
+                  availableForSale
+                  selectedOptions {
+                    name
+                    value
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    airPad: collection(handle: "air-pad") {
+      id
+      title
+      handle
+      products(first: 6, sortKey: BEST_SELLING) {
+        edges {
+          node {
+            id
+            title
+            handle
+            priceRange {
+              minVariantPrice {
+                amount
+                currencyCode
+              }
+            }
+            images(first: 2) {
+              edges {
+                node {
+                  url
+                  altText
+                  width
+                  height
+                }
+              }
+            }
+            options {
+              id
+              name
+              values
+            }
+            variants(first: 10) {
+              edges {
+                node {
+                  id
+                  availableForSale
+                  selectedOptions {
+                    name
+                    value
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }

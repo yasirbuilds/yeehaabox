@@ -208,7 +208,7 @@ export default function Collection() {
             </Accordion>
           </div>
           <button
-            className="mb-4 w-full py-2.5 mt-5 font-semibold text-[#FD6E0E] border border-[#FD6E0E] xl:hidden"
+            className="mb-4 w-full py-2.5 mt-5 font-semibold text-[#F5A759] border border-[#F5A759] xl:hidden"
             onClick={toggleSidebar}
           >
             Search Filter
@@ -329,7 +329,7 @@ function ProductItem({
           />
         )}
         {product.availableForSale === false && (
-          <div className="absolute top-2 right-2 bg-[#FD6E0E] flex justify-center items-center w-fit text-white text-sm px-3 py-1">
+          <div className="absolute top-2 right-2 bg-[#F5A759] flex justify-center items-center w-fit text-white text-sm px-3 py-1">
             Sold Out
           </div>
         )}

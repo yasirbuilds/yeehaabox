@@ -73,7 +73,7 @@ export function DiscountCode({visible, onClose}: {visible: boolean; onClose?: ()
             height={400}
           />
         </div>
-        <div className="md:w-1/2 w-full h-[50%] md:h-full md:p-8 p-4 flex flex-col justify-center bg-[#FD6E0E]">
+        <div className="md:w-1/2 w-full h-[50%] md:h-full md:p-8 p-4 flex flex-col justify-center bg-[#F5A759]">
           <button
             onClick={handleClose}
             className="absolute top-4 right-4 text-white"

@@ -85,7 +85,7 @@ export default function OrderStatus() {
         {total && (
           <div className="mb-6">
             <p className="text-sm text-gray-600 mb-1">Order Total</p>
-            <p className="font-semibold text-2xl text-[#FD6E0E]">
+            <p className="font-semibold text-2xl text-[#F5A759]">
               ${total.toFixed(2)} {currency}
             </p>
           </div>
@@ -94,13 +94,13 @@ export default function OrderStatus() {
         <div className="space-y-3">
           <a
             href="/account/orders"
-            className="block w-full bg-[#FD6E0E] text-white py-3 px-4 rounded-lg font-semibold hover:bg-[#E55A00] transition-colors"
+            className="block w-full bg-[#F5A759] text-white py-3 px-4 rounded-lg font-semibold hover:bg-[#E55A00] transition-colors"
           >
             View Order Details
           </a>
           <a
             href="/collections"
-            className="block w-full border border-[#FD6E0E] text-[#FD6E0E] py-3 px-4 rounded-lg font-semibold hover:bg-[#FD6E0E] hover:text-white transition-colors"
+            className="block w-full border border-[#F5A759] text-[#F5A759] py-3 px-4 rounded-lg font-semibold hover:bg-[#F5A759] hover:text-white transition-colors"
           >
             Continue Shopping
           </a>

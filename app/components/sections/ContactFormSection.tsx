@@ -99,7 +99,7 @@ const ContactFormSection = () => {
           <h3 className="md:text-3xl text-2xl uppercase">
             Have a Cool Project?
           </h3>
-          <h2 className="md:text-[44px] text-[40px] !-mt-1.5 uppercase text-[#FD6E0E] oswald-bold font-bold">
+          <h2 className="md:text-[44px] text-[40px] !-mt-1.5 uppercase text-[#F5A759] oswald-bold font-bold">
             Get in touch!
           </h2>
 
@@ -218,7 +218,7 @@ const ContactFormSection = () => {
           <button 
             onClick={handleSubmit}
             disabled={submitting}
-            className="flex items-center justify-center gap-2 mt-10 uppercase bg-[#FD6E0E] text-white md:py-3 py-2 text-sm md:text-base md:w-[180px] w-[160px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center justify-center gap-2 mt-10 uppercase bg-[#F5A759] text-white md:py-3 py-2 text-sm md:text-base md:w-[180px] w-[160px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Image
               src="/Images/Send.svg"

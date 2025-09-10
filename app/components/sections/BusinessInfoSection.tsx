@@ -16,7 +16,7 @@ const BusinessInfoSection = () => {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
             <div className="flex items-start space-x-4">
-              <div className="bg-[#FD6E0E] p-3 rounded-lg">
+              <div className="bg-[#F5A759] p-3 rounded-lg">
                 <Image
                   src="/Images/Support_.svg"
                   alt="Location"
@@ -37,7 +37,7 @@ const BusinessInfoSection = () => {
             </div>
 
             <div className="flex items-start space-x-4">
-              <div className="bg-[#FD6E0E] p-3 rounded-lg">
+              <div className="bg-[#F5A759] p-3 rounded-lg">
                 <Image
                   src="/Images/Phone.svg"
                   alt="Phone"
@@ -50,7 +50,7 @@ const BusinessInfoSection = () => {
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">Call Us</h3>
                 <a 
                   href="tel:+611300932344" 
-                  className="text-[#FD6E0E] font-semibold text-lg hover:underline"
+                  className="text-[#F5A759] font-semibold text-lg hover:underline"
                 >
                   +61 1300 932 344
                 </a>
@@ -59,7 +59,7 @@ const BusinessInfoSection = () => {
             </div>
 
             <div className="flex items-start space-x-4">
-              <div className="bg-[#FD6E0E] p-3 rounded-lg">
+              <div className="bg-[#F5A759] p-3 rounded-lg">
                 <Image
                   src="/Images/Mail_Light.svg"
                   alt="Email"
@@ -72,7 +72,7 @@ const BusinessInfoSection = () => {
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">Email Us</h3>
                 <a 
                   href="mailto:hello@yeehaabox.com" 
-                  className="text-[#FD6E0E] font-semibold hover:underline"
+                  className="text-[#F5A759] font-semibold hover:underline"
                 >
                   hello@yeehaabox.com
                 </a>
@@ -81,7 +81,7 @@ const BusinessInfoSection = () => {
             </div>
 
             <div className="flex items-start space-x-4">
-              <div className="bg-[#FD6E0E] p-3 rounded-lg">
+              <div className="bg-[#F5A759] p-3 rounded-lg">
                 <Image
                   src="/Images/Info.svg"
                   alt="Business Info"
@@ -123,7 +123,7 @@ const BusinessInfoSection = () => {
           </div>
         </div>
 
-        <div className="mt-12 p-8 bg-[#FD6E0E] rounded-lg text-white text-center">
+        <div className="mt-12 p-8 bg-[#F5A759] rounded-lg text-white text-center">
           <h3 className="text-2xl font-bold mb-4">Why Choose Yeehaa Box?</h3>
           <div className="grid md:grid-cols-3 gap-6">
             <div>
