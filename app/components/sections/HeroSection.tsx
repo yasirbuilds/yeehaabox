@@ -30,12 +30,13 @@ const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <div
-      className="hero-section bg-cover bg-center bg-no-repeat md:h-[50vh] h-[350px] relative flex justify-center items-center md:items-end md:pb-20 -z-10 px-4"
+      className="hero-section bg-cover bg-center bg-no-repeat md:h-[80vh] h-[350px] relative flex justify-center items-center md:items-end md:pb-20 -z-10 px-4 mx-4 md:mx-12 rounded-2xl mt-4"
       style={{
         backgroundImage: `url('${backgroundImage}')`,
       }}
     >
-      <h1 className="text-white md:text-7xl text-4xl uppercase text-center">{heading}</h1>
+      <div className='absolute inset-0 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/60 z-0'></div>
+      <h1 className="text-white md:text-7xl text-4xl text-center z-10">{heading}</h1>
     </div>
   );
 };

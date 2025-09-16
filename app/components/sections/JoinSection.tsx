@@ -10,13 +10,13 @@ const JoinSection = () => {
             Join Formora’s newsletter and get early access to new arrivals,
             styling tips, and special offers.
           </p>
-          <div className="flex items-center justify-between bg-white rounded-full w-6/12 mt-2">
+          <div className="flex items-center justify-between bg-white rounded-full w-[420px] mt-2">
             <input
               type="email"
               placeholder="Type your email address"
               className="md:w-8/12 p-3 rounded-l-full text-black outline-none"
             />
-            <button className="bg-[#F5A759] py-2 px-4 cursor-pointer rounded-full font-semibold text-black/80 mr-2">
+            <button className="bg-[#F5A759] py-2 px-4 cursor-pointer rounded-full font-semibold text-black/80 mr-1">
               Join Now
             </button>
           </div>

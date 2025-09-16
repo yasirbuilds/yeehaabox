@@ -1,5 +1,4 @@
 import HeroSection from '~/components/sections/HeroSection';
-import AboutSection from '~/components/sections/AboutSection';
 import SideBySideSection from '~/components/sections/SideBySideSection';
 import RecentBlogSection from '~/components/sections/RecentBlogSection';
 import TestimonialsSection from '~/components/sections/TestimonialSection';
@@ -8,10 +7,10 @@ import {LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {MetaFunction, useLoaderData} from '@remix-run/react';
 import {seoData} from '~/lib/seoData';
 import TrainingTipSection from '~/components/sections/TrainingTipSection';
-import WhyMorganSection from '~/components/sections/WhyMorganSection';
-import AustralianOwnershipSectionV3 from '~/components/sections/AustralianOwnershipSectionV3';
 import FounderStorySectionV3 from '~/components/sections/FounderStorySectionV3';
 import WhyChooseSection from '~/components/sections/WhyChooseSection';
+import FurnisySection from '~/components/sections/FurnisySection';
+import DiscoverSection from '~/components/sections/DiscoverSection';
 
 export const meta: MetaFunction = () => {
   return [
@@ -55,19 +54,13 @@ export default function About() {
   const data = useLoaderData<typeof loader>();
   return (
     <div>
-      <AustralianOwnershipSectionV3 />
-      <HeroSection heading="" backgroundImage="/Images/Col_Ban.png" />
+      <HeroSection heading="About Us" backgroundImage="/image/Abt_Img.jpg" />
       <FounderStorySectionV3 />
-      <AboutSection
-        leftImage="/Images/About_Image_02.webp"
-        rightImage="/Images/Ab_1.jpg"
-        showButton={false}
-        showInformation={false}
-      />
+      <FurnisySection />
       <SideBySideSection />
       <TrainingTipSection />
+      <DiscoverSection />
       <WhyChooseSection />
-      <WhyMorganSection />
       <RecentBlogSection data={data?.blogs} />
       <TestimonialsSection />
     </div>

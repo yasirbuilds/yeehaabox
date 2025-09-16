@@ -68,8 +68,9 @@ export function Header({
             <div key={index} className="uppercase relative group">
               {menu.name === 'Products' ? (
                 <>
-                  <Link to={menu.url} className="block py-2">
+                  <Link to={menu.url} className="block py-2 relative">
                     <p className={isHomePage ? "text-black" : "text-black"}>{menu.name}</p>
+                    <span className="absolute bottom-1 left-0 w-full h-0.5 bg-[#F5A759] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-700 ease-in-out origin-left"></span>
                   </Link>
                   {/* Dropdown Menu */}
                   <div className="absolute top-full left-0 mt-0 w-[900px] bg-white rounded-md shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-in-out transform translate-y-2 group-hover:translate-y-0 z-50">
@@ -87,8 +88,9 @@ export function Header({
                   </div>
                 </>
               ) : (
-                <Link to={menu.url} className="block py-2">
+                <Link to={menu.url} className="block py-2 relative">
                   <p className={isHomePage ? "text-black" : "text-black"}>{menu.name}</p>
+                  <span className="absolute bottom-1 left-0 w-full h-0.5 bg-[#F5A759] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-700 ease-in-out origin-left"></span>
                 </Link>
               )}
             </div>

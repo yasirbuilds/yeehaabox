@@ -25,6 +25,8 @@ import CollectionSection from '~/components/sections/CollectionSection';
 import JoinSection from '~/components/sections/JoinSection';
 import ContactSection from '~/components/sections/ContactSection';
 import CollectionProductSection from '~/components/sections/CollectionProductSection';
+import InspiredSection from '~/components/sections/InspiredSection';
+import VideoSection from '~/components/sections/VideoSection';
 
 export const meta: MetaFunction = () => {
   return [
@@ -39,7 +41,8 @@ export const meta: MetaFunction = () => {
     },
     {
       name: 'keywords',
-      content: 'boxing gloves australia, gym equipment sydney, australian boxing store, fitness equipment australia, boxing gear melbourne, professional training equipment, yeehaa box, morgan boxing, australian owned fitness',
+      content:
+        'boxing gloves australia, gym equipment sydney, australian boxing store, fitness equipment australia, boxing gear melbourne, professional training equipment, yeehaa box, morgan boxing, australian owned fitness',
     },
     {
       rel: 'canonical',
@@ -70,7 +73,7 @@ export async function loader(args: LoaderFunctionArgs) {
   // Await the critical data required to render initial state of the page
   const criticalData = await loadCriticalData(args);
 
-  return { ...criticalData};
+  return {...criticalData};
 }
 
 /**
@@ -113,6 +116,8 @@ export default function Homepage() {
       {/* <BrandSection /> */}
       <FeaturedCategoriesSection data={data?.allCollections} />
       <CollectionProductSection data={data?.collectionsWithProducts} />
+      <VideoSection />
+      <InspiredSection />
       <JoinSection />
       <ContactSection />
       <CollectionSection />
@@ -151,4 +156,3 @@ const FEATURED_COLLECTION_QUERY = `#graphql
     }
   }
 ` as const;
-

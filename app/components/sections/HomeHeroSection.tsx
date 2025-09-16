@@ -74,7 +74,7 @@ const HomeHeroSection = () => {
               }}
             >
               {/* Overlay content */}
-              <div className="flex flex-col justify-center h-full md:pl-16 pl-4 pt-24 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/100">
+              <div className="flex flex-col justify-center h-full md:pl-16 pl-4 pt-24 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/80">
                 <h1 className="md:!text-7xl !text-5xl text-white !mb-5">
                   {slide.title} <br />
                   <span className="!w-5/12 md:w-full">{slide.subtitle}</span>

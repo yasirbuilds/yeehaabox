@@ -4,7 +4,7 @@ const SideBySideSection = () => {
   return (
     <section className="py-12 px-4 md:px-16">
       <div className="flex flex-col items-center gap-7">
-        <h2 className="md:text-[42px] text-4xl uppercase text-center text-[#171414] md:w-5/12 mx-auto">
+        <h2 className="md:text-[42px] text-4xl uppercase text-center text-[#171414] md:w-6/12 mx-auto">
           Whether you're looking to play, train, or simply stay fit, we have
           something for everyone.
         </h2>
