@@ -511,14 +511,17 @@ export const COLLECTIONS_BY_CATEGORY_QUERY = `#graphql
       last: $last
       before: $startCursor
       after: $endCursor
-      query: "metafield:\\"custom.Category:Fitness\\""
     ) {
       nodes {
         id
         title
         handle
         image {
+          id
           url
+          altText
+          width
+          height
         }
         categoryMetafield: metafield(namespace: "custom", key: "Category") {
           value

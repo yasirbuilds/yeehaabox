@@ -66,7 +66,7 @@ export function Header({
         <div className="lg:flex items-center gap-3 xl:gap-10 hidden overflow-visible relative">
           {HEADER.Menus.map((menu, index) => (
             <div key={index} className="relative group">
-              {menu.name === 'Collections' ? (
+              {menu.name === 'Categories' ? (
                 <>
                   <Link to={menu.url} className="block py-2 relative">
                     <p className={isHomePage ? "text-black" : "text-black"}>{menu.name}</p>
@@ -151,7 +151,7 @@ export function Header({
           </div>
           <div className="flex flex-col space-y-4">
             {HEADER.Menus.map((menu, index) => {
-              if (menu.name === 'Collections') {
+              if (menu.name === 'Categories') {
                 return (
                   <div key={index}>
                     <button
