@@ -2,6 +2,7 @@ import React, {useCallback, useEffect} from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import {Image} from '@shopify/hydrogen';
 import {TESTIMONIAL_SECTION} from 'utils/data/testimonialsSection';
+import {motion} from 'framer-motion';
 
 const TestimonialsSection = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -45,18 +46,35 @@ const TestimonialsSection = () => {
   }, [emblaApi, onSelect]);
 
   return (
-    <section className="md:pb-20 pb-12 px-4 md:px-16">
+    <motion.section 
+      className="md:pb-20 pb-12 px-4 md:px-16"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.8 }}
+    >
       <div className="flex items-center justify-between md:mr-10">
-        <div>
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
           <h2 className="md:text-[42px] text-4xl md:text-center !mb-1">
            What Our Customers Say
           </h2>
           <p className="text-[#133240] md:text-xl">
             Don't take our word for it. Trust our customers
           </p>
-        </div>
-        <div className="md:flex gap-2 hidden">
-          <button
+        </motion.div>
+        <motion.div 
+          className="md:flex gap-2 hidden"
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
+          <motion.button
             onClick={scrollPrev}
             disabled={!prevBtnEnabled}
             className={`py-1 px-2 rounded flex items-center justify-between transition-colors w-[100px] ${
@@ -64,6 +82,9 @@ const TestimonialsSection = () => {
                 ? 'border border-black text-black cursor-pointer'
                 : 'border border-gray-300 text-gray-400 cursor-not-allowed'
             }`}
+            whileHover={prevBtnEnabled ? { scale: 1.05 } : {}}
+            whileTap={prevBtnEnabled ? { scale: 0.95 } : {}}
+            transition={{ duration: 0.2 }}
           >
             <svg
               width="16"
@@ -80,8 +101,8 @@ const TestimonialsSection = () => {
               />
             </svg>
             Previous
-          </button>
-          <button
+          </motion.button>
+          <motion.button
             onClick={scrollNext}
             disabled={!nextBtnEnabled}
             className={`py-1 px-2 rounded flex items-center justify-between transition-colors w-[80px] ${
@@ -89,6 +110,9 @@ const TestimonialsSection = () => {
                 ? 'border border-black text-black cursor-pointer'
                 : 'border border-gray-300 text-gray-400 cursor-not-allowed'
             }`}
+            whileHover={nextBtnEnabled ? { scale: 1.05 } : {}}
+            whileTap={nextBtnEnabled ? { scale: 0.95 } : {}}
+            transition={{ duration: 0.2 }}
           >
             Next
             <svg
@@ -105,54 +129,102 @@ const TestimonialsSection = () => {
                 d="M9 5l7 7-7 7"
               />
             </svg>
-          </button>
-        </div>
+          </motion.button>
+        </motion.div>
       </div>
 
       {/* Carousel */}
-      <div className="embla overflow-hidden mt-7" ref={emblaRef}>
+      <motion.div 
+        className="embla overflow-hidden mt-7" 
+        ref={emblaRef}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: 0.4 }}
+      >
         <div className="embla__container flex gap-3">
           {TESTIMONIAL_SECTION.map((item, index) => (
-            <div
+            <motion.div
               key={index}
               className="embla__slide flex-shrink-0 flex-grow-0 basis-full md:basis-[28.5%] py-2 px-2"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ 
+                duration: 0.5, 
+                delay: 0.5 + (index * 0.1),
+                ease: "easeOut"
+              }}
             >
-              <div className="flex flex-col shadow-all md:p-7 p-4 rounded-2xl h-full">
+              <motion.div 
+                className="flex flex-col shadow-all md:p-7 p-4 rounded-2xl h-full"
+                whileHover={{ y: -5, scale: 1.02 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              >
                 <div className="flex justify-between md:items-center">
-                  <Image
-                    src={item.avatar}
-                    alt="Avatar"
-                    width={60}
-                    height={60}
-                    className="md:h-[60px] h-[80px] md:w-[60px] w-[80px]"
-                  />
+                  <motion.div
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Image
+                      src={item.avatar}
+                      alt="Avatar"
+                      width={60}
+                      height={60}
+                      className="md:h-[60px] h-[80px] md:w-[60px] w-[80px] rounded-full"
+                    />
+                  </motion.div>
                   <div className="flex items-center gap-1.5">
                     {item.starImage.map((img, starIndex) => (
-                      <Image
+                      <motion.div
                         key={starIndex}
-                        src={img}
-                        alt="Star"
-                        width={30}
-                        height={30}
-                        className="md:h-[24px] md:w-[24px] h-[30px] w-[30px]"
-                      />
+                        initial={{ scale: 0 }}
+                        whileInView={{ scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ 
+                          duration: 0.2, 
+                          delay: 0.6 + (starIndex * 0.05),
+                          type: "spring",
+                          stiffness: 200
+                        }}
+                      >
+                        <Image
+                          src={img}
+                          alt="Star"
+                          width={30}
+                          height={30}
+                          className="md:h-[24px] md:w-[24px] h-[30px] w-[30px]"
+                        />
+                      </motion.div>
                     ))}
                   </div>
                 </div>
-                <div className="flex items-center gap-5 mb-2 mt-3">
+                <motion.div 
+                  className="flex items-center gap-5 mb-2 mt-3"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.7 + (index * 0.1) }}
+                >
                   <h4 className="text-lg font-semibold text-[#133240]">
                     {item.name}
                   </h4>
-                </div>
-                <p className="text-[#133240] font-medium flex-grow mb-4 text-sm md:text-base">
+                </motion.div>
+                <motion.p 
+                  className="text-[#133240] font-medium flex-grow mb-4 text-sm md:text-base"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.8 + (index * 0.1) }}
+                >
                   {item.review}
-                </p>
-              </div>
-            </div>
+                </motion.p>
+              </motion.div>
+            </motion.div>
           ))}
         </div>
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 };
 

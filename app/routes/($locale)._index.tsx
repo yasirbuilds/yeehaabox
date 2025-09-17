@@ -99,7 +99,7 @@ async function loadCriticalData({context}: LoaderFunctionArgs) {
 export default function Homepage() {
   const data = useLoaderData<typeof loader>();
   return (
-    <div className="home">
+    <div className="overflow-hidden">
       <HomeHeroSection />
       <FeaturedCategoriesSection data={data?.allCollections} />
       <CollectionProductSection data={data?.collectionsWithProducts} />

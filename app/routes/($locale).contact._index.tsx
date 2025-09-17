@@ -60,7 +60,7 @@ async function loadCriticalData({context}: LoaderFunctionArgs) {
 export default function Contact() {
   const data = useLoaderData<typeof loader>();
   return (
-    <div>
+    <div className="overflow-hidden">
       <HeroSection
         heading="Contact us"
         backgroundImage="/image/Contact_Hero.jpg"

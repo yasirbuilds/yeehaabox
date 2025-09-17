@@ -57,7 +57,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#0C0E12] text-white md:mx-12 mx-4 md:mb-6 mb-4 rounded-2xl">
+    <footer id="footer" className="bg-[#0C0E12] text-white md:mx-12 mx-4 md:mb-6 mb-4 rounded-2xl">
      
       <div className="flex flex-col md:flex-row justify-between md:px-12 px-4 py-4 md:py-12">
          <div className="flex flex-col md:flex-row gap-4">

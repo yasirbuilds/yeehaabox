@@ -753,3 +753,9 @@ input,
 .animate-slide-out-left {
   animation: slideOutLeft 0.3s ease-in;
 }
+
+/*  */
+
+html {
+  scroll-behavior: smooth;
+}

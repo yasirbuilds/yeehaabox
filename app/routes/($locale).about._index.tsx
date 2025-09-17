@@ -55,7 +55,7 @@ async function loadCriticalData({context}: LoaderFunctionArgs) {
 export default function About() {
   const data = useLoaderData<typeof loader>();
   return (
-    <div>
+    <div className="overflow-hidden">
       <HeroSection heading="About Us" backgroundImage="/image/Abt_Img.jpg" />
       <FounderStorySectionV3 />
       <FurnisySection />
