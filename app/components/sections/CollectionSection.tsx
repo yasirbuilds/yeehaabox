@@ -10,7 +10,7 @@ const CollectionSection = () => {
               <h4 className="md:text-xl mb-2">Comfort Meets Elegance</h4>
               <div className="flex justify-between items-center">
                 <h2 className="md:text-4xl">Home Furnishings</h2>
-                <Link to="/" className="inline-block w-fit">
+                <Link to="/categories/furniture" className="inline-block w-fit">
                   <button className="bg-[#F5A759] py-2 px-4 cursor-pointer rounded-full font-semibold text-black/80">
                     See Collection
                   </button>
@@ -27,7 +27,7 @@ const CollectionSection = () => {
               <h4 className="md:text-xl mb-2">Gear Up for Greatness</h4>
               <div className="flex justify-between items-center">
                 <h2 className="md:text-4xl">Fitness Equipment</h2>
-                <Link to="/" className="inline-block w-fit">
+                <Link to="/categories/fitness" className="inline-block w-fit">
                   <button className="bg-[#F5A759] py-2 px-4 cursor-pointer rounded-full font-semibold text-black/80">
                     See Collection
                   </button>
@@ -41,7 +41,7 @@ const CollectionSection = () => {
               <h4 className="md:text-xl mb-2">Pamper Your Pets</h4>
               <div className="flex justify-between items-center">
                 <h2 className="md:text-4xl">Pet Supplies</h2>
-                <Link to="/" className="inline-block w-fit">
+                <Link to="/categories/pets" className="inline-block w-fit">
                   <button className="bg-[#F5A759] py-2 px-4 cursor-pointer rounded-full font-semibold text-black/80">
                     See Collection
                   </button>

@@ -22,7 +22,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
           className="w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 flex justify-center items-center md:items-end md:pb-20">
-          <h1 className="text-white md:text-7xl text-5xl uppercase">{heading}</h1>
+          <h1 className="text-white md:text-7xl text-5xl">{heading}</h1>
         </div>
       </div>
     );
@@ -35,7 +35,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
         backgroundImage: `url('${backgroundImage}')`,
       }}
     >
-      <div className='absolute inset-0 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/60 z-0'></div>
+      <div className='absolute inset-0 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/60 z-0 rounded-2xl'></div>
       <h1 className="text-white md:text-7xl text-4xl text-center z-10">{heading}</h1>
     </div>
   );

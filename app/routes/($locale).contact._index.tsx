@@ -63,12 +63,10 @@ export default function Contact() {
     <div>
       <HeroSection
         heading="Contact us"
-        backgroundImage="/Images/Contact_Hero_.jpg"
+        backgroundImage="/image/Contact_Hero.jpg"
       />
       <ContactFormSection />
       <BusinessInfoSection />
-      <TrainingTipSection />
-      <WhyMorganSection />
       <div className="mb-12">
         <RecentBlogSection data={data?.blogs} />
       </div>

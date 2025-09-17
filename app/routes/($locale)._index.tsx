@@ -108,8 +108,8 @@ export default function Homepage() {
       <JoinSection />
       <ContactSection />
       <CollectionSection />
-      {/* <RecentBlogSection data={data?.blogs} />
-      <TestimonialsSection /> */}
+      <RecentBlogSection data={data?.blogs} />
+      <TestimonialsSection />
     </div>
   );
 }

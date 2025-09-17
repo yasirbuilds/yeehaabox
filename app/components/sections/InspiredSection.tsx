@@ -21,7 +21,7 @@ const InspiredSection = () => {
               </ul>
             ))}
           </div>
-          <Link to="">
+          <Link to="/collections">
             <button className="bg-[#F5A759] py-3 px-8 cursor-pointer rounded-full font-semibold text-black/80 hover:bg-[#E6965A] transition-colors">
              Start Shopping Today
             </button>

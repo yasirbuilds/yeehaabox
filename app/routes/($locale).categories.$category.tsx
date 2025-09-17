@@ -107,10 +107,24 @@ export default function CategoryCollections() {
     }
   };
 
+  // Get heading based on category
+  const getCategoryHeading = (cat: string) => {
+    switch (cat) {
+      case 'furniture':
+        return 'Furniture That Feels Like Home.';
+      case 'fitness':
+        return 'Strength Starts Here';
+      case 'pets':
+        return 'Because Pets Deserve the Best';
+      default:
+        return `${categoryTitle} Categories`;
+    }
+  };
+
   return (
     <>
       <HeroSection
-        heading={`${categoryTitle} Categories`}
+        heading={getCategoryHeading(category)}
         backgroundImage={getHeroImage(category)}
       />
       <div className="py-12 px-4 md:px-16">

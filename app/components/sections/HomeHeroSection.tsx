@@ -10,18 +10,32 @@ const slides = [
     title: 'Australia’s One-Stop Hub for',
     subtitle: 'Furniture, Fitness & Pet Essentials',
     desc: 'Discover everything you need to create a home you love, a lifestyle you enjoy, and a bond your pets deserve—all in one place.',
+    buttonText: 'Shop All Collections',
+    link: '/collections',
   },
   {
     img: '/image/Home_Hero_2.jpg',
     title: 'Comfort Meets Elegance',
     subtitle: 'For Every Room in Your Home',
     desc: 'From cozy sofas to statement rugs, explore our collection designed to bring warmth and sophistication into your living spaces.',
+    buttonText: 'Explore Furniture',
+    link: '/categories/furniture',
   },
   {
     img: '/image/Home_Hero_3.jpg',
     title: 'Exclusive Savings',
     subtitle: 'Up to 15% Off Furniture',
     desc: 'From stylish furniture to fitness must-haves and pet care essentials—YeehaaBox brings the best of all worlds together, curated for Australian homes and lifestyles.',
+    buttonText: 'Shop Fitness',
+    link: '/categories/fitness',
+  },
+  {
+    img: '/image/Home_Hero_3.jpg',
+    title: 'Exclusive Savings',
+    subtitle: 'Up to 15% Off Furniture',
+    desc: 'From stylish furniture to fitness must-haves and pet care essentials—YeehaaBox brings the best of all worlds together, curated for Australian homes and lifestyles.',
+    buttonText: 'Browse Pet Supplies',
+    link: '/categories/pets',
   },
 ];
 
@@ -82,9 +96,9 @@ const HomeHeroSection = () => {
                 <p className="md:text-2xl text-xl text-white !mb-7 md:w-6/12">
                   {slide.desc}
                 </p>
-                <Link to="/collections" className="inline-block w-fit">
+                <Link to={slide.link} className="inline-block w-fit">
                   <button className="bg-[#F5A759] py-2 px-4 cursor-pointer rounded-full font-semibold text-black/80">
-                    Shop All Collections
+                    {slide.buttonText}
                   </button>
                 </Link>
               </div>

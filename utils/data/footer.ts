@@ -49,6 +49,10 @@ export const FOOTER = {
   ],
   productCol: [
     {
+      title: 'All Categories',
+      url: '/categories',
+    },
+    {
       title: 'Fitness',
       url: '/categories/fitness',
     },
@@ -59,10 +63,6 @@ export const FOOTER = {
     {
       title: 'Pets',
       url: '/categories/pets',
-    },
-    {
-      title: 'Boxing Gloves',
-      url: '/collections/boxing-gloves',
     },
   ],
 };

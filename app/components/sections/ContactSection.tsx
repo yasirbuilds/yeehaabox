@@ -1,6 +1,5 @@
 import {Link} from '@remix-run/react';
-import {Image} from '@shopify/hydrogen';
-import {Key, Mail, MessageCircle, User} from 'lucide-react';
+import { Mail, MessageCircle, User} from 'lucide-react';
 
 const ContactSection = () => {
   return (
