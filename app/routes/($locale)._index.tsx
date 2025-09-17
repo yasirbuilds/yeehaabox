@@ -109,7 +109,9 @@ export default function Homepage() {
       <ContactSection />
       <CollectionSection />
       <RecentBlogSection data={data?.blogs} />
+      <div className='mt-12 md:mt-0'>
       <TestimonialsSection />
+      </div>
     </div>
   );
 }

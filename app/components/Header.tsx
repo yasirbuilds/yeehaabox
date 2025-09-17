@@ -33,6 +33,7 @@ export function Header({
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [collections, setCollections] = useState<any[]>([]);
   const [isMobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
+  const [isMobileProductsOpen, setMobileProductsOpen] = useState(false);
   const location = useLocation();
   const isProductPage = location.pathname.includes('/products/');
   const isHomePage = location.pathname === '/';
@@ -122,53 +123,66 @@ export function Header({
           ))}
         </div>
 
-      {/* Header Search & CTAs */}
+      {/* Header Search & CTAs - Fixed mobile alignment */}
       <div className="flex items-center gap-2 lg:gap-4 flex-shrink-0">
         {/* Desktop Search - only show on lg+ screens */}
         <div className="hidden lg:block w-64 xl:w-80 flex-shrink-0">
           <HeaderSearch />
         </div>
-        <HeaderCtas cart={cart} />
-        <button onClick={toggleSidebar} className="lg:hidden flex-shrink-0">
-          <h3 className="text-black text-xl">☰</h3>
+        <div className="flex items-center">
+          <HeaderCtas cart={cart} />
+        </div>
+        <button 
+          onClick={toggleSidebar} 
+          className="lg:hidden flex-shrink-0 flex items-center justify-center w-8 h-8"
+        >
+          <h3 className="text-black text-xl leading-none">☰</h3>
         </button>
       </div>
 
-      {/* Mobile Sidebar (from right) */}
+      {/* Enhanced Mobile Sidebar */}
       <div
-        className={`fixed inset-y-0 right-0 w-64 bg-white z-50 transform transition-transform duration-300 ease-in-out overflow-y-auto ${
+        className={`fixed inset-y-0 right-0 w-80 bg-gradient-to-b from-white to-gray-50 z-50 transform transition-all duration-500 ease-in-out overflow-y-auto shadow-2xl ${
           isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        <div className="p-5">
-          <div className="flex justify-between items-center mb-6">
-            <div className="w-[80px]">
+        {/* Sidebar Header */}
+        <div className="bg-white border-b border-gray-100 p-6">
+          <div className="flex justify-between items-center">
+            <div className="w-20 transform transition-transform duration-300 hover:scale-105">
               <Logo />
             </div>
-            <button onClick={toggleSidebar} className="mb-5">
-              ✕
+            <button 
+              onClick={toggleSidebar} 
+              className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors duration-200"
+            >
+              <span className="text-gray-600 text-lg">✕</span>
             </button>
           </div>
-          <div className="flex flex-col space-y-4">
+        </div>
+
+        {/* Sidebar Content */}
+        <div className="p-6">
+          <nav className="space-y-2">
             {HEADER.Menus.map((menu, index) => {
               if (menu.name === 'Categories') {
                 return (
-                  <div key={index}>
+                  <div key={index} className="border-b border-gray-100 pb-2">
                     <button
                       onClick={() => setMobileCategoriesOpen(!isMobileCategoriesOpen)}
-                      className="flex items-center justify-between w-full text-left"
+                      className="flex items-center justify-between w-full text-left p-3 rounded-lg hover:bg-white transition-all duration-200 group"
                     >
-                      <p className='text-black'>{menu.name}</p>
-                      <span className='text-black'>{isMobileCategoriesOpen ? '▲' : '▼'}</span>
+                      <span className='text-gray-800 font-medium group-hover:text-[#F5A759] transition-colors duration-200'>{menu.name}</span>
+                      <span className={`text-gray-600 transition-transform duration-300 ${isMobileCategoriesOpen ? 'rotate-180' : ''}`}>
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </span>
                     </button>
-                    {isMobileCategoriesOpen && (
-                      <div className="pl-4 flex flex-col space-y-3 mt-4">
-                        <Link
-                          to="/collections"
-                          onClick={toggleSidebar}
-                        >
-                          <p className='text-black'>All Collections</p>
-                        </Link>
+                    <div className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                      isMobileCategoriesOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                    }`}>
+                      <div className="pl-6 py-2 space-y-1">
                         {menu.categories?.map((categoryUrl, catIndex) => {
                           const handle = categoryUrl.split('/').pop();
                           const displayName = handle?.charAt(0).toUpperCase() + handle?.slice(1);
@@ -177,30 +191,75 @@ export function Header({
                               key={catIndex}
                               to={categoryUrl}
                               onClick={toggleSidebar}
+                              className="block p-2 text-gray-600 hover:text-[#F5A759] hover:bg-white rounded transition-all duration-200 capitalize transform hover:translate-x-1"
                             >
-                              <p className='text-black capitalize'>{displayName}</p>
+                              <span className="text-sm">→ {displayName}</span>
                             </Link>
                           );
                         })}
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               }
+              
+              if (menu.name === 'Products') {
+                return (
+                  <div key={index} className="border-b border-gray-100 pb-2">
+                    <button
+                      onClick={() => setMobileProductsOpen(!isMobileProductsOpen)}
+                      className="flex items-center justify-between w-full text-left p-3 rounded-lg hover:bg-white transition-all duration-200 group"
+                    >
+                      <span className='text-gray-800 font-medium group-hover:text-[#F5A759] transition-colors duration-200'>{menu.name}</span>
+                      <span className={`text-gray-600 transition-transform duration-300 ${isMobileProductsOpen ? 'rotate-180' : ''}`}>
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </span>
+                    </button>
+                    <div className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                      isMobileProductsOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                    }`}>
+                      <div className="pl-6 py-2 space-y-1 max-h-80 overflow-y-auto">
+                        {collections.map(({node}, index) => (
+                          <Link
+                            key={node.id}
+                            to={`/collections/${node.handle}`}
+                            onClick={toggleSidebar}
+                            className="block p-2 text-gray-600 hover:text-[#F5A759] hover:bg-white rounded transition-all duration-200 transform hover:translate-x-1"
+                          >
+                            <span className="text-sm">→ {node.title}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+              
               return (
-                <Link key={index} to={menu.url} onClick={toggleSidebar}>
-                  <p className='text-black'>{menu.name}</p>
+                <Link 
+                  key={index} 
+                  to={menu.url} 
+                  onClick={toggleSidebar}
+                  className="block p-3 text-gray-800 font-medium hover:text-[#F5A759] hover:bg-white rounded-lg transition-all duration-200 transform hover:translate-x-1 border-b border-gray-100"
+                >
+                  {menu.name}
                 </Link>
               );
             })}
-          </div>
+          </nav>
+
+         
         </div>
       </div>
 
-      {/* Overlay */}
+      {/* Enhanced Overlay */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/80 bg-opacity-50 z-40"
+          className={`fixed inset-0 bg-black transition-opacity duration-500 ease-in-out z-40 ${
+            isSidebarOpen ? 'bg-opacity-60' : 'bg-opacity-0'
+          }`}
           onClick={toggleSidebar}
           onKeyDown={(e) => e.key === 'Escape' && toggleSidebar()}
           role="button"
@@ -271,35 +330,20 @@ function HeaderCtas({
   cart,
 }: Pick<HeaderProps, 'cart'>) {
   return (
-    <nav className="header-ctas flex items-center gap-4" role="navigation">
-      {/* <HeaderMenuMobileToggle /> */}
+    <nav className="header-ctas flex items-center gap-3" role="navigation">
       <CartToggle cart={cart} />
-      {/* Mobile Search Toggle - hide search toggle on desktop since we have HeaderSearch */}
-      <div className="lg:hidden">
+      {/* Mobile Search Toggle - centered properly */}
+      <div className="lg:hidden flex items-center justify-center">
         <SearchToggle />
       </div>
-      {/* <NavLink
-        prefetch="intent"
-        to="/account"
-        style={activeLinkStyle}
-        className="underline hidden md:block"
-      >
-        <Suspense fallback="Sign in">
-          <Await resolve={isLoggedIn} errorElement="Login">
-            {(isLoggedIn) => (isLoggedIn ? 'Account' : 'Login')}
-          </Await>
-        </Suspense>
-      </NavLink> */}
     </nav>
   );
 }
 
-
 function SearchToggle() {
   const {open} = useAside();
   return (
-    <button className="reset cursor-pointer" onClick={() => open('search')}>
-      {/* <Image src="/Images/Search.svg" alt="Cart Icon" width={20} height={20} /> */}
+    <button className="reset cursor-pointer flex items-center justify-center w-8 h-8" onClick={() => open('search')}>
       <IconSearch />
     </button>
   );
@@ -312,7 +356,7 @@ function CartBadge({count}: {count: number | null}) {
   return (
     <a
       href="/cart"
-      className="relative md:mr-3"
+      className="relative flex items-center justify-center w-8 h-8"
       onClick={(e) => {
         e.preventDefault();
         open('cart');
@@ -324,10 +368,8 @@ function CartBadge({count}: {count: number | null}) {
         } as CartViewPayload);
       }}
     >
-      {/* <Image src="/Images/Cart.svg" alt="Cart Icon" width={20} height={20} /> */}
       <IconBag />
-      {' '}
-      <div className="absolute -bottom-1 -right-[2px] text-[9px] bg-[#F5A759] text-black/80 rounded-full w-3 h-3 flex items-center justify-center">
+      <div className="absolute bottom-1 -right-[0px] text-[9px] bg-[#F5A759] text-black/80 rounded-full w-3 h-3 flex items-center justify-center">
         {count === null ? <span>&nbsp;</span> : count}
       </div>
     </a>
@@ -404,4 +446,3 @@ function activeLinkStyle({
     color: isPending ? 'grey' : 'black',
   };
 }
-  

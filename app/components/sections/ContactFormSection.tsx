@@ -95,9 +95,9 @@ const ContactFormSection = () => {
 
   return (
     <section className="py-12 mx-4 md:mx-12">
-      <div className="flex gap-12">
+      <div className="flex flex-col md:flex-row gap-12">
         <div className="md:w-[55%]">
-          <h2 className="md:text-6xl">
+          <h2 className="md:text-6xl text-3xl">
             Style Your Space with Exclusive Member Perks
           </h2>
           <p className="md:text-xl md:w-10/12 !py-5">

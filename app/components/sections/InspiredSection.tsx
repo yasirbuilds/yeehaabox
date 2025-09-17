@@ -4,7 +4,7 @@ import {INSPIRED_SECTION} from 'utils/data/inspiredSection';
 
 const InspiredSection = () => {
   return (
-    <section className="pt-12 px-4 md:px-16 flex flex-col md:flex-row-reverse justify-between items-center md:gap-16 gap-8">
+    <section className="pt-12 px-4 md:px-16 flex flex-col-reverse md:flex-row-reverse justify-between items-center md:gap-16 gap-8">
       <div className="md:w-1/2 w-full flex flex-col justify-between">
         <div>
           <h3 className="md:text-5xl text-3xl">{INSPIRED_SECTION.title}</h3>

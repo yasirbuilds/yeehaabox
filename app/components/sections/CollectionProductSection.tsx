@@ -1,6 +1,7 @@
-import {useState} from 'react';
+import {useState, useCallback, useEffect, useRef} from 'react';
 import {Link} from '@remix-run/react';
 import {Image} from '@shopify/hydrogen';
+import useEmblaCarousel from 'embla-carousel-react';
 
 interface Product {
   id: string;
@@ -83,6 +84,19 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
 
   const currentProducts = activeCollection?.collection?.products?.edges || [];
 
+  // Embla carousel hooks for mobile: buttons carousel and products carousel
+  const [emblaButtonsRef, emblaButtonsApi] = useEmblaCarousel({
+    containScroll: 'trimSnaps',
+    dragFree: true,
+    align: 'start',
+  });
+  const [emblaProductsRef, emblaProductsApi] = useEmblaCarousel({
+    containScroll: 'trimSnaps',
+    dragFree: false,
+    align: 'start',
+    slidesToScroll: 1,
+  });
+
   const getColorVariants = (product: Product) => {
     const colorOption = product.options?.find(
       (option) => option.name.toLowerCase() === 'color',
@@ -98,7 +112,7 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
     const colorVariants = getColorVariants(product);
 
     return (
-      <div className="group">
+      <div className="group embla__slide"> 
         <Link to={`/products/${product.handle}`}>
           <div
             className="relative overflow-hidden rounded-lg bg-gray-100 aspect-square mb-4"
@@ -141,7 +155,7 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
   };
 
   return (
-    <section className="py-12 mx-4 md:mx-12">
+    <section className="py-12 mx-4 md:mx-12 overflow-hidden">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
         <div className="flex flex-col gap-2 mb-6 md:mb-0">
           <h2 className="md:text-[42px] text-4xl">Our Bestsellers</h2>
@@ -149,26 +163,63 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
             Handpicked favorites loved by thousands of customers.
           </p>
         </div>
-        <div className="flex flex-wrap gap-4">
-          {collections.map((collection) => (
-            <button
-              key={collection.key}
-              onClick={() => setActiveCollection(collection)}
-              className={`py-2 px-6 rounded-full border transition-colors ${
-                activeCollection.key === collection.key
-                  ? 'bg-black text-white'
-                  : 'border-[#0C0E121F] hover:border-black'
-              }`}
-            >
-              {collection.label}
-            </button>
-          ))}
-        </div>
+          {/* Desktop buttons (unchanged) */}
+          <div className="hidden md:flex flex-wrap gap-4">
+            {collections.map((collection) => (
+              <button
+                key={collection.key}
+                onClick={() => setActiveCollection(collection)}
+                className={`py-2 px-6 rounded-full border transition-colors ${
+                  activeCollection.key === collection.key
+                    ? 'bg-black text-white'
+                    : 'border-[#0C0E121F] hover:border-black'
+                }`}
+              >
+                {collection.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Mobile: embla carousel for buttons */}
+          <div className="md:hidden w-full">
+            <div className="embla" ref={emblaButtonsRef}>
+              <div className="embla__container flex gap-3 px-2">
+                {collections.map((collection) => (
+                  <div className="embla__slide" key={collection.key}>
+                    <button
+                      onClick={() => setActiveCollection(collection)}
+                      className={`py-2 px-5 rounded-full border transition-colors whitespace-nowrap ${
+                        activeCollection.key === collection.key
+                          ? 'bg-black text-white'
+                          : 'border-[#0C0E121F] hover:border-black'
+                      }`}
+                    >
+                      {collection.label}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
       </div>
 
       {currentProducts.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          {/* Mobile: embla carousel for products */}
+          <div className="md:hidden mb-6">
+            <div className="embla" ref={emblaProductsRef}>
+              <div className="embla__container flex gap-6 px-4">
+                {currentProducts.map(({node: product}) => (
+                  <div className="embla__slide min-w-[70%]" key={product.id}>
+                    <ProductCard product={product} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop: unchanged grid */}
+          <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             {currentProducts.map(({node: product}) => (
               <ProductCard key={product.id} product={product} />
             ))}

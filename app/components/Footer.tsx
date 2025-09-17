@@ -1,5 +1,4 @@
 import {FOOTER} from 'utils/data/footer';
-import {Image} from '@shopify/hydrogen';
 import {Link} from '@remix-run/react';
 import {useState} from 'react';
 
@@ -62,11 +61,11 @@ export function Footer() {
      
       <div className="flex flex-col md:flex-row justify-between md:px-12 px-4 py-4 md:py-12">
          <div className="flex flex-col md:flex-row gap-4">
-           <div className="md:w-[300px] mt-7 md:mt-0 w-10/12 mx-auto">
+           <div className="md:w-[300px] mt-7 md:mt-0 w-12/12 mx-auto">
           <h3 className="font-semibold md:text-xl text-lg !mb-5">
             Newsletter
           </h3>
-          <div className=" w-10/12">
+          <div className="md:w-10/12">
             <div className="flex flex-1 mb-5">
               
               <input
@@ -85,7 +84,7 @@ export function Footer() {
             <button
               onClick={handleSubmit}
               disabled={submitting}
-              className="bg-[#F5A759] py-2 px-6 rounded-full font-semibold text-black/80 cursor-pointer disabled:opacity-50"
+              className="bg-[#F5A759] py-2 px-6 w-full rounded-full font-semibold text-black/80 cursor-pointer disabled:opacity-50"
             >
              
             Sign Up
@@ -101,11 +100,11 @@ export function Footer() {
             </div>
           )}
         </div>
-        <div className="md:w-[250px] flex flex-col items-center md:items-start">
+        <div className="md:w-[250px] flex flex-col mt-8 mb-4 md:mb-0 md:mt-0 items-start">
           <h3 className="font-semibold md:text-xl text-lg !mb-5">
             Product
           </h3>
-           <div className="grid grid-cols-2 gap-5">
+           <div className="grid grid-cols-2 md:gap-x-5 gap-y-5 gap-x-16">
             {FOOTER.productCol.map((item, index) => (
               <Link to={item.url} key={index} className='w-fit'>
                 <p className="text-[#FDFAF7]/80">{item.title}</p>
@@ -137,10 +136,10 @@ export function Footer() {
         </div>
          </div>
         {/*  */}
-        <div className="flex justify-between md:hidden w-8/12 mx-auto mt-7">
+        <div className="flex justify-between md:hidden mt-8">
          
           <div className="md:flex-1">
-            <h3 className="font-semibold text-lg uppercase !mb-6">Socials</h3>
+            <h3 className="font-semibold text-lg !mb-6">Socials</h3>
             <div className="flex flex-col gap-4">
               {FOOTER.socialCol.map((item, index) => (
                 <Link to={item.url} key={index} className='w-fit'>
@@ -150,7 +149,7 @@ export function Footer() {
             </div>
           </div>
            <div className="md:flex-1">
-            <h3 className="font-semibold text-lg uppercase !mb-6">Links</h3>
+            <h3 className="font-semibold text-lg !mb-6">Quick Links</h3>
             <div className="flex flex-col gap-4">
               {FOOTER.linksCol.map((item, index) => (
                 <Link to={item.url} key={index} className='w-fit'>

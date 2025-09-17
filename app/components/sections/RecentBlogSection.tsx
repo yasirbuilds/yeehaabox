@@ -67,15 +67,15 @@ const RecentBlogSection: React.FC<RecentBlogSectionProps> = ({data}) => {
 
   return (
     <section className="md:pb-12 md:pt-20 pt-10 px-4 md:px-16">
-      <div className="flex flex-col items-center gap-5">
+      <div className="flex flex-col md:items-center gap-5">
         <h2 className="text-[42px] text-center hidden md:block">
           Check Our Recent Articles
         </h2>
-        <h2 className="text-4xl text-center md:hidden">
+        <h2 className="text-4xl md:hidden">
           Check Our <br />
           Recent Articles
         </h2>
-        <p className="text-center text-[#7F7979] md:w-[40%] mx-auto">
+        <p className="md:text-center text-[#7F7979] md:w-[40%] md:mx-auto">
         Stay updated with the latest tips, training guides, and stories from the world of boxing and fitness. Read our newest blog posts to level up your game.
         </p>
       </div>
