@@ -1,5 +1,6 @@
 import {Link} from '@remix-run/react';
 import {Image} from '@shopify/hydrogen';
+import {motion} from 'framer-motion';
 import {ABOUT_SECTION} from 'utils/data/aboutSection';
 import {PRODUCT_INFORMATION_SECTION} from 'utils/data/productInformationSection';
 
@@ -17,27 +18,69 @@ const AboutSection = ({
   showInformation = true,
 }: AboutSectionProps) => {
   return (
-    <section className="py-12 px-4 md:px-16 flex flex-col md:flex-row items-center justify-between md:gap-16 gap-8">
-      <div className="md:w-1/2 w-full flex flex-col justify-between">
+    <motion.section 
+      className="py-12 px-4 md:px-16 flex flex-col md:flex-row items-center justify-between md:gap-16 gap-8"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.8 }}
+    >
+      <motion.div 
+        className="md:w-1/2 w-full flex flex-col justify-between"
+        initial={{ opacity: 0, x: -50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+      >
         <div>
-          <h3 className="md:text-[42px] text-4xl">
+          <motion.h3 
+            className="md:text-[42px] text-4xl"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
             {ABOUT_SECTION.title}
-          </h3>
+          </motion.h3>
           {/* <h2 className="md:text-[42px] text-4xl uppercase text-[#F5A759] oswald-bold font-bold">
             {ABOUT_SECTION.heading}
           </h2> */}
-          <p className="text-[#7F7979] !mt-6 !mb-6 text-sm md:text-base">
+          <motion.p 
+            className="text-[#7F7979] !mt-6 !mb-6 text-sm md:text-base"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
             {ABOUT_SECTION.description}
-          </p>
-          <p className="text-[#7F7979] !mb-6 text-sm md:text-base">
+          </motion.p>
+          <motion.p 
+            className="text-[#7F7979] !mb-6 text-sm md:text-base"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.7 }}
+          >
             {ABOUT_SECTION.descTwo}
-          </p>
-          <p className="text-[#7F7979] !mb-6 text-sm md:text-base">
+          </motion.p>
+          <motion.p 
+            className="text-[#7F7979] !mb-6 text-sm md:text-base"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+          >
             {ABOUT_SECTION.descThree}
-          </p>
-          <p className="text-[#7F7979] !mb-8 text-sm md:text-base">
+          </motion.p>
+          <motion.p 
+            className="text-[#7F7979] !mb-8 text-sm md:text-base"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.9 }}
+          >
             {ABOUT_SECTION.descFour}
-          </p>
+          </motion.p>
           {/* {showButton && (
             <Link to="/about">
               <button className="bg-[#F5A759] px-6 py-3 cursor-pointer rounded-full font-semibold text-black/80">
@@ -67,16 +110,30 @@ const AboutSection = ({
             </div>
           </div>
         )} */}
-      </div>
-      <div className="md:w-1/2 w-full md:h-auto flex flex-col justify-between relative">
+      </motion.div>
+      <motion.div 
+        className="md:w-1/2 w-full md:h-auto flex flex-col justify-between relative"
+        initial={{ opacity: 0, x: 50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, delay: 0.3 }}
+      >
         <div className="mb-4">
-          <Image
-            src={rightImage}
-            alt=""
-            width={500}
-            height={440}
-            className="h-full w-full object-cover !rounded-xl"
-          />
+          <motion.div
+            initial={{ scale: 0.9 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true }}
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+          >
+            <Image
+              src={rightImage}
+              alt=""
+              width={500}
+              height={440}
+              className="h-full w-full object-cover !rounded-xl"
+            />
+          </motion.div>
         </div>
 
         {/* {showInformation && (
@@ -98,8 +155,8 @@ const AboutSection = ({
             </div>
           </div>
         )} */}
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 };
 

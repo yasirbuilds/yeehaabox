@@ -3,6 +3,7 @@ import {Link} from '@remix-run/react';
 // @ts-ignore
 import EmblaCarousel from 'embla-carousel';
 import Fade from 'embla-carousel-fade';
+import {motion} from 'framer-motion';
 
 const slides = [
   {
@@ -72,7 +73,12 @@ const HomeHeroSection = () => {
   );
 
   return (
-    <section className="relative md:h-screen h-[60vh] overflow-hidden mx-4 md:mx-12 rounded-2xl mt-4">
+    <motion.section 
+      className="relative md:h-screen h-[60vh] overflow-hidden mx-4 md:mx-12 rounded-2xl mt-4"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+    >
       <div className="embla" ref={emblaRef}>
         <div className="embla__container flex">
           {/* Slider images */}
@@ -89,18 +95,73 @@ const HomeHeroSection = () => {
             >
               {/* Overlay content */}
               <div className="flex flex-col justify-center h-full md:pl-16 pl-4 pb-6 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/80">
-                <h1 className="md:!text-7xl !text-4xl text-white !mb-5">
-                  {slide.title} <br />
-                  <span className="!w-5/12 md:w-full">{slide.subtitle}</span>
-                </h1>
-                <p className="md:text-2xl text-lg text-white !mb-7 md:w-6/12">
-                  {slide.desc}
-                </p>
-                <Link to={slide.link} className="inline-block w-fit">
-                  <button className="bg-[#F5A759] py-2 px-4 cursor-pointer rounded-full font-semibold text-black/80">
-                    {slide.buttonText}
-                  </button>
-                </Link>
+                <motion.div
+                  initial={{ opacity: 0, y: 40 }}
+                  animate={{ 
+                    opacity: selectedIndex === idx ? 1 : 0, 
+                    y: selectedIndex === idx ? 0 : 40 
+                  }}
+                  transition={{ 
+                    duration: 0.8, 
+                    delay: selectedIndex === idx ? 0.3 : 0,
+                    ease: "easeOut"
+                  }}
+                >
+                  <motion.h1 
+                    className="md:!text-7xl !text-4xl text-white !mb-5"
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ 
+                      opacity: selectedIndex === idx ? 1 : 0, 
+                      y: selectedIndex === idx ? 0 : 30 
+                    }}
+                    transition={{ 
+                      duration: 0.6, 
+                      delay: selectedIndex === idx ? 0.4 : 0,
+                      ease: "easeOut"
+                    }}
+                  >
+                    {slide.title} <br />
+                    <span className="!w-5/12 md:w-full">{slide.subtitle}</span>
+                  </motion.h1>
+                  <motion.p 
+                    className="md:text-2xl text-lg text-white !mb-7 md:w-6/12"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ 
+                      opacity: selectedIndex === idx ? 1 : 0, 
+                      y: selectedIndex === idx ? 0 : 20 
+                    }}
+                    transition={{ 
+                      duration: 0.6, 
+                      delay: selectedIndex === idx ? 0.6 : 0,
+                      ease: "easeOut"
+                    }}
+                  >
+                    {slide.desc}
+                  </motion.p>
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ 
+                      opacity: selectedIndex === idx ? 1 : 0, 
+                      y: selectedIndex === idx ? 0 : 20 
+                    }}
+                    transition={{ 
+                      duration: 0.6, 
+                      delay: selectedIndex === idx ? 0.8 : 0,
+                      ease: "easeOut"
+                    }}
+                  >
+                    <Link to={slide.link} className="inline-block w-fit">
+                      <motion.button 
+                        className="bg-[#F5A759] py-2 px-4 cursor-pointer rounded-full font-semibold text-black/80"
+                        whileHover={{ scale: 1.05, backgroundColor: "#E6965A" }}
+                        whileTap={{ scale: 0.95 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        {slide.buttonText}
+                      </motion.button>
+                    </Link>
+                  </motion.div>
+                </motion.div>
               </div>
             </div>
           ))}
@@ -116,17 +177,25 @@ const HomeHeroSection = () => {
         </span>
       </div> */}
       {/* Dots navigation */}
-      <div className="absolute bottom-8 right-12 flex gap-2 z-10">
+      <motion.div 
+        className="absolute bottom-8 right-12 flex gap-2 z-10"
+        initial={{ opacity: 0, x: 20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.8, delay: 1 }}
+      >
         {slides.map((_, idx) => (
-          <button
+          <motion.button
             key={idx}
             className={` rounded-full ${selectedIndex === idx ? 'bg-[#FDFAF7] w-2 h-2 md:h-2.5 md:w-32' : 'bg-[#FDFAF7]/40 w-2 h-2 md:h-2.5 md:w-5'}`}
             onClick={() => scrollTo(idx)}
             aria-label={`Go to slide ${idx + 1}`}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+            transition={{ duration: 0.2 }}
           />
         ))}
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 };
 

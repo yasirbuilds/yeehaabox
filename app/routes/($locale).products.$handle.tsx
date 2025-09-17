@@ -539,8 +539,8 @@ export default function Product() {
       {hasRelatedProducts && (
         <RelatedProductSection data={filteredRelatedProducts} />
       )}
-      <TrainingTipSection />
-      <WhyMorganSection />
+      {/* <TrainingTipSection />
+      <WhyMorganSection /> */}
       <TestimonialsSection />
     </>
   );

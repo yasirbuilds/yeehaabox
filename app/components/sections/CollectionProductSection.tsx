@@ -2,6 +2,7 @@ import {useState, useCallback, useEffect, useRef} from 'react';
 import {Link} from '@remix-run/react';
 import {Image} from '@shopify/hydrogen';
 import useEmblaCarousel from 'embla-carousel-react';
+import {motion, AnimatePresence} from 'framer-motion';
 
 interface Product {
   id: string;
@@ -112,12 +113,20 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
     const colorVariants = getColorVariants(product);
 
     return (
-      <div className="group embla__slide"> 
+      <motion.div 
+        className="group embla__slide"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      > 
         <Link to={`/products/${product.handle}`}>
-          <div
+          <motion.div
             className="relative overflow-hidden rounded-lg bg-gray-100 aspect-square mb-4"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             {primaryImage && (
               <Image
@@ -128,45 +137,73 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
                 height={400}
               />
             )}
-          </div>
+          </motion.div>
         </Link>
 
         <div className="space-y-2">
-          <h3
+          <motion.h3
             className="text-lg font-medium text-gray-900 overflow-hidden !capitalize"
             style={{
               display: '-webkit-box',
               WebkitLineClamp: 2,
               WebkitBoxOrient: 'vertical',
             }}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.2 }}
           >
             {product.title}
-          </h3>
+          </motion.h3>
 
-          <div className="flex justify-between items-center mt-2">
+          <motion.div 
+            className="flex justify-between items-center mt-2"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.3 }}
+          >
             <p className="text-xl font-semibold text-gray-900">
               ${product.priceRange.minVariantPrice.amount}{' '}
               {product.priceRange.minVariantPrice.currencyCode}
             </p>
-          </div>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
     );
   };
 
   return (
-    <section className="py-12 mx-4 md:mx-12 overflow-hidden">
+    <motion.section 
+      className="py-12 mx-4 md:mx-12 overflow-hidden"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.8 }}
+    >
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
-        <div className="flex flex-col gap-2 mb-6 md:mb-0">
+        <motion.div 
+          className="flex flex-col gap-2 mb-6 md:mb-0"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
           <h2 className="md:text-[42px] text-4xl">Our Bestsellers</h2>
           <p className="text-[#0C0E12]/65">
             Handpicked favorites loved by thousands of customers.
           </p>
-        </div>
+        </motion.div>
           {/* Desktop buttons (unchanged) */}
-          <div className="hidden md:flex flex-wrap gap-4">
-            {collections.map((collection) => (
-              <button
+          <motion.div 
+            className="hidden md:flex flex-wrap gap-4"
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            {collections.map((collection, index) => (
+              <motion.button
                 key={collection.key}
                 onClick={() => setActiveCollection(collection)}
                 className={`py-2 px-6 rounded-full border transition-colors ${
@@ -174,11 +211,20 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
                     ? 'bg-black text-white'
                     : 'border-[#0C0E121F] hover:border-black'
                 }`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ 
+                  duration: 0.4, 
+                  delay: 0.5 + (index * 0.1)
+                }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
                 {collection.label}
-              </button>
+              </motion.button>
             ))}
-          </div>
+          </motion.div>
 
           {/* Mobile: embla carousel for buttons */}
           <div className="md:hidden w-full">
@@ -225,22 +271,39 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
             ))}
           </div>
 
-          <div className="flex justify-center">
+          <motion.div 
+            className="flex justify-center"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+          >
             <Link to={`/collections/${activeCollection.collection?.handle}`}>
-              <button className="bg-[#F5A759] py-3 px-8 cursor-pointer rounded-full font-semibold text-black/80 hover:bg-[#E6965A] transition-colors">
+              <motion.button 
+                className="bg-[#F5A759] py-3 px-8 cursor-pointer rounded-full font-semibold text-black/80 hover:bg-[#E6965A] transition-colors"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ duration: 0.2 }}
+              >
                 See More Products
-              </button>
+              </motion.button>
             </Link>
-          </div>
+          </motion.div>
         </>
       ) : (
-        <div className="text-center py-12">
+        <motion.div 
+          className="text-center py-12"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
           <p className="text-gray-500">
             No products found for this collection.
           </p>
-        </div>
+        </motion.div>
       )}
-    </section>
+    </motion.section>
   );
 };
 
