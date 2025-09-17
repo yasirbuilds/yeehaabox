@@ -38,27 +38,27 @@ export const FOOTER = {
   socialCol: [
     {
       title: 'Facebook',
-      url: 'https://www.facebook.com/share/15nXqSTiwZ/?mibextid=wwXIfr',
+      url: '',
     },
     {
       title: 'Instagram',
-      url: 'https://www.instagram.com/yeehaabox?igsh=MTRuaXVqNzJ0dDdhZA==',
+      url: '',
     },
-    {title: 'Pinterest', url: 'https://pin.it/7vTheyw9v'},
-    {title: 'TikTok', url: 'https://www.tiktok.com/@yeehaabox'},
+    {title: 'YouTube', url: ''},
+    {title: 'TikTok', url: ''},
   ],
   productCol: [
     {
-      title: 'Boxing Gloves',
-      url: '/collections/boxing-gloves',
+      title: 'Fitness',
+      url: '/categories/fitness',
     },
     {
-      title: 'Boxing Gloves',
-      url: '/collections/boxing-gloves',
+      title: 'Furniture',
+      url: '/categories/furniture',
     },
     {
-      title: 'Boxing Gloves',
-      url: '/collections/boxing-gloves',
+      title: 'Pets',
+      url: '/categories/pets',
     },
     {
       title: 'Boxing Gloves',

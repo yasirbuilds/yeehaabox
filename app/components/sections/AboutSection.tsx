@@ -17,30 +17,36 @@ const AboutSection = ({
   showInformation = true,
 }: AboutSectionProps) => {
   return (
-    <section className="py-12 px-4 md:px-16 flex flex-col md:flex-row justify-between md:gap-16 gap-8">
+    <section className="py-12 px-4 md:px-16 flex flex-col md:flex-row items-center justify-between md:gap-16 gap-8">
       <div className="md:w-1/2 w-full flex flex-col justify-between">
         <div>
-          <h3 className="md:text-3xl text-2xl uppercase">
+          <h3 className="md:text-[42px] text-4xl">
             {ABOUT_SECTION.title}
           </h3>
-          <h2 className="md:text-[42px] text-4xl uppercase text-[#F5A759] oswald-bold font-bold">
+          {/* <h2 className="md:text-[42px] text-4xl uppercase text-[#F5A759] oswald-bold font-bold">
             {ABOUT_SECTION.heading}
-          </h2>
-          <p className="text-[#7F7979] !mt-6 !mb-8 text-sm md:text-base">
+          </h2> */}
+          <p className="text-[#7F7979] !mt-6 !mb-6 text-sm md:text-base">
             {ABOUT_SECTION.description}
           </p>
-          <p className="text-[#7F7979] !mb-8 text-sm md:text-base">
+          <p className="text-[#7F7979] !mb-6 text-sm md:text-base">
             {ABOUT_SECTION.descTwo}
           </p>
-          {showButton && (
+          <p className="text-[#7F7979] !mb-6 text-sm md:text-base">
+            {ABOUT_SECTION.descThree}
+          </p>
+          <p className="text-[#7F7979] !mb-8 text-sm md:text-base">
+            {ABOUT_SECTION.descFour}
+          </p>
+          {/* {showButton && (
             <Link to="/about">
-              <button className="uppercase bg-[#F5A759] text-white md:py-3 py-2 text-sm md:text-base md:w-[180px] w-[160px] cursor-pointer">
+              <button className="bg-[#F5A759] px-6 py-3 cursor-pointer rounded-full font-semibold text-black/80">
                 {ABOUT_SECTION.buttonText}
               </button>
             </Link>
-          )}
+          )} */}
         </div>
-        {showInformation && (
+        {/* {showInformation && (
           <div className="md:flex justify-center hidden">
             <div className="md:w-[75%] w-full">
               <div className="flex justify-between items-center mb-6">
@@ -60,7 +66,7 @@ const AboutSection = ({
               </div>
             </div>
           </div>
-        )}
+        )} */}
       </div>
       <div className="md:w-1/2 w-full md:h-auto flex flex-col justify-between relative">
         <div className="mb-4">
@@ -68,12 +74,12 @@ const AboutSection = ({
             src={rightImage}
             alt=""
             width={500}
-            height={500}
-            className="h-full w-full object-cover"
+            height={440}
+            className="h-full w-full object-cover !rounded-xl"
           />
         </div>
 
-        {showInformation && (
+        {/* {showInformation && (
           <div className="w-full md:hidden">
             <div className="flex justify-between items-center mb-6">
               {PRODUCT_INFORMATION_SECTION.rightSide.information.map(
@@ -91,7 +97,7 @@ const AboutSection = ({
               )}
             </div>
           </div>
-        )}
+        )} */}
       </div>
     </section>
   );

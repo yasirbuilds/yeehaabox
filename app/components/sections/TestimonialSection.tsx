@@ -45,11 +45,11 @@ const TestimonialsSection = () => {
   }, [emblaApi, onSelect]);
 
   return (
-    <section className="md:py-20 py-12 px-4 md:px-16">
+    <section className="md:pb-20 pb-12 px-4 md:px-16">
       <div className="flex items-center justify-between md:mr-10">
         <div>
-          <h2 className="md:text-[42px] text-4xl uppercase md:text-center !mb-1">
-            Our Customer Feedback
+          <h2 className="md:text-[42px] text-4xl md:text-center !mb-1">
+           What Our Customers Say
           </h2>
           <p className="text-[#133240] md:text-xl">
             Don't take our word for it. Trust our customers
@@ -140,7 +140,7 @@ const TestimonialsSection = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-5 mb-2 mt-3">
-                  <h4 className="text-lg font-semibold text-[#133240] uppercase">
+                  <h4 className="text-lg font-semibold text-[#133240]">
                     {item.name}
                   </h4>
                 </div>

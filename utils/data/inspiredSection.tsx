@@ -1,11 +1,11 @@
 export const INSPIRED_SECTION = {
-  title: 'Be Inspired...',
+  title: 'Elevate Your Everyday Living with YeehaaBox',
   description:
-    'Are you planning on redecorating your living room or freshening things up a bit? Find soft furnishings to create a brand-new look in no time, or discover your next vibe for a complete refresh...',
+    'From your workout sessions to cozy family dinners and playful pet moments, YeehaaBox brings the best to your doorstep.',
   rightImage: '/image/Ins_Img.png',
   numberData: [
-    'Effortless browsing experience',
-    'Access to the finest 5% of designers for your living space',
-    'Secure payment options for peace of mind',
+    'Premium fitness gear, furniture, and pet essentials in one place',
+    'Curated selections to enhance every part of your daily life',
+    'Reliable delivery and secure shopping experience',
   ],
 };

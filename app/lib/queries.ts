@@ -494,3 +494,42 @@ export const SPECIFIC_COLLECTIONS_PRODUCTS_QUERY = `#graphql
     }
   }
 `;
+
+//
+
+export const COLLECTIONS_BY_CATEGORY_QUERY = `#graphql
+  query CollectionsByCategory(
+    $country: CountryCode
+    $language: LanguageCode
+    $first: Int
+    $last: Int
+    $startCursor: String
+    $endCursor: String
+  ) @inContext(country: $country, language: $language) {
+    collections(
+      first: $first
+      last: $last
+      before: $startCursor
+      after: $endCursor
+      query: "metafield:\\"custom.Category:Fitness\\""
+    ) {
+      nodes {
+        id
+        title
+        handle
+        image {
+          url
+        }
+        categoryMetafield: metafield(namespace: "custom", key: "Category") {
+          value
+        }
+      }
+      pageInfo {
+        hasNextPage
+        hasPreviousPage
+        startCursor
+        endCursor
+      }
+    }
+  }
+`;

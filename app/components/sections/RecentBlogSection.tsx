@@ -68,10 +68,10 @@ const RecentBlogSection: React.FC<RecentBlogSectionProps> = ({data}) => {
   return (
     <section className="md:pb-12 md:pt-20 pt-10 px-4 md:px-16">
       <div className="flex flex-col items-center gap-5">
-        <h2 className="text-[42px] uppercase text-center hidden md:block">
+        <h2 className="text-[42px] text-center hidden md:block">
           Check Our Recent Articles
         </h2>
-        <h2 className="text-4xl uppercase text-center md:hidden">
+        <h2 className="text-4xl text-center md:hidden">
           Check Our <br />
           Recent Articles
         </h2>
@@ -96,15 +96,15 @@ const RecentBlogSection: React.FC<RecentBlogSectionProps> = ({data}) => {
                     className="object-cover w-full h-full"
                   />
                 </div>
-                <div className="text-sm flex items-center gap-5 mb-1">
-                  <h4 className="font-semibold text-[#171414] mb-1 uppercase">
+                <div className="text-sm flex items-center justify-between gap-5 mb-1 mt-2">
+                  <h4 className="font-semibold text-[#171414] mb-1">
                     {article.node.tags?.[0] || 'Blog'}
                   </h4>
-                  <p className="text-[#7F7979] uppercase">
+                  <p className="text-[#7F7979]">
                     {formatDate(article.node.publishedAt)}
                   </p>
                 </div>
-                <h3 className="md:text-xl text-lg font-semibold uppercase mb-8">
+                <h3 className="md:text-xl text-lg font-semibold mb-8">
                   {article.node.title}
                 </h3>
               </div>

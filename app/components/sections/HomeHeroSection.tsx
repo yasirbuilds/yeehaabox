@@ -7,9 +7,9 @@ import Fade from 'embla-carousel-fade';
 const slides = [
   {
     img: '/image/Home_Hero_1.png',
-    title: 'Craft Your Space with',
-    subtitle: 'Style and Modern Simplicity',
-    desc: 'Discover furniture that blends functionality with modern design— made to elevate your everyday living experience.',
+    title: 'Australia’s One-Stop Hub for',
+    subtitle: 'Furniture, Fitness & Pet Essentials',
+    desc: 'Discover everything you need to create a home you love, a lifestyle you enjoy, and a bond your pets deserve—all in one place.',
   },
   {
     img: '/image/Home_Hero_2.jpg',
@@ -21,7 +21,7 @@ const slides = [
     img: '/image/Home_Hero_3.jpg',
     title: 'Exclusive Savings',
     subtitle: 'Up to 15% Off Furniture',
-    desc: 'Shop premium furniture and home essentials at discounted prices—limited-time offers you won’t want to miss.',
+    desc: 'From stylish furniture to fitness must-haves and pet care essentials—YeehaaBox brings the best of all worlds together, curated for Australian homes and lifestyles.',
   },
 ];
 
@@ -74,7 +74,7 @@ const HomeHeroSection = () => {
               }}
             >
               {/* Overlay content */}
-              <div className="flex flex-col justify-center h-full md:pl-16 pl-4 pt-24 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/80">
+              <div className="flex flex-col justify-center h-full md:pl-16 pl-4 pb-6 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/80">
                 <h1 className="md:!text-7xl !text-5xl text-white !mb-5">
                   {slide.title} <br />
                   <span className="!w-5/12 md:w-full">{slide.subtitle}</span>
@@ -82,11 +82,11 @@ const HomeHeroSection = () => {
                 <p className="md:text-2xl text-xl text-white !mb-7 md:w-6/12">
                   {slide.desc}
                 </p>
-                {/* <Link to="/collections" className="inline-block w-fit">
-                  <button className="uppercase bg-[#F5A759] text-white py-3 md:w-[200px] w-[160px] cursor-pointer">
-                    Explore Now
+                <Link to="/collections" className="inline-block w-fit">
+                  <button className="bg-[#F5A759] py-2 px-4 cursor-pointer rounded-full font-semibold text-black/80">
+                    Shop All Collections
                   </button>
-                </Link> */}
+                </Link>
               </div>
             </div>
           ))}

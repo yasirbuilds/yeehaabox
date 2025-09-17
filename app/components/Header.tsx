@@ -56,7 +56,7 @@ export function Header({
   };
 
   return (
-    <header className={`flex justify-between items-center px-4 lg:px-8 xl:px-16 py-2 bg-[#FDFAF7] mt-[52px] relative z-10 min-h-[60px]`}>
+    <header className={`flex justify-between items-center px-4 lg:px-8 xl:px-16 py-2 bg-[#FDFAF7] relative z-10 min-h-[60px]`}>
         {/* Logo always left */}
         <div className="mr-4 lg:mr-12 xl:mr-20 flex-shrink-0">
           <Logo />
@@ -65,8 +65,33 @@ export function Header({
        {/* Desktop Menu */}
         <div className="lg:flex items-center gap-3 xl:gap-10 hidden overflow-visible relative">
           {HEADER.Menus.map((menu, index) => (
-            <div key={index} className="uppercase relative group">
-              {menu.name === 'Products' ? (
+            <div key={index} className="relative group">
+              {menu.name === 'Collections' ? (
+                <>
+                  <Link to={menu.url} className="block py-2 relative">
+                    <p className={isHomePage ? "text-black" : "text-black"}>{menu.name}</p>
+                    <span className="absolute bottom-1 left-0 w-full h-0.5 bg-[#F5A759] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-700 ease-in-out origin-left"></span>
+                  </Link>
+                  {/* Dropdown Menu */}
+                  <div className="absolute top-full left-0 mt-0 w-[200px] bg-white rounded-md shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 ease-in-out transform translate-y-4 group-hover:translate-y-0 z-50">
+                    <div className="py-4 px-4">
+                      {menu.categories?.map((categoryUrl, catIndex) => {
+                        const handle = categoryUrl.split('/').pop();
+                        const displayName = handle?.charAt(0).toUpperCase() + handle?.slice(1);
+                        return (
+                          <Link
+                            key={catIndex}
+                            to={categoryUrl}
+                            className="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-black rounded transition-colors duration-150 capitalize"
+                          >
+                            {displayName}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </>
+              ) : menu.name === 'Products' ? (
                 <>
                   <Link to={menu.url} className="block py-2 relative">
                     <p className={isHomePage ? "text-black" : "text-black"}>{menu.name}</p>
@@ -126,7 +151,7 @@ export function Header({
           </div>
           <div className="flex flex-col space-y-4">
             {HEADER.Menus.map((menu, index) => {
-              if (menu.name === 'Products') {
+              if (menu.name === 'Collections') {
                 return (
                   <div key={index}>
                     <button
@@ -142,17 +167,21 @@ export function Header({
                           to="/collections"
                           onClick={toggleSidebar}
                         >
-                          <p className='text-black'>All</p>
+                          <p className='text-black'>All Collections</p>
                         </Link>
-                        {collections.map(({node}) => (
-                          <Link
-                            key={node.id}
-                            to={`/collections/${node.handle}`}
-                            onClick={toggleSidebar}
-                          >
-                            <p className='text-black'>{node.title}</p>
-                          </Link>
-                        ))}
+                        {menu.categories?.map((categoryUrl, catIndex) => {
+                          const handle = categoryUrl.split('/').pop();
+                          const displayName = handle?.charAt(0).toUpperCase() + handle?.slice(1);
+                          return (
+                            <Link
+                              key={catIndex}
+                              to={categoryUrl}
+                              onClick={toggleSidebar}
+                            >
+                              <p className='text-black capitalize'>{displayName}</p>
+                            </Link>
+                          );
+                        })}
                       </div>
                     )}
                   </div>
@@ -298,7 +327,7 @@ function CartBadge({count}: {count: number | null}) {
       {/* <Image src="/Images/Cart.svg" alt="Cart Icon" width={20} height={20} /> */}
       <IconBag />
       {' '}
-      <div className="absolute -bottom-1 -right-[2px] text-[10px] bg-[#D7362A] text-white rounded-full w-3 h-3 flex items-center justify-center">
+      <div className="absolute -bottom-1 -right-[2px] text-[9px] bg-[#F5A759] text-black/80 rounded-full w-3 h-3 flex items-center justify-center">
         {count === null ? <span>&nbsp;</span> : count}
       </div>
     </a>

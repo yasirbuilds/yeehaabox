@@ -21,7 +21,7 @@ export const TopHeader = () => {
   }, []);
 
   return Marquee ? (
-    <div className="w-full text-black/70 overflow-hidden h-[52px] flex justify-center items-center bg-[#F5A759] fixed top-0 z-50">
+    <div className="w-full text-black/70 overflow-hidden h-[52px] flex justify-center items-center bg-[#F5A759]">
       <Marquee speed={50} gradient={false}>
         {promotionalTexts.map((text, index) => (
           <span key={index} className="text-sm !font-normal mx-20">

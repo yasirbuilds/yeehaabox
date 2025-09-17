@@ -3,7 +3,7 @@ export const TESTIMONIAL_SECTION = [
     avatar: '/Images/avatar.png',
     starImage: ['/Images/Star.svg', '/Images/Star.svg', '/Images/Star.svg', '/Images/Star.svg', '/Images/Star.svg'],
     name: 'Michael Thompson',
-    review: 'The quality of Yeehaa Box\'s training equipment is outstanding. I\'ve been using their resistance bands and weightlifting gloves for my daily workouts, and the durability is exceptional. Their customer service team was also very helpful in helping me choose the right size.',
+    review: 'The furniture is top-notch, my dog loves the toys, and my gym gear is fantastic. All in one order — amazing!” ',
   },
   {
     avatar: '/Images/avatar.png',
@@ -15,7 +15,7 @@ export const TESTIMONIAL_SECTION = [
     avatar: '/Images/avatar.png',
     starImage: ['/Images/Star.svg', '/Images/Star.svg', '/Images/Star.svg', '/Images/Star.svg', '/Images/Star.svg'],
     name: 'James Wilson',
-    review: 'I started my home gym with Yeehaa Box equipment, and I couldn\'t be happier. The jump ropes and resistance bands are fantastic for my HIIT workouts. Fast shipping and great packaging too. Will definitely be ordering more equipment soon.',
+    review: 'Finally, a store that covers my fitness, home, and pet needs. The service is seamless.',
   },
   {
     avatar: '/Images/avatar.png',

@@ -11,6 +11,8 @@ import FounderStorySectionV3 from '~/components/sections/FounderStorySectionV3';
 import WhyChooseSection from '~/components/sections/WhyChooseSection';
 import FurnisySection from '~/components/sections/FurnisySection';
 import DiscoverSection from '~/components/sections/DiscoverSection';
+import AboutSection from '~/components/sections/AboutSection';
+import PawBoxSection from '~/components/sections/PawBoxSection';
 
 export const meta: MetaFunction = () => {
   return [
@@ -57,9 +59,10 @@ export default function About() {
       <HeroSection heading="About Us" backgroundImage="/image/Abt_Img.jpg" />
       <FounderStorySectionV3 />
       <FurnisySection />
+      <PawBoxSection />
       <SideBySideSection />
-      <TrainingTipSection />
-      <DiscoverSection />
+      {/* <TrainingTipSection /> */}
+      {/* <DiscoverSection /> */}
       <WhyChooseSection />
       <RecentBlogSection data={data?.blogs} />
       <TestimonialsSection />

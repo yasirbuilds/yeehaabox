@@ -1,7 +1,7 @@
 export const FURNISY_SECTION = {
-  title: 'About Furnisy',
+  title: 'Furniture that Transforms Spaces',
   description:
-    'Our goal is to provide you with furniture that not only looks stunning but also serves your needs and lasts for years to come. We prioritize quality in everything we do. From the materials we use to the craftsmanship of our products, we ensure that every piece meets our high standards of excellence.',
+    'From sleek Scandinavian chairs to multifunctional storage solutions, Furnisy by YeehaaBox helps Australians create stylish, clutter-free homes. Customers report 35% higher satisfaction in comfort and space utility.',
   descTwo:
     'Every product in our collection undergoes rigorous testing to ensure it meets the demanding standards of professional athletes while remaining accessible to fitness enthusiasts at every level. ',
   rightImage: '/image/Fur_Img.png',

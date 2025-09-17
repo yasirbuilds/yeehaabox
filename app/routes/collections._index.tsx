@@ -98,7 +98,7 @@ function CollectionItem({
       to={`/collections/${collection.handle}`}
       prefetch="intent"
     >
-      <div className="h-[360px] flex items-center justify-center overflow-hidden">
+      <div className="h-[340px] flex items-center justify-center overflow-hidden bg-white rounded-full">
         {collection?.image && (
           <Image
             alt={collection.image.altText || collection.title}

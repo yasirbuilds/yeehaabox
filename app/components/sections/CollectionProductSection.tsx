@@ -129,55 +129,11 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
             {product.title}
           </h3>
 
-          <p className="text-sm text-gray-500 capitalize">
-            {activeCollection.collection?.title}
-          </p>
-
           <div className="flex justify-between items-center mt-2">
             <p className="text-xl font-semibold text-gray-900">
               ${product.priceRange.minVariantPrice.amount}{' '}
               {product.priceRange.minVariantPrice.currencyCode}
             </p>
-
-            {colorVariants.length > 0 && (
-              <div className="flex gap-2">
-                <span className="text-sm text-gray-600">Colors:</span>
-                <div className="flex gap-1">
-                  {colorVariants.slice(0, 4).map((color, index) => (
-                    <div
-                      key={index}
-                      className="w-4 h-4 rounded-full border border-gray-300"
-                      style={{
-                        backgroundColor:
-                          color.toLowerCase() === 'white'
-                            ? '#ffffff'
-                            : color.toLowerCase() === 'black'
-                              ? '#000000'
-                              : color.toLowerCase() === 'red'
-                                ? '#ef4444'
-                                : color.toLowerCase() === 'blue'
-                                  ? '#3b82f6'
-                                  : color.toLowerCase() === 'green'
-                                    ? '#10b981'
-                                    : color.toLowerCase() === 'yellow'
-                                      ? '#f59e0b'
-                                      : color.toLowerCase() === 'pink'
-                                        ? '#ec4899'
-                                        : color.toLowerCase() === 'purple'
-                                          ? '#8b5cf6'
-                                          : '#6b7280',
-                      }}
-                      title={color}
-                    />
-                  ))}
-                  {colorVariants.length > 4 && (
-                    <span className="text-xs text-gray-500">
-                      +{colorVariants.length - 4}
-                    </span>
-                  )}
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </div>
@@ -188,10 +144,9 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
     <section className="py-12 mx-4 md:mx-12">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
         <div className="flex flex-col gap-2 mb-6 md:mb-0">
-          <h2 className="md:text-[42px] text-4xl">New This Week</h2>
+          <h2 className="md:text-[42px] text-4xl">Our Bestsellers</h2>
           <p className="text-[#0C0E12]/65">
-            Handpicked products just added to our store — explore what's
-            trending now.
+            Handpicked favorites loved by thousands of customers.
           </p>
         </div>
         <div className="flex flex-wrap gap-4">
@@ -201,8 +156,8 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
               onClick={() => setActiveCollection(collection)}
               className={`py-2 px-6 rounded-full border transition-colors ${
                 activeCollection.key === collection.key
-                  ? 'bg-[#F5A759] border-[#F5A759] text-white'
-                  : 'border-[#0C0E121F] hover:border-[#F5A759]'
+                  ? 'bg-black text-white'
+                  : 'border-[#0C0E121F] hover:border-black'
               }`}
             >
               {collection.label}

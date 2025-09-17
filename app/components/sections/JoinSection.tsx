@@ -3,12 +3,10 @@ const JoinSection = () => {
     <section className="py-12 mx-4 md:mx-12 text-white">
       <div className="min-h-screen bg-[url('/image/Join_Img.png')] bg-cover bg-center rounded-2xl">
         <div className="min-h-screen flex flex-col justify-end px-8 pb-10 md:w-7/12">
-          <h2 className="md:text-6xl">
-            Live up the active lifestyle with a better comfort.
-          </h2>
-          <p className="md:text-xl md:w-10/12 !py-5 text-[#FDFAF7]">
-            Join Formora’s newsletter and get early access to new arrivals,
-            styling tips, and special offers.
+          <h2 className="md:text-6xl">Stay in the Loop</h2>
+          <p className="md:text-xl !py-5 text-[#FDFAF7]">
+            Be the first to know about exclusive deals, new arrivals & lifestyle
+            tips.
           </p>
           <div className="flex items-center justify-between bg-white rounded-full w-[420px] mt-2">
             <input

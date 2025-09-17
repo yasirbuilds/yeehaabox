@@ -20,13 +20,13 @@ export function TopBar() {
           />
         </svg>
         <Link to="tel:+61480016300">
-         <p className='text-white hover:underline'>+61 1300 932 344</p>
+          <p className="text-white hover:underline">+61 1300 932 344</p>
         </Link>
       </div>
       <div className="flex items-center md:gap-4 gap-2">
         {/* Facebook */}
         <Link
-          to="https://www.facebook.com/share/15nXqSTiwZ/?mibextid=wwXIfr"
+          to=""
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Facebook"
@@ -47,7 +47,7 @@ export function TopBar() {
         </Link>
         {/* Instagram - more visible icon */}
         <Link
-          to="https://www.instagram.com/yeehaabox?igsh=MTRuaXVqNzJ0dDdhZA=="
+          to=""
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Instagram"
@@ -66,24 +66,30 @@ export function TopBar() {
         </Link>
         {/* Pinterest */}
         <Link
-          to="https://pin.it/7vTheyw9v"
+          to=""
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Pinterest"
         >
           <svg
-            width="18"
-            height="18"
-            fill="#fff"
-            viewBox="0 0 24 24"
             xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            className="lucide lucide-youtube-icon lucide-youtube text-white"
           >
-            <path d="M12.002 1.5c-5.798 0-10.5 4.702-10.5 10.5 0 4.298 2.587 7.992 6.286 9.619-.028-.732-.005-1.613.183-2.41l1.35-5.723s-.338-.67-.338-1.66c0-1.556.9-2.718 2.025-2.718.957 0 1.416.717 1.416 1.575 0 .96-.614 2.395-.928 3.726-.263 1.116.557 2.02 1.66 2.02 1.987 0 3.327-2.554 3.327-5.582 0-2.302-1.551-4.022-4.369-4.022-3.182 0-5.17 2.377-5.17 5.03 0 .914.272 1.56.694 2.057.192.23.22.324.15.586-.052.193-.164.657-.216.844-.07.267-.286.361-.525.263-1.467-.6-2.151-2.203-2.151-4.013 0-2.981 2.517-6.558 7.504-6.558 4.008 0 6.647 2.902 6.647 6.014 0 4.12-2.292 7.196-5.667 7.196-1.134 0-2.198-.614-2.564-1.308 0 0-.61 2.419-.74 2.887-.22.811-.657 1.618-1.055 2.25.966.286 1.969.43 2.976.432 5.799 0 10.5-4.702 10.5-10.5C22.497 6.206 17.8 1.5 12.002 1.5Z"></path>
+            <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+            <path d="m10 15 5-3-5-3z" />
           </svg>
         </Link>
         {/* TikTok - cleaner icon */}
         <Link
-          to="https://www.tiktok.com/@yeehaabox"
+          to=""
           target="_blank"
           rel="noopener noreferrer"
           aria-label="TikTok"

@@ -2,13 +2,7 @@ import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
 //
 import HomeHeroSection from '~/components/sections/HomeHeroSection';
-import BrandSection from '~/components/sections/BrandSection';
 import FeaturedCategoriesSection from '~/components/sections/FeaturedCategoriesSection';
-import AboutSection from '~/components/sections/AboutSection';
-import TextImageSection from '~/components/sections/TextImageSection';
-import OurProductsSection from '~/components/sections/OurProductsSection';
-import DiscountSection from '~/components/sections/DiscountSection';
-import FeaturedProductSection from '~/components/sections/FeaturedProductSection';
 import RecentBlogSection from '~/components/sections/RecentBlogSection';
 import TestimonialsSection from '~/components/sections/TestimonialSection';
 import {
@@ -19,8 +13,6 @@ import {
   SPECIFIC_COLLECTIONS_PRODUCTS_QUERY,
 } from '~/lib/queries';
 import {seoData} from '~/lib/seoData';
-import TrainingTipSection from '~/components/sections/TrainingTipSection';
-import WhyMorganSection from '~/components/sections/WhyMorganSection';
 import CollectionSection from '~/components/sections/CollectionSection';
 import JoinSection from '~/components/sections/JoinSection';
 import ContactSection from '~/components/sections/ContactSection';
@@ -82,14 +74,12 @@ export async function loader(args: LoaderFunctionArgs) {
  */
 async function loadCriticalData({context}: LoaderFunctionArgs) {
   const [
-    {collections},
     {collections: allCollections},
     {products: ourProducts},
     {products: featuredProducts},
     {blogs: blogs},
     collectionsWithProducts,
   ] = await Promise.all([
-    context.storefront.query(FEATURED_COLLECTION_QUERY),
     context.storefront.query(ALL_COLLECTIONS_QUERY),
     context.storefront.query(OUR_PRODUCTS_QUERY),
     context.storefront.query(FEATURED_PRODUCTS_QUERY),
@@ -98,8 +88,6 @@ async function loadCriticalData({context}: LoaderFunctionArgs) {
   ]);
 
   return {
-    featuredCollection: collections.nodes[0],
-    //
     allCollections: allCollections?.edges,
     ourProducts: ourProducts.edges,
     featuredProducts: featuredProducts.edges,
@@ -113,46 +101,17 @@ export default function Homepage() {
   return (
     <div className="home">
       <HomeHeroSection />
-      {/* <BrandSection /> */}
       <FeaturedCategoriesSection data={data?.allCollections} />
       <CollectionProductSection data={data?.collectionsWithProducts} />
-      <VideoSection />
+      {/* <VideoSection /> */}
       <InspiredSection />
       <JoinSection />
       <ContactSection />
       <CollectionSection />
-      {/* <AboutSection />
-      <TextImageSection />
-      <OurProductsSection data={data?.ourProducts} />
-      <DiscountSection />
-      <FeaturedProductSection data={data?.featuredProducts} />
-      <TrainingTipSection />
-      <WhyMorganSection /> */}
       {/* <RecentBlogSection data={data?.blogs} />
       <TestimonialsSection /> */}
     </div>
   );
 }
 
-const FEATURED_COLLECTION_QUERY = `#graphql
-  fragment FeaturedCollection on Collection {
-    id
-    title
-    image {
-      id
-      url
-      altText
-      width
-      height
-    }
-    handle
-  }
-  query FeaturedCollection($country: CountryCode, $language: LanguageCode)
-    @inContext(country: $country, language: $language) {
-    collections(first: 1, sortKey: UPDATED_AT, reverse: true) {
-      nodes {
-        ...FeaturedCollection
-      }
-    }
-  }
-` as const;
+
