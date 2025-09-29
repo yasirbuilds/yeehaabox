@@ -4,29 +4,11 @@ import {useState} from 'react';
 
 export function Footer() {
   const [email, setEmail] = useState('');
-  const [isChecked, setIsChecked] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState('');
   const [messageType, setMessageType] = useState<'success' | 'error'>('success');
 
-  const validateEmail = (email: string) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
-
   const handleSubmit = async () => {
-    if (!isChecked) {
-      setMessage('Please agree to the Privacy Policy');
-      setMessageType('error');
-      return;
-    }
-
-    if (!validateEmail(email)) {
-      setMessage('Please enter a valid email address');
-      setMessageType('error');
-      return;
-    }
-
     setSubmitting(true);
     try {
       const response = await fetch('/api/subscribe', {
@@ -40,16 +22,15 @@ export function Footer() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || 'Something went wrong');
+        throw new Error((data as any).message || 'Something went wrong');
       }
 
-      setMessage(data.message || 'Thank you for subscribing!');
+      setMessage((data as any).message || 'Thank you for subscribing!');
       setMessageType('success');
       setEmail('');
-      setIsChecked(false);
     } catch (error) {
       console.error('Error:', error);
-      setMessage(error.message || 'Something went wrong. Please try again later.');
+      setMessage((error as any).message || 'Something went wrong. Please try again later.');
       setMessageType('error');
     } finally {
       setSubmitting(false);

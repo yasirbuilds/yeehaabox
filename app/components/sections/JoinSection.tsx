@@ -1,6 +1,40 @@
 import {motion} from 'framer-motion';
+import {useState} from 'react';
 
 const JoinSection = () => {
+  const [email, setEmail] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [message, setMessage] = useState('');
+  const [messageType, setMessageType] = useState<'success' | 'error'>('success');
+
+  const handleSubmit = async () => {
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({email}),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Something went wrong');
+      }
+
+      setMessage(data.message || 'Thank you for subscribing!');
+      setMessageType('success');
+      setEmail('');
+    } catch (error) {
+      console.error('Error:', error);
+      setMessage(error.message || 'Something went wrong. Please try again later.');
+      setMessageType('error');
+    } finally {
+      setSubmitting(false);
+    }
+  };
   return (
     <motion.section 
       className="py-12 mx-4 md:mx-12 text-white"
@@ -48,6 +82,13 @@ const JoinSection = () => {
               type="email"
               placeholder="Type your email address"
               className="md:w-8/12 p-3 rounded-l-full text-black outline-none"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              onKeyPress={(e) => {
+                if (e.key === 'Enter' && !submitting) {
+                  handleSubmit();
+                }
+              }}
               initial={{ x: -20, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               viewport={{ once: true }}
@@ -55,7 +96,9 @@ const JoinSection = () => {
               whileFocus={{ scale: 1.02 }}
             />
             <motion.button 
-              className="bg-[#F5A759] py-2 px-4 cursor-pointer rounded-full font-semibold text-black/80 mr-1"
+              onClick={handleSubmit}
+              disabled={submitting}
+              className="bg-[#F5A759] py-2 px-4 cursor-pointer rounded-full font-semibold text-black/80 mr-1 disabled:opacity-50"
               initial={{ x: 20, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
               viewport={{ once: true }}
@@ -63,9 +106,19 @@ const JoinSection = () => {
               whileHover={{ scale: 1.05, backgroundColor: "#E6965A" }}
               whileTap={{ scale: 0.95 }}
             >
-              Join Now
+              {submitting ? 'Joining...' : 'Join Now'}
             </motion.button>
           </motion.div>
+          {message && (
+            <motion.div
+              className={`text-sm mt-3 ${messageType === 'error' ? 'text-red-300' : 'text-green-300'}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              {message}
+            </motion.div>
+          )}
         </div>
       </motion.div>
     </motion.section>
