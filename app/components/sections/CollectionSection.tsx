@@ -4,7 +4,7 @@ import {motion} from 'framer-motion';
 const CollectionSection = () => {
   return (
     <motion.section 
-      className="py-12 mx-4 md:mx-12 text-white"
+      className="pt-16 mx-4 md:mx-12 text-white"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}

@@ -69,7 +69,7 @@ const ProductInformationSection = ({
                   className="flex flex-col justify-center items-center gap-2"
                 >
                   <img src={item.image} alt="" className="w-10 h-10" />
-                  <h3 className="uppercase md:text-xs text-center">
+                  <h3 className="md:text-xs text-center">
                     {item.label}
                   </h3>
                 </div>
@@ -102,7 +102,7 @@ const ProductInformationSection = ({
             </div>
           </div>
           <div>
-            <h3 className="uppercase md:text-sm font-medium mb-3">
+            <h3 className="md:text-sm font-medium mb-3">
               {PRODUCT_INFORMATION_SECTION.rightSide.checkout.label}
             </h3>
             <div className="flex gap-3 items-center">

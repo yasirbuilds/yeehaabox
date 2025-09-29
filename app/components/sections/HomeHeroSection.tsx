@@ -8,33 +8,25 @@ import {motion} from 'framer-motion';
 const slides = [
   {
     img: '/image/Home_Hero_1.png',
-    title: 'Australia’s One-Stop Hub for',
-    subtitle: 'Furniture, Fitness & Pet Essentials',
-    desc: 'Discover everything you need to create a home you love, a lifestyle you enjoy, and a bond your pets deserve—all in one place.',
-    buttonText: 'Shop All Collections',
-    link: '/collections',
+    title: 'Transform Your Workouts with Australia’s',
+    subtitle: 'Best Home Gym Equipment & Fitness Gear',
+    desc: 'From dumbbells and resistance bands to cardio machines and performance apparel, YeehaaBox makes it easy to build your dream home gym. Discover high-quality fitness equipment trusted by Australians.',
+    buttonText: 'Shop Fitness Collection',
+    link: '/categories/fitness',
   },
   {
     img: '/image/Home_Hero_2.jpg',
-    title: 'Comfort Meets Elegance',
-    subtitle: 'For Every Room in Your Home',
-    desc: 'From cozy sofas to statement rugs, explore our collection designed to bring warmth and sophistication into your living spaces.',
-    buttonText: 'Explore Furniture',
+    title: 'Redefine Your Living Spaces with Modern,',
+    subtitle: 'Affordable & Stylish Furniture in Australia',
+    desc: 'Upgrade your home with beautifully designed sofas, dining sets, beds, and smart storage solutions. At YeehaaBox, we bring functional, durable, and stylish furniture to every room.',
+    buttonText: 'Explore Furniture Deals',
     link: '/categories/furniture',
   },
   {
     img: '/image/Home_Hero_3.jpg',
-    title: 'Exclusive Savings',
-    subtitle: 'Up to 15% Off Furniture',
-    desc: 'From stylish furniture to fitness must-haves and pet care essentials—YeehaaBox brings the best of all worlds together, curated for Australian homes and lifestyles.',
-    buttonText: 'Shop Fitness',
-    link: '/categories/fitness',
-  },
-  {
-    img: '/image/Home_Hero_3.jpg',
-    title: 'Exclusive Savings',
-    subtitle: 'Up to 15% Off Furniture',
-    desc: 'From stylish furniture to fitness must-haves and pet care essentials—YeehaaBox brings the best of all worlds together, curated for Australian homes and lifestyles.',
+    title: 'Give Your Pets the Care They Deserve',
+    subtitle: 'with Premium Food, Toys & Essentials in Australia',
+    desc: 'From nutritious meals to cozy beds, fun toys, and grooming supplies, YeehaaBox is your trusted pet store for happy, healthy pets. Shop the best brands, curated with love.',
     buttonText: 'Browse Pet Supplies',
     link: '/categories/pets',
   },
@@ -108,7 +100,7 @@ const HomeHeroSection = () => {
                   }}
                 >
                   <motion.h1 
-                    className="md:!text-7xl !text-4xl text-white !mb-5"
+                    className="md:!text-6xl !text-4xl text-white !mb-5"
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ 
                       opacity: selectedIndex === idx ? 1 : 0, 
@@ -124,7 +116,7 @@ const HomeHeroSection = () => {
                     <span className="!w-5/12 md:w-full">{slide.subtitle}</span>
                   </motion.h1>
                   <motion.p 
-                    className="md:text-2xl text-lg text-white !mb-7 md:w-6/12"
+                    className="md:text-2xl text-lg text-white !mb-7 md:w-10/12"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ 
                       opacity: selectedIndex === idx ? 1 : 0, 
@@ -152,7 +144,7 @@ const HomeHeroSection = () => {
                   >
                     <Link to={slide.link} className="inline-block w-fit">
                       <motion.button 
-                        className="bg-[#F5A759] py-2 px-4 cursor-pointer rounded-full font-semibold text-black/80"
+                        className="bg-[#F5A759] py-2.5 px-8 cursor-pointer rounded-full font-semibold text-black/80"
                         whileHover={{ scale: 1.05, backgroundColor: "#E6965A" }}
                         whileTap={{ scale: 0.95 }}
                         transition={{ duration: 0.2 }}

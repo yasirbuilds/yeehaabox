@@ -92,7 +92,7 @@ const FeaturedCategoriesSection: React.FC<ShopCategorySectionProps> = ({
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.6, delay: 0.8 }}
       >
-        <Link to="/collections" className="inline-block w-fit">
+        <Link to="/categories" className="inline-block w-fit">
           <motion.button 
             className="bg-[#F5A759] py-3 px-6 cursor-pointer rounded-full font-semibold text-black/80"
             whileHover={{ scale: 1.05, backgroundColor: "#E6965A" }}

@@ -111,11 +111,11 @@ export default function CategoryCollections() {
   const getCategoryHeading = (cat: string) => {
     switch (cat) {
       case 'furniture':
-        return 'Furniture That Feels Like Home.';
+        return 'Modern & Affordable Furniture for Every Australian Home';
       case 'fitness':
-        return 'Strength Starts Here';
+        return 'Shop Premium Fitness Gear & Gym Equipment in Australia';
       case 'pets':
-        return 'Because Pets Deserve the Best';
+        return 'Pet Supplies, Food & Toys Your Furry Friends Will Love';
       default:
         return `${categoryTitle} Categories`;
     }
@@ -154,10 +154,10 @@ export default function CategoryCollections() {
                 No {category} collections found at the moment.
               </p>
               <Link
-                to="/collections"
+                to="/categories"
                 className="inline-block mt-4 bg-[#F5A759] py-3 px-6 cursor-pointer rounded-full font-semibold text-black/80 hover:bg-[#E6965A] transition-colors"
               >
-                Browse All Collections
+                Browse All Categories
               </Link>
             </div>
           )}

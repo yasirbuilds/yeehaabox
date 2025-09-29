@@ -2,17 +2,17 @@ import {Image} from '@shopify/hydrogen';
 
 const BusinessInfoSection = () => {
   return (
-    <section className="pt-20 px-4 md:px-16 bg-gradient-to-br from-gray-50 via-white to-gray-100 relative overflow-hidden">
+    <section className="py-20 px-4 md:px-12 bg-gradient-to-br from-gray-50 via-white to-gray-100 relative overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute top-0 left-0 w-full h-full opacity-5">
         <div className="absolute top-20 left-10 w-32 h-32 bg-[#F5A759] rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 right-10 w-40 h-40 bg-[#F5A759] rounded-full blur-3xl"></div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <div className="relative z-10 max-w-8xl mx-auto">
         {/* Header Section */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+          <h2 className="text-4xl md:text-6xl font-bold text-gray-900 !mb-3 leading-tight">
             Visit Our <span className="text-[#F5A759]">Store</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl !mx-auto leading-relaxed">
@@ -43,8 +43,8 @@ const BusinessInfoSection = () => {
                   <br />
                   338 Pitt Street
                   <br />
-                  Sydney NSW 2000
-                  <br />
+                  Sydney NSW 2000,
+                  {''} {''}
                   Australia
                 </p>
               </div>
@@ -132,7 +132,7 @@ const BusinessInfoSection = () => {
 
         {/* Map Section */}
         <div className="rounded-xl shadow overflow-hidden mb-16 border border-gray-200">
-          <div className="h-80 md:h-[500px] w-full relative">
+          <div className="h-80 md:h-[550px] w-full relative">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3312.5842315089876!2d151.2057270507977!3d-33.87590698065161!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b12ae3dc6b87227%3A0x3133f8d75a1ac251!2s338%20Pitt%20St%2C%20Sydney%20NSW%202000%2C%20Australia!5e0!3m2!1sen!2sus!4v1704067200000!5m2!1sen!2sus"
               width="100%"
@@ -157,24 +157,29 @@ const BusinessInfoSection = () => {
           </div>
 
           <div className="relative z-10">
-            <h3 className="text-4xl font-bold mb-8">Why Shop with YeehaaBox?</h3>
+            <h3 className="text-4xl font-bold mb-8">
+              Why Shop with YeehaaBox?
+            </h3>
             <div className="grid md:grid-cols-3 gap-8">
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 transform hover:scale-105">
                 <h4 className="text-xl font-bold mb-3">Australian Owned</h4>
                 <p className="text-white/90 leading-relaxed">
-                 All-in-One Solution – Fitness, home, and pet essentials on one trusted platform.
+                  All-in-One Solution – Fitness, home, and pet essentials on one
+                  trusted platform.
                 </p>
               </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 transform hover:scale-105">
                 <h4 className="text-xl font-bold mb-3">Premium Quality</h4>
                 <p className="text-white/90 leading-relaxed">
-                  Premium Quality – Trusted brands carefully curated for durability & style.
+                  Premium Quality – Trusted brands carefully curated for
+                  durability & style.
                 </p>
               </div>
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 transform hover:scale-105">
                 <h4 className="text-xl font-bold mb-3">Fast Shipping</h4>
                 <p className="text-white/90 leading-relaxed">
-                  Fast & Reliable Delivery – Nationwide delivery you can count on.
+                  Fast & Reliable Delivery – Nationwide delivery you can count
+                  on.
                 </p>
               </div>
             </div>

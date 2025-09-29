@@ -76,7 +76,7 @@ const InspiredSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 1 }}
           >
-            <Link to="/collections">
+            <Link to="/categories">
               <motion.button 
                 className="bg-[#F5A759] py-3 px-8 cursor-pointer rounded-full font-semibold text-black/80 hover:bg-[#E6965A] transition-colors"
                 whileHover={{ scale: 1.05 }}

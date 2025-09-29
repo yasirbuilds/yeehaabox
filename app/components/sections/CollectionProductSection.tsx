@@ -142,7 +142,7 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
 
         <div className="space-y-2">
           <motion.h3
-            className="text-lg font-medium text-gray-900 overflow-hidden !capitalize"
+            className="text-lg font-medium text-gray-900 overflow-hidden"
             style={{
               display: '-webkit-box',
               WebkitLineClamp: 2,

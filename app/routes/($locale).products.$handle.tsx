@@ -395,13 +395,13 @@ export default function Product() {
         <div className="product-main md:w-[35%] w-full">
           <div className="!text-[#6B6B6B] text-sm mb-5">
             <Link to="/" className="!text-[#6B6B6B]">
-              HOME
+              Home
             </Link>{' '}
-            / <span>PRODUCTS /</span> <span>{title}</span>
+            / <span>Products /</span> <span>{title}</span>
           </div>
-          <h1 className="md:text-3xl text-2xl uppercase">{title}</h1>
+          <h1 className="md:text-3xl text-2xl">{title}</h1>
           {product.collections?.nodes[0] && (
-            <p className="text-[#6B6B6B] !pt-2.5 uppercase">
+            <p className="text-[#6B6B6B] !pt-2.5">
               {collections.nodes[0].title}
             </p>
           )}

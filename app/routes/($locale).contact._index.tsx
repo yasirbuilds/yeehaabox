@@ -67,9 +67,6 @@ export default function Contact() {
       />
       <ContactFormSection />
       <BusinessInfoSection />
-      <div className="mb-12">
-        <RecentBlogSection data={data?.blogs} />
-      </div>
     </div>
   );
 }
