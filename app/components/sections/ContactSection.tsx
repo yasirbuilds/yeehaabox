@@ -1,57 +1,212 @@
 import {Link} from '@remix-run/react';
-import { Mail, MessageCircle, User} from 'lucide-react';
+import {Mail, MessageCircle, User} from 'lucide-react';
 import {motion} from 'framer-motion';
+import {useState} from 'react';
 
 const ContactSection = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: '',
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [message, setMessage] = useState('');
+  const [messageType, setMessageType] = useState<'success' | 'error'>('success');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+
+  const validateEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const validateField = (field: string, value: string) => {
+    let error = '';
+    
+    switch (field) {
+      case 'name':
+        if (!value.trim()) {
+          error = 'Name is required';
+        } else if (value.trim().length < 2) {
+          error = 'Name must be at least 2 characters';
+        }
+        break;
+      case 'email':
+        if (!value.trim()) {
+          error = 'Email is required';
+        } else if (!validateEmail(value)) {
+          error = 'Please enter a valid email address';
+        }
+        break;
+      case 'message':
+        if (!value.trim()) {
+          error = 'Message is required';
+        } else if (value.trim().length < 10) {
+          error = 'Message must be at least 10 characters';
+        }
+        break;
+    }
+    
+    return error;
+  };
+
+  const handleInputChange = (field: string, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+    
+    // Mark field as touched
+    setTouched((prev) => ({
+      ...prev,
+      [field]: true,
+    }));
+    
+    // Validate field in real-time if it's been touched
+    const error = validateField(field, value);
+    setFieldErrors((prev) => ({
+      ...prev,
+      [field]: error,
+    }));
+    
+    // Clear global message when user starts typing
+    if (message) {
+      setMessage('');
+    }
+  };
+  
+  const handleBlur = (field: string) => {
+    setTouched((prev) => ({
+      ...prev,
+      [field]: true,
+    }));
+    
+    const value = formData[field as keyof typeof formData];
+    const error = validateField(field, value);
+    setFieldErrors((prev) => ({
+      ...prev,
+      [field]: error,
+    }));
+  };
+
+  const handleSubmit = async () => {
+    // Mark all fields as touched for validation display
+    const allFields = ['name', 'email', 'message'];
+    const newTouched = allFields.reduce((acc, field) => ({ ...acc, [field]: true }), {});
+    setTouched(newTouched);
+    
+    // Validate all fields
+    const newErrors: Record<string, string> = {};
+    allFields.forEach(field => {
+      const value = formData[field as keyof typeof formData];
+      const error = validateField(field, value);
+      if (error) {
+        newErrors[field] = error;
+      }
+    });
+    
+    setFieldErrors(newErrors);
+    
+    // If there are validation errors, don't submit
+    if (Object.keys(newErrors).length > 0) {
+      setMessage('Please fix the errors above before submitting');
+      setMessageType('error');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/contact-home', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = (await response.json()) as {
+        success: boolean;
+        message: string;
+      };
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Something went wrong');
+      }
+
+      setMessage(
+        data.message ||
+          "Thank you for your message! We'll get back to you soon.",
+      );
+      setMessageType('success');
+      // Reset form and validation states
+      setFormData({
+        name: '',
+        email: '',
+        message: '',
+      });
+      setFieldErrors({});
+      setTouched({});
+    } catch (error) {
+      console.error('Error:', error);
+      setMessage(
+        (error as Error).message ||
+          'Something went wrong. Please try again later.',
+      );
+      setMessageType('error');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
-    <motion.section 
+    <motion.section
       className="py-12 mx-4 md:mx-12"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.8 }}
+      initial={{opacity: 0}}
+      whileInView={{opacity: 1}}
+      viewport={{once: true, amount: 0.2}}
+      transition={{duration: 0.8}}
     >
       <div className="flex flex-col md:flex-row gap-12">
-        <motion.div 
+        <motion.div
           className="md:w-[55%]"
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          initial={{opacity: 0, x: -50}}
+          whileInView={{opacity: 1, x: 0}}
+          viewport={{once: true}}
+          transition={{duration: 0.8, delay: 0.2}}
         >
-          <motion.h2 
+          <motion.h2
             className="md:text-6xl text-3xl"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            initial={{opacity: 0, y: 30}}
+            whileInView={{opacity: 1, y: 0}}
+            viewport={{once: true}}
+            transition={{duration: 0.6, delay: 0.3}}
           >
             Style Your Space with Exclusive Member Perks
           </motion.h2>
-          <motion.p 
+          <motion.p
             className="md:text-xl md:w-10/12 !py-5"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            initial={{opacity: 0, y: 20}}
+            whileInView={{opacity: 1, y: 0}}
+            viewport={{once: true}}
+            transition={{duration: 0.6, delay: 0.4}}
           >
             Reserve your stay in just a few steps and look forward to relaxing
             moments in refined surroundings.
           </motion.p>
-          <motion.div 
+          <motion.div
             className="flex gap-6 mt-5"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.5 }}
+            initial={{opacity: 0, y: 20}}
+            whileInView={{opacity: 1, y: 0}}
+            viewport={{once: true}}
+            transition={{duration: 0.6, delay: 0.5}}
           >
-            <motion.div 
-              whileHover={{ scale: 1.1, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ duration: 0.2 }}
+            <motion.div
+              whileHover={{scale: 1.1, y: -2}}
+              whileTap={{scale: 0.95}}
+              transition={{duration: 0.2}}
             >
               <Link
-                to=""
+                to="https://www.facebook.com/share/15nXqSTiwZ/?mibextid=wwXIfr"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -72,13 +227,13 @@ const ContactSection = () => {
               </Link>
             </motion.div>
 
-            <motion.div 
-              whileHover={{ scale: 1.1, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ duration: 0.2 }}
+            <motion.div
+              whileHover={{scale: 1.1, y: -2}}
+              whileTap={{scale: 0.95}}
+              transition={{duration: 0.2}}
             >
               <Link
-                to=""
+                to="https://www.instagram.com/yeehaabox?igsh=MTRuaXVqNzJ0dDdhZA=="
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -96,41 +251,35 @@ const ContactSection = () => {
                 </svg>
               </Link>
             </motion.div>
-            <motion.div 
-              whileHover={{ scale: 1.1, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ duration: 0.2 }}
+            <motion.div
+              whileHover={{scale: 1.1, y: -2}}
+              whileTap={{scale: 0.95}}
+              transition={{duration: 0.2}}
             >
               <Link
-                to=""
+                to="https://pin.it/7vTheyw9v"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Pinterest"
               >
                 <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="26"
-                  height="26"
+                  width="24"
+                  height="24"
+                  fill="#000"
                   viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="lucide lucide-youtube-icon lucide-youtube"
+                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-                  <path d="m10 15 5-3-5-3z" />
+                  <path d="M12.002 1.5c-5.798 0-10.5 4.702-10.5 10.5 0 4.298 2.587 7.992 6.286 9.619-.028-.732-.005-1.613.183-2.41l1.35-5.723s-.338-.67-.338-1.66c0-1.556.9-2.718 2.025-2.718.957 0 1.416.717 1.416 1.575 0 .96-.614 2.395-.928 3.726-.263 1.116.557 2.02 1.66 2.02 1.987 0 3.327-2.554 3.327-5.582 0-2.302-1.551-4.022-4.369-4.022-3.182 0-5.17 2.377-5.17 5.03 0 .914.272 1.56.694 2.057.192.23.22.324.15.586-.052.193-.164.657-.216.844-.07.267-.286.361-.525.263-1.467-.6-2.151-2.203-2.151-4.013 0-2.981 2.517-6.558 7.504-6.558 4.008 0 6.647 2.902 6.647 6.014 0 4.12-2.292 7.196-5.667 7.196-1.134 0-2.198-.614-2.564-1.308 0 0-.61 2.419-.74 2.887-.22.811-.657 1.618-1.055 2.25.966.286 1.969.43 2.976.432 5.799 0 10.5-4.702 10.5-10.5C22.497 6.206 17.8 1.5 12.002 1.5Z"></path>
                 </svg>
               </Link>
             </motion.div>
-            <motion.div 
-              whileHover={{ scale: 1.1, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ duration: 0.2 }}
+            <motion.div
+              whileHover={{scale: 1.1, y: -2}}
+              whileTap={{scale: 0.95}}
+              transition={{duration: 0.2}}
             >
               <Link
-                to=""
+                to="https://www.tiktok.com/@yeehaabox"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TikTok"
@@ -148,71 +297,123 @@ const ContactSection = () => {
             </motion.div>
           </motion.div>
         </motion.div>
-        <motion.div 
+        <motion.div
           className="md:w-[45%]"
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.3 }}
+          initial={{opacity: 0, x: 50}}
+          whileInView={{opacity: 1, x: 0}}
+          viewport={{once: true}}
+          transition={{duration: 0.8, delay: 0.3}}
         >
-          <motion.div 
-            className="bg-[#F1F1F1] flex justify-between items-center py-4 px-6 rounded-lg md:w-11/12 mx-auto"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            whileHover={{ scale: 1.02 }}
-          >
-            <input
-              type="text"
-              placeholder="Name"
-              className="outline-none w-11/12 bg-transparent"
-            />
-            <User className="w-5 h-5 opacity-50" />
-          </motion.div>
-          <motion.div 
-            className="bg-[#F1F1F1] flex justify-between items-center py-4 px-6 rounded-lg md:w-11/12 mx-auto my-6"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            whileHover={{ scale: 1.02 }}
-          >
-            <input
-              type="email"
-              placeholder="Email Address"
-              className="outline-none w-11/12 bg-transparent"
-            />
-            <Mail className="w-5 h-5 opacity-50" />
-          </motion.div>
-          <motion.div 
-            className="bg-[#F1F1F1] flex justify-between py-4 px-6 rounded-lg md:w-11/12 mx-auto mb-6"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            whileHover={{ scale: 1.02 }}
-          >
-            <textarea
-              placeholder="Message"
-              className="outline-none w-11/12 resize-none h-32 bg-transparent"
-            />
-            <MessageCircle className="w-5 h-5 opacity-50" />
-          </motion.div>
-          <motion.div 
+          <motion.div
             className="md:w-11/12 mx-auto"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.7 }}
+            initial={{opacity: 0, y: 20}}
+            whileInView={{opacity: 1, y: 0}}
+            viewport={{once: true}}
+            transition={{duration: 0.5, delay: 0.4}}
           >
-            <motion.button 
-              className="bg-[#F5A759] w-full py-3 cursor-pointer rounded-full font-semibold text-black/80"
-              whileHover={{ scale: 1.02, backgroundColor: "#E6965A" }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.2 }}
+            <div 
+              className={`bg-[#F1F1F1] flex justify-between items-center py-4 px-6 rounded-lg transition-colors ${
+                touched.name && fieldErrors.name ? 'border-2 border-red-400' : ''
+              }`}
             >
-              Send Message
+              <input
+                type="text"
+                placeholder="Name"
+                value={formData.name}
+                onChange={(e) => handleInputChange('name', e.target.value)}
+                onBlur={() => handleBlur('name')}
+                className="outline-none w-11/12 bg-transparent"
+              />
+              <User className={`w-5 h-5 opacity-50 ${
+                touched.name && fieldErrors.name ? 'text-red-400' : ''
+              }`} />
+            </div>
+            {touched.name && fieldErrors.name && (
+              <p className="text-red-500 text-sm mt-1 px-2">{fieldErrors.name}</p>
+            )}
+          </motion.div>
+          <motion.div
+            className="md:w-11/12 mx-auto my-6"
+            initial={{opacity: 0, y: 20}}
+            whileInView={{opacity: 1, y: 0}}
+            viewport={{once: true}}
+            transition={{duration: 0.5, delay: 0.5}}
+          >
+            <div 
+              className={`bg-[#F1F1F1] flex justify-between items-center py-4 px-6 rounded-lg transition-colors ${
+                touched.email && fieldErrors.email ? 'border-2 border-red-400' : ''
+              }`}
+            >
+              <input
+                type="email"
+                placeholder="Email Address"
+                value={formData.email}
+                onChange={(e) => handleInputChange('email', e.target.value)}
+                onBlur={() => handleBlur('email')}
+                className="outline-none w-11/12 bg-transparent"
+              />
+              <Mail className={`w-5 h-5 opacity-50 ${
+                touched.email && fieldErrors.email ? 'text-red-400' : ''
+              }`} />
+            </div>
+            {touched.email && fieldErrors.email && (
+              <p className="text-red-500 text-sm mt-1 px-2">{fieldErrors.email}</p>
+            )}
+          </motion.div>
+          <motion.div
+            className="md:w-11/12 mx-auto mb-6"
+            initial={{opacity: 0, y: 20}}
+            whileInView={{opacity: 1, y: 0}}
+            viewport={{once: true}}
+            transition={{duration: 0.5, delay: 0.6}}
+          >
+            <div 
+              className={`bg-[#F1F1F1] flex justify-between py-4 px-6 rounded-lg transition-colors ${
+                touched.message && fieldErrors.message ? 'border-2 border-red-400' : ''
+              }`}
+            >
+              <textarea
+                placeholder="Message"
+                value={formData.message}
+                onChange={(e) => handleInputChange('message', e.target.value)}
+                onBlur={() => handleBlur('message')}
+                className="outline-none w-11/12 resize-none h-32 bg-transparent"
+              />
+              <MessageCircle className={`w-5 h-5 opacity-50 ${
+                touched.message && fieldErrors.message ? 'text-red-400' : ''
+              }`} />
+            </div>
+            {touched.message && fieldErrors.message && (
+              <p className="text-red-500 text-sm mt-1 px-2">{fieldErrors.message}</p>
+            )}
+          </motion.div>
+          {message && (
+            <div
+              className={`md:w-11/12 mx-auto mb-6 p-3 rounded ${
+                messageType === 'success'
+                  ? 'bg-green-100 text-green-700 border border-green-300'
+                  : 'bg-red-100 text-red-700 border border-red-300'
+              }`}
+            >
+              {message}
+            </div>
+          )}
+          <motion.div
+            className="md:w-11/12 mx-auto"
+            initial={{opacity: 0, y: 20}}
+            whileInView={{opacity: 1, y: 0}}
+            viewport={{once: true}}
+            transition={{duration: 0.5, delay: 0.7}}
+          >
+            <motion.button
+              onClick={handleSubmit}
+              disabled={submitting}
+              className="bg-[#F5A759] w-full py-3 cursor-pointer rounded-full font-semibold text-black/80 disabled:opacity-50 disabled:cursor-not-allowed"
+              whileHover={{scale: 1.02, backgroundColor: '#E6965A'}}
+              whileTap={{scale: 0.98}}
+              transition={{duration: 0.2}}
+            >
+              {submitting ? 'Sending...' : 'Send Message'}
             </motion.button>
           </motion.div>
         </motion.div>
