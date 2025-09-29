@@ -62,12 +62,46 @@ export function Header({
         
         data.collections.edges.forEach(({node}: any) => {
           const handle = node.handle.toLowerCase();
-          if ((handle.includes('furniture') || handle.includes('chair') || handle.includes('table') || handle.includes('desk')) && grouped.furniture.length < 10) {
-            grouped.furniture.push(node);
-          } else if ((handle.includes('fitness') || handle.includes('gym') || handle.includes('boxing') || handle.includes('exercise')) && grouped.fitness.length < 10) {
-            grouped.fitness.push(node);
-          } else if ((handle.includes('pet') || handle.includes('dog') || handle.includes('cat')) && grouped.pets.length < 10) {
-            grouped.pets.push(node);
+          const title = node.title.toLowerCase();
+          
+          // Check for category metafield first (most reliable)
+          const categoryMetafield = node.metafields?.find((mf: any) => 
+            mf && (mf.key === 'category' || mf.key === 'collection_category')
+          );
+          
+          if (categoryMetafield) {
+            const category = categoryMetafield.value.toLowerCase();
+            if (category === 'furniture' && grouped.furniture.length < 10) {
+              grouped.furniture.push(node);
+            } else if ((category === 'fitness' || category === 'gym') && grouped.fitness.length < 10) {
+              grouped.fitness.push(node);
+            } else if ((category === 'pets' || category === 'pet') && grouped.pets.length < 10) {
+              grouped.pets.push(node);
+            }
+          } else {
+            // Fallback to improved keyword matching (exclude fitness equipment from furniture)
+            const isFitnessEquipment = handle.includes('bench') || handle.includes('rack') || handle.includes('weight') || 
+                                     handle.includes('dumbbell') || handle.includes('barbell') || handle.includes('kettlebell');
+            
+            if (handle.includes('furniture') || 
+                (handle.includes('chair') && !isFitnessEquipment) || 
+                (handle.includes('table') && !isFitnessEquipment) || 
+                handle.includes('desk') || handle.includes('sofa') || handle.includes('bed')) {
+              if (grouped.furniture.length < 10) {
+                grouped.furniture.push(node);
+              }
+            } else if (handle.includes('fitness') || handle.includes('gym') || handle.includes('boxing') || 
+                      handle.includes('exercise') || handle.includes('workout') || isFitnessEquipment ||
+                      title.includes('fitness') || title.includes('gym') || title.includes('boxing')) {
+              if (grouped.fitness.length < 10) {
+                grouped.fitness.push(node);
+              }
+            } else if (handle.includes('pet') || handle.includes('dog') || handle.includes('cat') || 
+                      handle.includes('animal') || title.includes('pet') || title.includes('dog') || title.includes('cat')) {
+              if (grouped.pets.length < 10) {
+                grouped.pets.push(node);
+              }
+            }
           }
         });
         

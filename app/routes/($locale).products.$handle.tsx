@@ -55,7 +55,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 export async function loader(args: LoaderFunctionArgs) {
   const {context, params, request} = args;
   const {handle} = params;
-  const {storefront} = context;
+  const {storefront, env} = context;
 
   if (!handle) {
     throw new Error('Expected product handle to be defined');
@@ -89,10 +89,29 @@ export async function loader(args: LoaderFunctionArgs) {
     );
   }
 
+  // Fetch Google Reviews
+  let googleReviews: any[] = [];
+  if (env.GOOGLE_PLACES_API_KEY && env.GOOGLE_PLACE_ID) {
+    try {
+      const response = await fetch(
+        `https://maps.googleapis.com/maps/api/place/details/json?place_id=${env.GOOGLE_PLACE_ID}&fields=name,rating,reviews&key=${env.GOOGLE_PLACES_API_KEY}`,
+      );
+      if (response.ok) {
+        const data: any = await response.json();
+        if (data.result && data.result.reviews) {
+          googleReviews = data.result.reviews;
+        }
+      }
+    } catch (error) {
+      console.error('Failed to fetch Google reviews:', error);
+    }
+  }
+
   return {
     product,
     collection: product.collections?.nodes[0] || null,
     relatedProducts,
+    googleReviews,
   };
 }
 
@@ -251,7 +270,7 @@ function generateBreadcrumbSchema(product: any) {
 }
 
 export default function Product() {
-  const {product, relatedProducts} = useLoaderData<typeof loader>();
+  const {product, relatedProducts, googleReviews} = useLoaderData<typeof loader>();
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
     0,
   );
@@ -539,9 +558,7 @@ export default function Product() {
       {hasRelatedProducts && (
         <RelatedProductSection data={filteredRelatedProducts} />
       )}
-      {/* <TrainingTipSection />
-      <WhyMorganSection /> */}
-      <TestimonialsSection />
+      <TestimonialsSection googleReviews={googleReviews} />
     </>
   );
 }

@@ -121,12 +121,36 @@ export default function CategoryCollections() {
     }
   };
 
+  // Get content description based on category
+  const getCategoryContent = (cat: string) => {
+    switch (cat) {
+      case 'furniture':
+        return 'Transform your living space with our premium furniture collections. From stylish sofas and dining sets to space-saving storage solutions, we offer quality pieces that combine comfort, functionality, and modern design. Each item is carefully selected to complement Australian homes and lifestyles.';
+      case 'fitness':
+        return "Achieve your fitness goals with our comprehensive range of exercise equipment and accessories. Whether you're setting up a home gym or upgrading your workout routine, our collections feature everything from cardio machines to strength training equipment, designed to help you stay active and healthy.";
+      case 'pets':
+        return 'Pamper your beloved pets with our extensive range of quality supplies, nutritious food, and engaging toys. From essential care items to fun accessories, our pet collections are curated to keep your furry, feathered, or scaled friends happy, healthy, and entertained throughout their lives.';
+      default:
+        return `Explore our ${cat} collections featuring quality products with fast Australia-wide shipping.`;
+    }
+  };
+
   return (
     <>
       <HeroSection
         heading={getCategoryHeading(category)}
         backgroundImage={getHeroImage(category)}
       />
+
+      {/* Category Content Section */}
+      {collections?.nodes?.length > 0 ? (
+        <div className="max-w-4xl mx-auto text-center mt-12">
+          <p className="text-gray-700 text-lg leading-relaxed">
+            {getCategoryContent(category)}
+          </p>
+        </div>
+      ) : null}
+
       <div className="py-12 px-4 md:px-16">
         <div className="collections">
           {collections?.nodes?.length > 0 ? (

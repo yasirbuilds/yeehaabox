@@ -35,17 +35,17 @@ export const FOOTER = {
     {title: 'Blogs', url: '/blogs'},
     {title: 'Contact us', url: '/contact'},
   ],
-  socialCol: [
+   socialCol: [
     {
       title: 'Facebook',
-      url: '',
+      url: 'https://www.facebook.com/share/15nXqSTiwZ/?mibextid=wwXIfr',
     },
     {
       title: 'Instagram',
-      url: '',
+      url: 'https://www.instagram.com/yeehaabox?igsh=MTRuaXVqNzJ0dDdhZA==',
     },
-    {title: 'YouTube', url: ''},
-    {title: 'TikTok', url: ''},
+    {title: 'Pinterest', url: 'https://pin.it/7vTheyw9v'},
+    {title: 'TikTok', url: 'https://www.tiktok.com/@yeehaabox'},
   ],
   productCol: [
     {

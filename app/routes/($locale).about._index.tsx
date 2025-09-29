@@ -36,10 +36,31 @@ export const meta: MetaFunction = () => {
 };
 
 export async function loader(args: LoaderFunctionArgs) {
+  const {context} = args;
+  const {env} = context;
+
   // Await the critical data required to render initial state of the page
   const criticalData = await loadCriticalData(args);
 
-  return {...criticalData};
+  // Fetch Google Reviews
+  let googleReviews: any[] = [];
+  if (env.GOOGLE_PLACES_API_KEY && env.GOOGLE_PLACE_ID) {
+    try {
+      const response = await fetch(
+        `https://maps.googleapis.com/maps/api/place/details/json?place_id=${env.GOOGLE_PLACE_ID}&fields=name,rating,reviews&key=${env.GOOGLE_PLACES_API_KEY}`,
+      );
+      if (response.ok) {
+        const data: any = await response.json();
+        if (data.result && data.result.reviews) {
+          googleReviews = data.result.reviews;
+        }
+      }
+    } catch (error) {
+      console.error('Failed to fetch Google reviews:', error);
+    }
+  }
+
+  return {...criticalData, googleReviews};
 }
 
 async function loadCriticalData({context}: LoaderFunctionArgs) {
@@ -65,7 +86,7 @@ export default function About() {
       {/* <DiscoverSection /> */}
       <WhyChooseSection />
       <RecentBlogSection data={data?.blogs} />
-      <TestimonialsSection />
+    <TestimonialsSection googleReviews={data?.googleReviews} />
     </div>
   );
 }
