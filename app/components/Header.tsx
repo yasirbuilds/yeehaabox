@@ -53,7 +53,7 @@ export function Header({
         const data = await response.json();
         setCollections(data.collections.edges);
         
-        // Group collections by category
+        // Group collections by category based on metafields only
         const grouped = {
           furniture: [],
           fitness: [],
@@ -61,10 +61,7 @@ export function Header({
         };
         
         data.collections.edges.forEach(({node}: any) => {
-          const handle = node.handle.toLowerCase();
-          const title = node.title.toLowerCase();
-          
-          // Check for category metafield first (most reliable)
+          // Only check for category metafield
           const categoryMetafield = node.metafields?.find((mf: any) => 
             mf && (mf.key === 'category' || mf.key === 'collection_category')
           );
@@ -73,36 +70,13 @@ export function Header({
             const category = categoryMetafield.value.toLowerCase();
             if (category === 'furniture' && grouped.furniture.length < 10) {
               grouped.furniture.push(node);
-            } else if ((category === 'fitness' || category === 'gym') && grouped.fitness.length < 10) {
+            } else if (category === 'fitness' && grouped.fitness.length < 10) {
               grouped.fitness.push(node);
-            } else if ((category === 'pets' || category === 'pet') && grouped.pets.length < 10) {
+            } else if (category === 'pets' && grouped.pets.length < 10) {
               grouped.pets.push(node);
             }
-          } else {
-            // Fallback to improved keyword matching (exclude fitness equipment from furniture)
-            const isFitnessEquipment = handle.includes('bench') || handle.includes('rack') || handle.includes('weight') || 
-                                     handle.includes('dumbbell') || handle.includes('barbell') || handle.includes('kettlebell');
-            
-            if (handle.includes('furniture') || 
-                (handle.includes('chair') && !isFitnessEquipment) || 
-                (handle.includes('table') && !isFitnessEquipment) || 
-                handle.includes('desk') || handle.includes('sofa') || handle.includes('bed')) {
-              if (grouped.furniture.length < 10) {
-                grouped.furniture.push(node);
-              }
-            } else if (handle.includes('fitness') || handle.includes('gym') || handle.includes('boxing') || 
-                      handle.includes('exercise') || handle.includes('workout') || isFitnessEquipment ||
-                      title.includes('fitness') || title.includes('gym') || title.includes('boxing')) {
-              if (grouped.fitness.length < 10) {
-                grouped.fitness.push(node);
-              }
-            } else if (handle.includes('pet') || handle.includes('dog') || handle.includes('cat') || 
-                      handle.includes('animal') || title.includes('pet') || title.includes('dog') || title.includes('cat')) {
-              if (grouped.pets.length < 10) {
-                grouped.pets.push(node);
-              }
-            }
           }
+          // Note: Collections without proper metafields will not appear in dropdown
         });
         
         setCategoryCollections(grouped);
@@ -372,7 +346,7 @@ export function Header({
             </div>
             
             {categoryCollections[activeDropdown]?.length === 0 && (
-              <div className="text-center py-12">
+              <div className="text-center py-">
                 <div className="flex flex-col items-center space-y-4">
                   <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center">
                     <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

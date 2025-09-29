@@ -199,6 +199,13 @@ export const HEADER_COLLECTIONS_QUERY = `#graphql
           id
           title
           handle
+          metafields(identifiers: [
+            {namespace: "custom", key: "category"},
+            {namespace: "custom", key: "collection_category"}
+          ]) {
+            key
+            value
+          }
         }
       }
     }

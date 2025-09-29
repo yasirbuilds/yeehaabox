@@ -64,9 +64,9 @@ export default function Article() {
 
   return (
     <div>
-      <HeroSection imageData={image} />
+      <HeroSection backgroundImage={image?.url} />
 
-      <div className="relative bottom-32 bg-white md:w-7/12 w-11/12 mx-auto flex flex-col items-center md:py-6 py-4 px-4">
+      <div className="relative bottom-32 bg-white shadow md:w-7/12 w-11/12 mx-auto flex flex-col items-center md:py-6 py-4 px-4">
         <div className="flex gap-2 mt-4 flex-wrap justify-center mb-4">
           {article.tags.length > 0 ? (
             article.tags.map((tag: string) => (
@@ -81,14 +81,14 @@ export default function Article() {
             <span className="text-sm text-white bg-[#F5A759] px-4 py-1">blog</span>
           )}
         </div>
-        <h1 className="font-bold md:text-5xl text-center text-2xl uppercase">{title}</h1>
+        <h1 className="font-bold md:text-5xl text-center text-2xl">{title}</h1>
 
         <h4 className="mt-5">
           {author?.name} &middot;{' '}
           <span className="text-[#8B8686]">{publishedDate}</span>
         </h4>
       </div>
-      <div className="px-4 md:px-16 relative -top-40">
+      <div className="px-4 md:px-16 relative -top-20">
         <div dangerouslySetInnerHTML={{__html: contentHtml}} className="blog" />
       </div>
     </div>

@@ -125,11 +125,11 @@ export default function CategoryCollections() {
   const getCategoryContent = (cat: string) => {
     switch (cat) {
       case 'furniture':
-        return 'Transform your living space with our premium furniture collections. From stylish sofas and dining sets to space-saving storage solutions, we offer quality pieces that combine comfort, functionality, and modern design. Each item is carefully selected to complement Australian homes and lifestyles.';
+        return 'Browse sofas, dining sets, beds, and storage designed to suit every lifestyle. With timeless designs and durable finishes, YeehaaBox brings style and comfort to your space.';
       case 'fitness':
-        return "Achieve your fitness goals with our comprehensive range of exercise equipment and accessories. Whether you're setting up a home gym or upgrading your workout routine, our collections feature everything from cardio machines to strength training equipment, designed to help you stay active and healthy.";
+        return "Discover home gym essentials, strength training equipment, activewear, and supplements that power your fitness journey. From beginners to athletes, YeehaaBox helps you train smarter.";
       case 'pets':
-        return 'Pamper your beloved pets with our extensive range of quality supplies, nutritious food, and engaging toys. From essential care items to fun accessories, our pet collections are curated to keep your furry, feathered, or scaled friends happy, healthy, and entertained throughout their lives.';
+        return 'From nutritious pet food and cozy beds to playful toys and grooming essentials, YeehaaBox is your one-stop shop for happy, healthy pets.';
       default:
         return `Explore our ${cat} collections featuring quality products with fast Australia-wide shipping.`;
     }

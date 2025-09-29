@@ -535,6 +535,7 @@ button.reset:hover:not(:has(> *)) {
 .blog p {
   margin-top: 20px;
   color: #6b6b6b;
+  font-size: 18px;
 }
 
 .blog img {

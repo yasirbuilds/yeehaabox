@@ -67,7 +67,7 @@ export default function Blogs() {
     <div>
       <HeroSection
         heading="Blogs"
-        backgroundImage="/image/Form_Image.webp"
+        backgroundImage="/image/Blog_H.webp"
       />
       <div className="md:py-20 py-10 px-4 md:px-16">
         <PaginatedResourceSection connection={blogs}>
@@ -98,13 +98,13 @@ export default function Blogs() {
                         </div>
                       )}
                       <div className="mt-3">
-                        <div className="text-sm flex items-center gap-5 mb-1">
-                          <h4 className="font-semibold text-[#171414] uppercase">
+                        <div className="text-sm flex md:justify-between items-center gap-5 mb-1">
+                          <h4 className="font-semibold text-[#171414]">
                             {article.tags?.[0] || 'blog'}
                           </h4>
                           <div className="text-[#7F7979]">{publishedDate}</div>
                         </div>
-                        <h3 className="mt-2 font-semibold text-lg transition-colors duration-300 uppercase">
+                        <h3 className="mt-2 font-semibold text-lg transition-colors duration-300">
                           {article.title}
                         </h3>
                       </div>
