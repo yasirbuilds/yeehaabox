@@ -17,7 +17,7 @@ export const MorganResellerPopup = ({
         {/* Image */}
         <div className="w-full h-[180px] md:h-[260px] relative">
           <Image
-            src="/Images/Hero_4.jpg"
+            src="/image/video_1.png"
             alt="Morgan Sports Reseller"
             width={600}
             height={260}
@@ -46,7 +46,7 @@ export const MorganResellerPopup = ({
         </div>
         {/* Content */}
         <div className="p-6 flex flex-col items-center text-center">
-          <h2 className="text-2xl md:text-3xl font-extrabold text-[#F5A759] !mb-3 uppercase tracking-wide">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-[#F5A759] !mb-3 tracking-wide">
             Authorised Morgan Sports Reseller
           </h2>
           <p className="text-lg font-semibold text-gray-800 !mb-3">
