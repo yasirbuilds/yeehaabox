@@ -30,6 +30,14 @@ const slides = [
     buttonText: 'Browse Pet Supplies',
     link: '/categories/pets',
   },
+  {
+    img: '/image/Yeeha-Hero-4.webp',
+    title: 'Give Your Pets the Care They Deserve',
+    subtitle: 'with Premium Food, Toys & Essentials in Australia',
+    desc: 'From nutritious meals to cozy beds, fun toys, and grooming supplies, Yeehaa Box is your trusted pet store for happy, healthy pets. Shop the best brands, curated with love.',
+    buttonText: 'Browse Pet Supplies',
+    link: '/categories/pets',
+  },
 ];
 
 const HomeHeroSection = () => {
