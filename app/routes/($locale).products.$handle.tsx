@@ -26,7 +26,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const productDescription = product?.seo?.description || product?.description || `${productTitle} - Premium boxing equipment from Australia's leading sports gear retailer.`;
   
   return [
-    {title: `${productTitle} | YeehaaBox Australia - Premium Boxing Equipment`},
+    {title: `${productTitle} | Yeehaa Box Australia - Premium Boxing Equipment`},
     {
       name: 'description',
       content: `${productDescription} Australian owned and operated. Fast shipping across Australia. Shop premium boxing gear in Sydney and nationwide.`,
@@ -39,14 +39,14 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
       rel: 'canonical',
       href: `https://www.yeehaabox.com/products/${data?.product.handle}`,
     },
-    {property: 'og:title', content: `${productTitle} | YeehaaBox Australia`},
+    {property: 'og:title', content: `${productTitle} | Yeehaa Box Australia`},
     {property: 'og:description', content: productDescription},
     {property: 'og:type', content: 'product'},
     {property: 'og:url', content: `https://www.yeehaabox.com/products/${data?.product.handle}`},
     {property: 'og:image', content: product?.media?.nodes?.[0]?.image?.url || 'https://www.yeehaabox.com/Images/Logo.png'},
     {property: 'og:image:alt', content: product?.media?.nodes?.[0]?.image?.altText || productTitle},
     {name: 'twitter:card', content: 'summary_large_image'},
-    {name: 'twitter:title', content: `${productTitle} | YeehaaBox Australia`},
+    {name: 'twitter:title', content: `${productTitle} | Yeehaa Box Australia`},
     {name: 'twitter:description', content: productDescription},
     {name: 'twitter:image', content: product?.media?.nodes?.[0]?.image?.url || 'https://www.yeehaabox.com/Images/Logo.png'},
   ];
@@ -137,11 +137,11 @@ function generateProductSchema(product: any, selectedVariant: any) {
     "sku": selectedVariant?.sku || product.id,
     "brand": {
       "@type": "Brand",
-      "name": product.vendor || "YeehaaBox"
+      "name": product.vendor || "Yeehaa Box"
     },
     "manufacturer": {
       "@type": "Organization",
-      "name": "YeehaaBox",
+      "name": "Yeehaa Box",
       "url": "https://www.yeehaabox.com"
     },
     "url": `https://www.yeehaabox.com/products/${product.handle}`,
@@ -155,7 +155,7 @@ function generateProductSchema(product: any, selectedVariant: any) {
       "availability": selectedVariant?.availableForSale ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       "seller": {
         "@type": "Organization",
-        "name": "YeehaaBox",
+        "name": "Yeehaa Box",
         "url": "https://www.yeehaabox.com"
       },
       "shippingDetails": {

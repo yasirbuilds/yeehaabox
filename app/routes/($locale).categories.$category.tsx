@@ -23,21 +23,21 @@ export const meta: MetaFunction<typeof loader> = ({data, params}) => {
   const categoryTitle = category.charAt(0).toUpperCase() + category.slice(1);
 
   return [
-    {title: `${categoryTitle} Collections | YeehaaBox Australia`},
+    {title: `${categoryTitle} Collections | Yeehaa Box Australia`},
     {
       property: 'og:title',
-      content: `${categoryTitle} Collections | YeehaaBox Australia`,
+      content: `${categoryTitle} Collections | Yeehaa Box Australia`,
     },
     {
       name: 'description',
-      content: `Browse our ${categoryTitle} collections at YeehaaBox Australia. Quality products with fast nationwide shipping.`,
+      content: `Browse our ${categoryTitle} collections at Yeehaa Box Australia. Quality products with fast nationwide shipping.`,
     },
     {property: 'og:image', content: seoData.categoryPage.image},
     {property: 'og:image:width', content: '1200'},
     {property: 'og:image:height', content: '630'},
     {
       property: 'og:image:alt',
-      content: `YeehaaBox ${categoryTitle} Collections`,
+      content: `Yeehaa Box ${categoryTitle} Collections`,
     },
   ];
 };
@@ -116,11 +116,11 @@ export default function CategoryCollections() {
   const getCategoryContent = (cat: string) => {
     switch (cat) {
       case 'furniture':
-        return 'Browse sofas, dining sets, beds, and storage designed to suit every lifestyle. With timeless designs and durable finishes, YeehaaBox brings style and comfort to your space.';
+        return 'Browse sofas, dining sets, beds, and storage designed to suit every lifestyle. With timeless designs and durable finishes, Yeehaa Box brings style and comfort to your space.';
       case 'fitness':
-        return "Discover home gym essentials, strength training equipment, activewear, and supplements that power your fitness journey. From beginners to athletes, YeehaaBox helps you train smarter.";
+        return "Discover home gym essentials, strength training equipment, activewear, and supplements that power your fitness journey. From beginners to athletes, Yeehaa Box helps you train smarter.";
       case 'pets':
-        return 'From nutritious pet food and cozy beds to playful toys and grooming essentials, YeehaaBox is your one-stop shop for happy, healthy pets.';
+        return 'From nutritious pet food and cozy beds to playful toys and grooming essentials, Yeehaa Box is your one-stop shop for happy, healthy pets.';
       default:
         return `Explore our ${cat} collections featuring quality products with fast Australia-wide shipping.`;
     }

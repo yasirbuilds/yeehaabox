@@ -37,7 +37,7 @@ const PawBoxSection = () => {
           >
             PawBox is dedicated to pet parents—bringing quality beds, feeding
             essentials, and accessories that keep tails wagging. Surveys show
-            92% pet happiness satisfaction with YeehaaBox’s curated pet range.
+            92% pet happiness satisfaction with Yeehaa Box curated pet range.
           </motion.p>
           <Link to={`/categories/pets`}>
             <motion.button 

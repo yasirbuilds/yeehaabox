@@ -1,7 +1,7 @@
 export const INSPIRED_SECTION = {
-  title: 'Elevate Your Everyday Living with YeehaaBox',
+  title: 'Elevate Your Everyday Living with Yeehaa Box',
   description:
-    'From your workout sessions to cozy family dinners and playful pet moments, YeehaaBox brings the best to your doorstep.',
+    'From your workout sessions to cozy family dinners and playful pet moments, Yeehaa Box brings the best to your doorstep.',
   rightImage: '/image/Ins_Img.png',
   numberData: [
     'Premium fitness gear, furniture, and pet essentials in one place',

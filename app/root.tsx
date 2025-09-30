@@ -18,43 +18,43 @@ export function Meta() {
       <meta name="viewport" content="width=device-width,initial-scale=1" />
       
       {/* Enhanced SEO Meta Tags */}
-      <title>YeehaaBox - Premium Boxing Gloves & Gym Equipment | Professional Training Gear</title>
+      <title>Yeehaa Box - Premium Boxing Gloves & Gym Equipment | Professional Training Gear</title>
       <meta 
         name="description" 
-        content="Discover premium boxing gloves, gym equipment, and fitness accessories at YeehaaBox. Professional-grade training gear for fighters, athletes, and fitness enthusiasts. Free shipping on orders over $50." 
+        content="Discover premium boxing gloves, gym equipment, and fitness accessories at Yeehaa Box. Professional-grade training gear for fighters, athletes, and fitness enthusiasts. Free shipping on orders over $50." 
       />
       <meta 
         name="keywords" 
         content="boxing gloves, gym equipment, fitness accessories, boxing gear, training equipment, workout gear, professional boxing, fitness training, home gym, MMA gear" 
       />
-      <meta name="author" content="YeehaaBox" />
+      <meta name="author" content="Yeehaa Box" />
       <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
       <meta name="googlebot" content="index, follow" />
       
       {/* Enhanced Open Graph Tags */}
       <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="YeehaaBox" />
-      <meta property="og:title" content="YeehaaBox - Premium Boxing Gloves & Gym Equipment" />
+      <meta property="og:site_name" content="Yeehaa Box" />
+      <meta property="og:title" content="Yeehaa Box - Premium Boxing Gloves & Gym Equipment" />
       <meta 
         property="og:description" 
         content="Professional-grade boxing gloves, gym equipment, and fitness accessories. Built for fighters, athletes, and fitness enthusiasts. Shop high-performance training gear." 
       />
       <meta property="og:url" content="https://www.yeehaabox.com" />
       <meta property="og:image" content="https://www.yeehaabox.com/Images/Logo.png" />
-      <meta property="og:image:alt" content="YeehaaBox Logo - Premium Boxing Equipment" />
+      <meta property="og:image:alt" content="Yeehaa Box Logo - Premium Boxing Equipment" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:locale" content="en_US" />
       
       {/* Twitter Card Tags */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="YeehaaBox - Premium Boxing Gloves & Gym Equipment" />
+      <meta name="twitter:title" content="Yeehaa Box - Premium Boxing Gloves & Gym Equipment" />
       <meta 
         name="twitter:description" 
         content="Professional-grade boxing gloves, gym equipment, and fitness accessories. Built for fighters, athletes, and fitness enthusiasts." 
       />
       <meta name="twitter:image" content="https://www.yeehaabox.com/Images/Logo.png" />
-      <meta name="twitter:image:alt" content="YeehaaBox Logo - Premium Boxing Equipment" />
+      <meta name="twitter:image:alt" content="Yeehaa Box Logo - Premium Boxing Equipment" />
       
       {/* Favicon and Icons */}
       <link rel="icon" href="~/assets/favicon.ico" sizes="any" />
@@ -64,7 +64,7 @@ export function Meta() {
       
       {/* Theme and PWA */}
       <meta name="theme-color" content="#000000" />
-      <meta name="application-name" content="YeehaaBox" />
+      <meta name="application-name" content="Yeehaa Box" />
       <meta name="apple-mobile-web-app-title" content="YeehaaBox" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -84,7 +84,7 @@ export function Meta() {
               {
                 '@type': 'Organization',
                 '@id': 'https://www.yeehaabox.com/#organization',
-                name: 'YeehaaBox',
+                name: 'Yeehaa Box',
                 alternateName: 'Yeehaa Box',
                 url: 'https://www.yeehaabox.com',
                 logo: {
@@ -117,7 +117,7 @@ export function Meta() {
                 '@type': 'WebSite',
                 '@id': 'https://www.yeehaabox.com/#website',
                 url: 'https://www.yeehaabox.com',
-                name: 'YeehaaBox',
+                name: 'Yeehaa Box',
                 description: 'Premium boxing gloves, gym equipment, and fitness accessories for professional training',
                 publisher: {
                   '@id': 'https://www.yeehaabox.com/#organization'
@@ -131,7 +131,7 @@ export function Meta() {
               {
                 '@type': 'Store',
                 '@id': 'https://www.yeehaabox.com/#store',
-                name: 'YeehaaBox',
+                name: 'Yeehaa Box',
                 description: 'Premium boxing and fitness equipment store',
                 url: 'https://www.yeehaabox.com',
                 logo: 'https://yeehaabox.com/Images/Logo.png',
@@ -162,7 +162,7 @@ export function Meta() {
                 '@type': 'LocalBusiness',
                 '@id': 'https://www.yeehaabox.com/#localbusiness',
                 name: 'Yeehaa Box',
-                alternateName: 'YeehaaBox',
+                alternateName: 'Yeehaa Box',
                 url: 'https://www.yeehaabox.com',
                 telephone: '+61 1300 932 344',
                 email: 'info@yeehaabox.com',

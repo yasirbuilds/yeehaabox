@@ -158,7 +158,7 @@ const BusinessInfoSection = () => {
 
           <div className="relative z-10">
             <h3 className="text-4xl font-bold mb-8">
-              Why Shop with YeehaaBox?
+              Why Shop with Yeehaa Box?
             </h3>
             <div className="grid md:grid-cols-3 gap-8">
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 transform hover:scale-105">

@@ -30,7 +30,7 @@ export const meta: MetaFunction = () => {
     {property: 'og:image:height', content: '630'},
     {
       property: 'og:image:alt',
-      content: 'About YeehaaBox – Premium Fight & Fitness Gear',
+      content: 'About Yeehaa Box – Premium Fight & Fitness Gear',
     },
   ];
 };

@@ -25,7 +25,7 @@ const WhyChooseSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            Why Shop with YeehaaBox?
+            Why Shop with Yeehaa Box?
           </motion.h2>
         </motion.div>
 

@@ -45,11 +45,11 @@ export const meta: MetaFunction = () => {
     {property: 'og:image:height', content: '630'},
     {property: 'og:type', content: 'website'},
     {property: 'og:url', content: 'https://www.yeehaabox.com/'},
-    {property: 'og:site_name', content: 'YeehaaBox Australia'},
+    {property: 'og:site_name', content: 'Yeehaa Box Australia'},
     {property: 'og:locale', content: 'en_AU'},
     {
       property: 'og:image:alt',
-      content: 'YeehaaBox Australia – Premium Boxing & Gym Equipment',
+      content: 'Yeehaa Box Australia – Premium Boxing & Gym Equipment',
     },
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: seoData.home.title},

@@ -65,7 +65,7 @@ export function generateMetaTags({
     {property: 'og:type', content: type},
     {property: 'og:url', content: canonicalUrl},
     {property: 'og:image', content: ogImage},
-    {property: 'og:site_name', content: 'YeehaaBox'},
+    {property: 'og:site_name', content: 'Yeehaa Box'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: description},

@@ -8,10 +8,10 @@ import {Image} from '@shopify/hydrogen';
 
 export const meta: MetaFunction = () => {
   return [
-    {title: 'Boxing Equipment Sydney | YeehaaBox Australia - Premium Gear Delivered Fast'},
+    {title: 'Boxing Equipment Sydney | Yeehaa Box Australia - Premium Gear Delivered Fast'},
     {
       name: 'description',
-      content: 'Shop premium boxing equipment in Sydney with YeehaaBox. Australian owned store offering professional boxing gloves, gym gear, and fitness accessories. Fast Sydney delivery available.',
+      content: 'Shop premium boxing equipment in Sydney with Yeehaa Box. Australian owned store offering professional boxing gloves, gym gear, and fitness accessories. Fast Sydney delivery available.',
     },
     {
       name: 'keywords',
@@ -21,13 +21,13 @@ export const meta: MetaFunction = () => {
       rel: 'canonical',
       href: 'https://www.yeehaabox.com/sydney-boxing-equipment',
     },
-    {property: 'og:title', content: 'Boxing Equipment Sydney | YeehaaBox Australia'},
+    {property: 'og:title', content: 'Boxing Equipment Sydney | Yeehaa Box Australia'},
     {property: 'og:description', content: 'Premium boxing equipment delivered fast to Sydney. Australian owned and operated sports equipment store with professional-grade boxing gloves and gym gear.'},
     {property: 'og:type', content: 'website'},
     {property: 'og:url', content: 'https://www.yeehaabox.com/sydney-boxing-equipment'},
     {property: 'og:image', content: 'https://yeehaabox.com/Images/Home_Boxing.jpg'},
     {name: 'twitter:card', content: 'summary_large_image'},
-    {name: 'twitter:title', content: 'Boxing Equipment Sydney | YeehaaBox Australia'},
+    {name: 'twitter:title', content: 'Boxing Equipment Sydney | Yeehaa Box Australia'},
     {name: 'twitter:description', content: 'Premium boxing equipment delivered fast to Sydney. Australian owned and operated sports equipment store.'},
   ];
 };
@@ -65,7 +65,7 @@ export default function SydneyBoxingEquipment() {
               Premium Boxing Equipment in <span className="text-[#F5A759]">Sydney</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed mb-8">
-              Based in Sydney CBD, YeehaaBox is your local source for professional-grade boxing equipment. 
+              Based in Sydney CBD, Yeehaa Box is your local source for professional-grade boxing equipment. 
               We serve Sydney and surrounding areas with fast delivery and expert advice.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -86,14 +86,14 @@ export default function SydneyBoxingEquipment() {
         </div>
       </section>
 
-      {/* Why Choose YeehaaBox Section */}
+      {/* Why Choose Yeehaa Box Section */}
       <section className="py-24 px-4 md:px-16 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-8">
               <div>
                 <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-                  Why Sydney Chooses <span className="text-[#F5A759]">YeehaaBox</span>
+                  Why Sydney Chooses <span className="text-[#F5A759]">Yeehaa Box</span>
                 </h2>
                 <p className="text-lg text-gray-600 leading-relaxed">
                   We're not just another online store - we're Sydney locals who understand what fighters and fitness enthusiasts need.
@@ -287,7 +287,7 @@ export default function SydneyBoxingEquipment() {
               Trusted by Sydney's <span className="text-[#F5A759]">Boxing Community</span>
             </h2>
             <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-4xl mx-auto leading-relaxed">
-              YeehaaBox partners with leading boxing gyms across Sydney to provide premium equipment 
+              Yeehaa Box partners with leading boxing gyms across Sydney to provide premium equipment 
               for both amateur and professional fighters. Join the community that trusts our gear.
             </p>
           </div>
@@ -419,7 +419,7 @@ export default function SydneyBoxingEquipment() {
                   <div className="w-32 h-32 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-6">
                     <Image
                       src="/Images/Support.svg"
-                      alt="YeehaaBox Sydney"
+                      alt="Yeehaa Box Sydney"
                       width={64}
                       height={64}
                       className="w-16 h-16"

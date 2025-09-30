@@ -6,7 +6,7 @@ import {useVariantUrl} from '~/lib/variants';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 
 export const meta: MetaFunction<typeof loader> = () => {
-  return [{title: `YeehaaBox | Products`}];
+  return [{title: `Yeehaa Box | Products`}];
 };
 
 export async function loader(args: LoaderFunctionArgs) {

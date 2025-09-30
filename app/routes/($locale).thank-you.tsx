@@ -18,7 +18,7 @@ declare global {
 
 export const meta: MetaFunction = () => {
   return [
-    {title: 'Thank You - YeehaaBox'},
+    {title: 'Thank You - Yeehaa Box'},
     {name: 'robots', content: 'noindex'},
   ];
 };

@@ -107,7 +107,7 @@ export function PurchaseNotification() {
             <div className="flex-shrink-0">
               <Image
                 src="/image/logo.svg"
-                alt="YeehaaBox"
+                alt="Yeehaa Box"
                 width={40}
                 height={40}
                 className="w-10 h-10"

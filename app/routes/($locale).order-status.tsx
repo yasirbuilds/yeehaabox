@@ -5,7 +5,7 @@ import { trackPurchase } from '~/lib/analytics';
 
 export const meta: MetaFunction = () => {
   return [
-    { title: 'Order Confirmation - YeehaaBox' },
+    { title: 'Order Confirmation - Yeehaa Box' },
     { name: 'robots', content: 'noindex' },
   ];
 };

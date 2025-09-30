@@ -58,7 +58,7 @@ const FounderStorySectionV3 = () => {
               viewport={{ once: true }}
               transition={{ duration: 1, delay: 0.7 }}
             >
-              At YeehaaBox, we believe that your home, health, and happiness
+              At Yeehaa Box, we believe that your home, health, and happiness
               should be seamlessly connected. Born in Australia, our vision was
               simple: create an all-in-one shopping destination where families,
               fitness enthusiasts, and pet lovers can find everything they need
@@ -73,10 +73,10 @@ const FounderStorySectionV3 = () => {
               We partner with trusted Australian and global brands to ensure
               quality, durability, and style in every product. Whether you’re
               redesigning your living space, building your dream home gym, or
-              pampering your furry friend, YeehaaBox is your go-to marketplace.
+              pampering your furry friend, Yeehaa Box is your go-to marketplace.
               <br />
               <br />
-              Shop smarter. Live better. Only at YeehaaBox.
+              Shop smarter. Live better. Only at Yeehaa Box.
             </motion.p>
 
             <motion.div 

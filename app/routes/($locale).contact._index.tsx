@@ -25,7 +25,7 @@ export const meta: MetaFunction = () => {
     {property: 'og:image:height', content: '630'},
     {
       property: 'og:image:alt',
-      content: 'Contact YeehaaBox – Gym & Boxing Equipment Support',
+      content: 'Contact Yeehaa Box – Gym & Boxing Equipment Support',
     },
     {
       rel: 'canonical',

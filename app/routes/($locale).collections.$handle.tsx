@@ -33,10 +33,10 @@ import IconClose from '~/components/icons/IconClose';
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const collection = data?.collection;
   const collectionTitle = collection?.title ?? '';
-  const collectionDescription = collection?.description || `Shop premium ${collectionTitle.toLowerCase()} at YeehaaBox Australia. Professional-grade boxing and fitness equipment with fast Australia-wide shipping. Australian owned and operated with quality guaranteed.`;
+  const collectionDescription = collection?.description || `Shop premium ${collectionTitle.toLowerCase()} at Yeehaa Box Australia. Professional-grade boxing and fitness equipment with fast Australia-wide shipping. Australian owned and operated with quality guaranteed.`;
   
   return [
-    {title: `${collectionTitle} Collection | YeehaaBox Australia - Premium Boxing Equipment`},
+    {title: `${collectionTitle} Collection | Yeehaa Box Australia - Premium Boxing Equipment`},
     {
       name: 'description',
       content: `${collectionDescription} Browse our complete ${collectionTitle.toLowerCase()} collection with detailed product information, specifications, and Australian warranty coverage.`,
@@ -49,13 +49,13 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
       rel: 'canonical',
       href: `https://www.yeehaabox.com/collections/${collection?.handle}`,
     },
-    {property: 'og:title', content: `${collectionTitle} Collection | YeehaaBox Australia`},
+    {property: 'og:title', content: `${collectionTitle} Collection | Yeehaa Box Australia`},
     {property: 'og:description', content: collectionDescription},
     {property: 'og:type', content: 'website'},
     {property: 'og:url', content: `https://www.yeehaabox.com/collections/${collection?.handle}`},
     {property: 'og:image', content: 'https://yeehaabox.com/Images/Col_Ban_1.webp'},
     {name: 'twitter:card', content: 'summary_large_image'},
-    {name: 'twitter:title', content: `${collectionTitle} Collection | YeehaaBox Australia`},
+    {name: 'twitter:title', content: `${collectionTitle} Collection | Yeehaa Box Australia`},
     {name: 'twitter:description', content: collectionDescription},
   ];
 };
