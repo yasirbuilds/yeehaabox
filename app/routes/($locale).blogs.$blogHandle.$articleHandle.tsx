@@ -66,7 +66,7 @@ export default function Article() {
     <div>
       <HeroSection backgroundImage={image?.url} />
 
-      <div className="relative bottom-32 bg-white shadow md:w-7/12 w-11/12 mx-auto flex flex-col items-center md:py-6 py-4 px-4">
+      <div className="relative bottom-32 bg-white rounded-lg shadow md:w-7/12 w-10/12 mx-auto flex flex-col items-center md:py-6 py-4 px-4">
         <div className="flex gap-2 mt-4 flex-wrap justify-center mb-4">
           {article.tags.length > 0 ? (
             article.tags.map((tag: string) => (

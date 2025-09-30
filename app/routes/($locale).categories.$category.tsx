@@ -1,9 +1,8 @@
 import {useLoaderData, Link, MetaFunction} from '@remix-run/react';
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {getPaginationVariables, Image} from '@shopify/hydrogen';
+import {Image} from '@shopify/hydrogen';
 import {seoData} from '~/lib/seoData';
 import HeroSection from '~/components/sections/HeroSection';
-import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {COLLECTIONS_BY_CATEGORY_QUERY} from '~/lib/queries';
 
 type CollectionFragment = {
@@ -63,28 +62,20 @@ export async function loader(args: LoaderFunctionArgs) {
  */
 async function loadCriticalData({
   context,
-  request,
   category,
 }: LoaderFunctionArgs & {category: string}) {
-  const paginationVariables = getPaginationVariables(request, {
-    pageBy: 100,
-  });
-
   const [{collections}] = await Promise.all([
     context.storefront.query(COLLECTIONS_BY_CATEGORY_QUERY, {
-      variables: paginationVariables,
+      variables: { first: 250 }, // Get all collections at once
     }),
   ]);
 
   // Filter collections by category metafield
-  const filteredCollections = {
-    ...collections,
-    nodes: collections.nodes.filter(
-      (node: any) =>
-        node.categoryMetafield?.value ===
-        category.charAt(0).toUpperCase() + category.slice(1),
-    ),
-  };
+  const filteredCollections = collections.nodes.filter(
+    (node: any) =>
+      node.categoryMetafield?.value ===
+      category.charAt(0).toUpperCase() + category.slice(1),
+  );
 
   return {collections: filteredCollections};
 }
@@ -153,25 +144,16 @@ export default function CategoryCollections() {
 
       <div className="py-12 px-4 md:px-16">
         <div className="collections">
-          {collections?.nodes?.length > 0 ? (
-            <PaginatedResourceSection
-              connection={collections}
-              resourcesClassName="collections-gri grid xl:grid-cols-4 gap-4"
-            >
-              {({
-                node: collection,
-                index,
-              }: {
-                node: CollectionFragment;
-                index: number;
-              }) => (
+          {collections && collections.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+              {collections.map((collection: CollectionFragment, index: number) => (
                 <CollectionItem
                   key={collection.id}
                   collection={collection}
                   index={index}
                 />
-              )}
-            </PaginatedResourceSection>
+              ))}
+            </div>
           ) : (
             <div className="text-center py-12">
               <p className="text-gray-500 text-lg">

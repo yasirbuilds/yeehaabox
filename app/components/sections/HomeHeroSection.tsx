@@ -100,7 +100,7 @@ const HomeHeroSection = () => {
                   }}
                 >
                   <motion.h1 
-                    className="md:!text-6xl !text-3xl text-white !mb-5"
+                    className="md:!text-6xl text-white !mb-5 hidden md:block"
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ 
                       opacity: selectedIndex === idx ? 1 : 0, 
@@ -114,6 +114,22 @@ const HomeHeroSection = () => {
                   >
                     {slide.title} <br />
                     <span className="!w-5/12 md:w-full">{slide.subtitle}</span>
+                  </motion.h1>
+                  <motion.h1 
+                    className="!text-3xl text-white !mb-5 md:hidden"
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ 
+                      opacity: selectedIndex === idx ? 1 : 0, 
+                      y: selectedIndex === idx ? 0 : 30 
+                    }}
+                    transition={{ 
+                      duration: 0.6, 
+                      delay: selectedIndex === idx ? 0.4 : 0,
+                      ease: "easeOut"
+                    }}
+                  >
+                    {slide.title} 
+                    <span className="!w-5/12 md:w-full ml-2">{slide.subtitle}</span>
                   </motion.h1>
                   <motion.p 
                     className="md:text-2xl text-base text-white !mb-7 md:w-10/12"
