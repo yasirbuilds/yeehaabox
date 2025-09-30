@@ -7,7 +7,7 @@ import {motion} from 'framer-motion';
 
 const slides = [
   {
-    img: '/image/Yeeha-Hero.webp',
+    img: '/image/Home_Hero_1.png',
     title: 'Transform Your Workouts with Australia’s',
     subtitle: 'Best Home Gym Equipment & Fitness Gear',
     desc: 'From dumbbells and resistance bands to cardio machines and performance apparel, YeehaaBox makes it easy to build your dream home gym. Discover high-quality fitness equipment trusted by Australians.',
@@ -66,7 +66,7 @@ const HomeHeroSection = () => {
 
   return (
     <motion.section 
-      className="relative md:h-screen h-[60vh] overflow-hidden mx-4 md:mx-12 rounded-2xl mt-4"
+      className="relative md:h-screen h-[70vh] overflow-hidden mx-4 md:mx-12 rounded-2xl mt-4"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
@@ -76,7 +76,7 @@ const HomeHeroSection = () => {
           {/* Slider images */}
           {slides.map((slide, idx) => (
             <div
-              className={`embla__slide flex-shrink-0 w-full h-[60vh] md:h-screen md:bg-right bg-no-repeat ${
+              className={`embla__slide flex-shrink-0 w-full h-[70vh] md:h-screen md:bg-right bg-no-repeat ${
                 idx === 0 ? 'md:bg-center' : 'md:bg-center bg-bottom'
               }`}
               key={slide.img}
@@ -86,7 +86,7 @@ const HomeHeroSection = () => {
               }}
             >
               {/* Overlay content */}
-              <div className="flex flex-col justify-center h-full md:pl-16 pl-4 pb-6 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/80">
+              <div className="flex flex-col justify-center h-full md:pl-16 px-4 md:px-0 pb-6 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/80">
                 <motion.div
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ 
@@ -100,7 +100,7 @@ const HomeHeroSection = () => {
                   }}
                 >
                   <motion.h1 
-                    className="md:!text-6xl !text-4xl text-white !mb-5"
+                    className="md:!text-6xl !text-3xl text-white !mb-5"
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ 
                       opacity: selectedIndex === idx ? 1 : 0, 
@@ -116,7 +116,7 @@ const HomeHeroSection = () => {
                     <span className="!w-5/12 md:w-full">{slide.subtitle}</span>
                   </motion.h1>
                   <motion.p 
-                    className="md:text-2xl text-lg text-white !mb-7 md:w-10/12"
+                    className="md:text-2xl text-base text-white !mb-7 md:w-10/12"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ 
                       opacity: selectedIndex === idx ? 1 : 0, 

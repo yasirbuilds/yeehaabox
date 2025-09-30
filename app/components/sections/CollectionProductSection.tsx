@@ -189,7 +189,7 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <h2 className="md:text-[42px] text-4xl">Our Bestsellers</h2>
+          <h2 className="md:text-[42px] text-3xl">Our Bestsellers</h2>
           <p className="text-[#0C0E12]/65">
             Handpicked favorites loved by thousands of customers.
           </p>
@@ -272,7 +272,7 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
           </div>
 
           <motion.div 
-            className="flex justify-center"
+            className="flex justify-center mt-16 md:mt-0"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

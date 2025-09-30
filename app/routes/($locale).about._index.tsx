@@ -86,6 +86,7 @@ export default function About() {
       {/* <DiscoverSection /> */}
       <WhyChooseSection />
       <RecentBlogSection data={data?.blogs} />
+      <div className='mt-8 md:mt-0'></div>
     <TestimonialsSection googleReviews={data?.googleReviews} />
     </div>
   );

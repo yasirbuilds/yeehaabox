@@ -144,7 +144,7 @@ export default function CategoryCollections() {
 
       {/* Category Content Section */}
       {collections?.nodes?.length > 0 ? (
-        <div className="max-w-4xl mx-auto text-center mt-12">
+        <div className="max-w-4xl mx-auto text-center mt-12 px-4 md:px-0">
           <p className="text-gray-700 text-lg leading-relaxed">
             {getCategoryContent(category)}
           </p>

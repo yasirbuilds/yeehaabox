@@ -26,7 +26,7 @@ const FeaturedCategoriesSection: React.FC<ShopCategorySectionProps> = ({
     ?.filter((collection) => collection.handle !== 'frontpage');
   return (
     <motion.section 
-      className="py-12 px-4 md:px-16"
+      className="py-20 px-4 md:px-16"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.3 }}
@@ -39,7 +39,7 @@ const FeaturedCategoriesSection: React.FC<ShopCategorySectionProps> = ({
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.8, delay: 0.2 }}
       >
-        <h2 className="md:text-[42px] text-4xl">Shop by Category</h2>
+        <h2 className="md:text-[42px] text-3xl">Shop by Category</h2>
         <p className="text-[#0C0E12]/65 md:w-8/12">
           Gear up with premium fitness equipment, apparel, and supplements; redefine your living space with modern, functional furniture and treat your furry friends with quality food, toys, and care essentials.
         </p>

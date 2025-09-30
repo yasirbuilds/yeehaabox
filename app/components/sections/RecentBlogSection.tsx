@@ -84,7 +84,7 @@ const RecentBlogSection: React.FC<RecentBlogSectionProps> = ({data}) => {
         <h2 className="text-[42px] text-center hidden md:block">
           Check Our Recent Articles
         </h2>
-        <h2 className="text-4xl md:hidden">
+        <h2 className="text-3xl md:hidden">
           Check Our <br />
           Recent Articles
         </h2>

@@ -12,7 +12,7 @@ const CollectionSection = () => {
     >
       <div className="flex flex-col md:flex-row gap-8">
         <motion.div 
-          className="md:w-1/2 md:h-[760px] h-[400px]"
+          className="md:w-1/2 md:h-[760px] h-[350px]"
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -57,7 +57,7 @@ const CollectionSection = () => {
         </motion.div>
 
         <motion.div 
-          className="md:w-1/2 md:h-[730px] h-[600px] space-y-8"
+          className="md:w-1/2 md:h-[730px] h-[700px] space-y-8"
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}

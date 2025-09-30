@@ -41,26 +41,26 @@ export default function Categories() {
     <>
       <HeroSection heading="All Categories" backgroundImage="/Images/Shop_Hero.jpg" />
 
-      <div className="md:mx-10 mx-5 grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 py-12">
-        {categoriesData.map((category, index) => (
-          <Link
-            className="collection-item mb-6 h-[400px]"
-            key={index}
-            to={`${category.to}`}
-            prefetch="intent"
-          >
-            <div className="h-[380px] flex items-center justify-center overflow-hidden">
-              <img
-                alt={category.name}
-                src={category.image}
-                className="!object-cover w-full h-full !rounded-xl"
-              />
-            </div>
-            <h4 className="md:text-xl text-lg font-semibold text-center">
-              {category.name}
-            </h4>
-          </Link>
-        ))}
+      <div className="py-12 px-4 md:px-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+          {categoriesData.map((category, index) => (
+            <Link
+              className="collection-item mb-6"
+              key={index}
+              to={`${category.to}`}
+              prefetch="intent"
+            >
+              <div 
+                className="border border-[#DEDEDE] md:h-[400px] h-[300px] rounded-lg bg-cover bg-center bg-no-repeat"
+                style={{backgroundImage: `url(${category.image})`}}
+              >
+              </div>
+              <h4 className="md:text-xl text-lg font-semibold text-[#171414] mb-1 mt-3 text-center">
+                {category.name}
+              </h4>
+            </Link>
+          ))}
+        </div>
       </div>
     </>
   );
