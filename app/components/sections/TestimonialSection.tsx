@@ -32,6 +32,8 @@ const TestimonialsSection = ({googleReviews}: TestimonialsSectionProps) => {
       slidesToScroll: 1,
       align: 'start',
       containScroll: 'trimSnaps',
+      skipSnaps: false,
+      dragFree: false,
     },
     [
       Autoplay({
@@ -105,18 +107,18 @@ const TestimonialsSection = ({googleReviews}: TestimonialsSectionProps) => {
 
       {/* Responsive Carousel */}
       <div className="embla overflow-hidden" ref={emblaRef}>
-        <div className="embla__container flex gap-4 md:gap-6 pb-6 md:pb-8 pt-4">
+        <div className="embla__container flex pb-6 md:pb-10 pt-4" style={{ gap: '1rem' }}>
           {reviews.map((item, index) => (
             <motion.div
               key={index}
-              className="embla__slide flex-shrink-0 w-[83.33%] md:w-[33.33%]" // 1.2 cards on mobile, 2 cards on desktop
+              className="embla__slide flex-shrink-0 w-[83.33%] md:w-[33.33%] mr-4 md:mr-6" // 1.2 cards on mobile, 3 cards on desktop with consistent margin
               initial={{opacity: 0, y: 30}}
               whileInView={{opacity: 1, y: 0}}
               viewport={{once: true}}
               transition={{delay: index * 0.1}}
             >
               <div className="relative h-64 md:h-80"> {/* Responsive height */}
-                <div className="relative bg-white rounded-2xl p-6 md:p-8 shadow-lg md:shadow-xl hover:shadow-2xl transition-all duration-300 border-l-8 border-[#F5A759] h-full flex flex-col">
+                <div className="relative bg-white rounded-2xl p-6 md:p-8 shadow-lg md:shadow-xl hover:shadow-xl transition-all duration-300 border-l-8 border-[#F5A759] h-full flex flex-col">
                   <p className="text-[#133240] text-sm md:text-base leading-relaxed font-medium italic flex-1 mb-4 md:mb-6">
                     {/* Show truncated text on mobile, full text on desktop */}
                     <span className="md:hidden">{truncateText(item.review, 200)}</span>
