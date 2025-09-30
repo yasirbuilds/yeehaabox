@@ -88,7 +88,7 @@ export default function CategoryCollections() {
   const getHeroImage = (cat: string) => {
     switch (cat) {
       case 'pets':
-        return '/image/pet_cat.jpg';
+        return '/image/pet_cat.webp';
       case 'fitness':
         return '/image/fitness_cat.jpg';
       case 'furniture':
