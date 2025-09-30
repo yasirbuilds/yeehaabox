@@ -56,13 +56,13 @@ const JoinSection = () => {
       transition={{ duration: 0.8 }}
     >
       <motion.div 
-        className="md:min-h-screen min-h-[400px] bg-[url('/image/Join_Img.png')] bg-cover bg-center rounded-2xl"
+        className="md:min-h-[80vh] min-h-[400px] bg-[url('/image/Join_Img.png')] bg-cover bg-center rounded-2xl"
         initial={{ scale: 0.95 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 1, ease: "easeOut" }}
       >
-        <div className="md:min-h-screen min-h-[400px] flex flex-col justify-end md:px-8 px-4 md:pb-10 pb-6 md:w-7/12">
+        <div className="md:min-h-[80vh] min-h-[400px] flex flex-col justify-end md:px-8 px-4 md:pb-10 pb-6 md:w-7/12">
           <motion.h2 
             className="md:text-6xl text-3xl"
             initial={{ opacity: 0, y: 50 }}

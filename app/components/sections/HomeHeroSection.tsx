@@ -7,7 +7,7 @@ import {motion} from 'framer-motion';
 
 const slides = [
   {
-    img: '/image/Home_Hero_1.png',
+    img: '/image/Yeeha-Hero.webp',
     title: 'Transform Your Workouts with Australia’s',
     subtitle: 'Best Home Gym Equipment & Fitness Gear',
     desc: 'From dumbbells and resistance bands to cardio machines and performance apparel, YeehaaBox makes it easy to build your dream home gym. Discover high-quality fitness equipment trusted by Australians.',
@@ -15,7 +15,7 @@ const slides = [
     link: '/categories/fitness',
   },
   {
-    img: '/image/Home_Hero_2.jpg',
+    img: '/image/Yeeha-Hero-2.webp',
     title: 'Redefine Your Living Spaces with Modern,',
     subtitle: 'Affordable & Stylish Furniture in Australia',
     desc: 'Upgrade your home with beautifully designed sofas, dining sets, beds, and smart storage solutions. At YeehaaBox, we bring functional, durable, and stylish furniture to every room.',
@@ -23,7 +23,7 @@ const slides = [
     link: '/categories/furniture',
   },
   {
-    img: '/image/Home_Hero_3.jpg',
+    img: '/image/Yeeha-Hero-3.webp',
     title: 'Give Your Pets the Care They Deserve',
     subtitle: 'with Premium Food, Toys & Essentials in Australia',
     desc: 'From nutritious meals to cozy beds, fun toys, and grooming supplies, YeehaaBox is your trusted pet store for happy, healthy pets. Shop the best brands, curated with love.',
@@ -86,7 +86,7 @@ const HomeHeroSection = () => {
               }}
             >
               {/* Overlay content */}
-              <div className="flex flex-col justify-center h-full md:pl-16 px-4 md:px-0 pb-6 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/80">
+              {/* <div className="flex flex-col justify-center h-full md:pl-16 px-4 md:px-0 pb-6">
                 <motion.div
                   initial={{ opacity: 0, y: 40 }}
                   animate={{ 
@@ -170,7 +170,7 @@ const HomeHeroSection = () => {
                     </Link>
                   </motion.div>
                 </motion.div>
-              </div>
+              </div> */}
             </div>
           ))}
         </div>

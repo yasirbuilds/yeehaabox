@@ -80,8 +80,8 @@ export default function About() {
       <HeroSection heading="About Us" backgroundImage="/image/Abt_Img.jpg" />
       <FounderStorySectionV3 />
       <FurnisySection />
-      <PawBoxSection />
       <SideBySideSection />
+      <PawBoxSection />
       {/* <TrainingTipSection /> */}
       {/* <DiscoverSection /> */}
       <WhyChooseSection />

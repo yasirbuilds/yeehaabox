@@ -25,7 +25,7 @@ const TestimonialsSection = ({googleReviews}: TestimonialsSectionProps) => {
         }))
       : [...TESTIMONIAL_SECTION];
 
-  // Embla carousel for mobile
+  // Responsive Embla carousel for both mobile and desktop
   const [emblaRef] = useEmblaCarousel(
     {
       loop: true,
@@ -103,87 +103,41 @@ const TestimonialsSection = ({googleReviews}: TestimonialsSectionProps) => {
         </motion.button>
       </div>
 
-      {/* Mobile Carousel */}
-      <div className="md:hidden">
-        <div className="embla overflow-hidden" ref={emblaRef}>
-          <div className="embla__container flex gap-4 pb-6 pt-4">
-            {reviews.map((item, index) => (
-              <motion.div
-                key={index}
-                className="embla__slide flex-shrink-0 w-[83.33%]" // This gives us 1.2 cards visible (100/1.2 = 83.33)
-                initial={{opacity: 0, y: 30}}
-                whileInView={{opacity: 1, y: 0}}
-                viewport={{once: true}}
-                transition={{delay: index * 0.1}}
-              >
-                <div className="relative h-64"> {/* Fixed height for mobile cards */}
-                  <div className="relative bg-white rounded-2xl p-6 shadow-lg border-l-8 border-[#F5A759] h-full flex flex-col">
-                    <p className="text-[#133240] text-sm leading-relaxed font-medium italic flex-1 mb-4">
-                      {truncateText(item.review, 200)} {/* Truncate at 120 characters */}
-                    </p>
-                    <div className="flex items-center gap-3 mt-auto">
-                      <img
-                        src={item.avatar}
-                        alt={`${item.name} avatar`}
-                        className="w-12 h-12 rounded-full object-cover"
-                        onError={(e) => {
-                          e.currentTarget.src = '/Images/avatar.png';
-                        }}
-                      />
-                      <div>
-                        <h4 className="font-bold text-[#133240] mb-1 text-base">
-                          {item.name}
-                        </h4>
-                        <div className="flex gap-1">
-                          {item.starImage.slice(0, 5).map((_, i) => (
-                            <span key={i} className="text-yellow-400 text-sm">
-                              ★
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Desktop Masonry Layout */}
-      <div className="max-w-7xl mx-auto hidden md:block">
-        <div className="columns-1 md:columns-2 gap-8 space-y-8">
+      {/* Responsive Carousel */}
+      <div className="embla overflow-hidden" ref={emblaRef}>
+        <div className="embla__container flex gap-4 md:gap-6 pb-6 md:pb-8 pt-4">
           {reviews.map((item, index) => (
             <motion.div
               key={index}
-              className="break-inside-avoid mb-8"
+              className="embla__slide flex-shrink-0 w-[83.33%] md:w-[33.33%]" // 1.2 cards on mobile, 2 cards on desktop
               initial={{opacity: 0, y: 30}}
               whileInView={{opacity: 1, y: 0}}
               viewport={{once: true}}
               transition={{delay: index * 0.1}}
             >
-              <div className="relative">
-                <div className="relative bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 border-l-8 border-[#F5A759]">
-                  <p className="text-[#133240] !mb-6 text-base leading-relaxed font-medium italic">
-                    {item.review}
+              <div className="relative h-64 md:h-80"> {/* Responsive height */}
+                <div className="relative bg-white rounded-2xl p-6 md:p-8 shadow-lg md:shadow-xl hover:shadow-2xl transition-all duration-300 border-l-8 border-[#F5A759] h-full flex flex-col">
+                  <p className="text-[#133240] text-sm md:text-base leading-relaxed font-medium italic flex-1 mb-4 md:mb-6">
+                    {/* Show truncated text on mobile, full text on desktop */}
+                    <span className="md:hidden">{truncateText(item.review, 200)}</span>
+                    <span className="hidden md:block">{truncateText(item.review, 300)}</span>
                   </p>
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-3 md:gap-4 mt-auto">
                     <img
                       src={item.avatar}
                       alt={`${item.name} avatar`}
-                      className="w-16 h-16 rounded-full object-cover"
+                      className="w-12 h-12 md:w-16 md:h-16 rounded-full object-cover"
                       onError={(e) => {
                         e.currentTarget.src = '/Images/avatar.png';
                       }}
                     />
                     <div>
-                      <h4 className="font-bold text-[#133240] mb-1 text-lg">
+                      <h4 className="font-bold text-[#133240] mb-1 text-base md:text-lg">
                         {item.name}
                       </h4>
                       <div className="flex gap-1">
                         {item.starImage.slice(0, 5).map((_, i) => (
-                          <span key={i} className="text-yellow-400 text-lg">
+                          <span key={i} className="text-yellow-400 text-sm md:text-lg">
                             ★
                           </span>
                         ))}

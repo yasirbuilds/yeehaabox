@@ -5,7 +5,7 @@ import {motion} from 'framer-motion';
 const PawBoxSection = () => {
   return (
     <motion.section 
-      className="py-12 px-4 md:px-16 flex flex-col md:flex-row justify-between items-center md:gap-16 gap-8"
+      className="py-12 px-4 md:px-16 flex flex-col md:flex-row-reverse justify-between items-center md:gap-16 gap-8"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
