@@ -70,7 +70,7 @@ const PawBoxSection = () => {
             transition={{ duration: 0.6, delay: 0.5 }}
           >
             <Image
-              src="/image/pawbox.jpg"
+              src="/image/pawbox_.png"
               alt=""
               width={500}
               height={440}

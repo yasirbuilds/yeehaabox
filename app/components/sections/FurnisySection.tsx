@@ -84,7 +84,7 @@ const FurnisySection = () => {
               alt=""
               width={500}
               height={440}
-              className="h-full w-full object-cover !rounded-xl"
+              className="h-full w-full object- !rounded-xl"
             />
           </motion.div>
         </div>

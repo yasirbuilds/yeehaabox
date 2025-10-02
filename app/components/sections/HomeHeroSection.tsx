@@ -74,7 +74,7 @@ const HomeHeroSection = () => {
 
   return (
     <motion.section 
-      className="relative md:h-screen h-[23vh] overflow-hidden mx-4 md:mx-12 rounded-2xl mt-4"
+      className="relative md:h-[70vh] h-[23vh] overflow-hidden mx-4 md:mx-12 rounded-2xl mt-4"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
@@ -84,7 +84,7 @@ const HomeHeroSection = () => {
           {/* Slider images */}
           {slides.map((slide, idx) => (
             <div
-              className={`embla__slide flex-shrink-0 w-full h-[23vh] md:h-screen md:bg-right bg-no-repeat bg-center`}
+              className={`embla__slide flex-shrink-0 w-full h-[23vh] md:h-[90vh] md:bg-right bg-no-repeat bg-center`}
               key={slide.img}
               style={{
                 backgroundImage: `url('${slide.img}')`,

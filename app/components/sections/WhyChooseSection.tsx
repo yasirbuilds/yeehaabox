@@ -4,7 +4,7 @@ import {motion} from 'framer-motion';
 const WhyChooseSection = () => {
   return (
     <motion.section 
-      className="md:mt-60 py-16 px-4 md:px-16 bg-gradient-to-br from-blue-50 to-white"
+      className="py-16 px-4 md:px-16 bg-gradient-to-br from-blue-[#F5A759] to-white"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
