@@ -7,7 +7,7 @@ const TrainingTipSection = () => {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center bg-[#FD6E0E] text-white px-6 py-2 rounded-full !mb-4">
+          <div className="inline-flex items-center bg-[#F5A759] text-white px-6 py-2 rounded-full !mb-4">
             <span className="text-sm font-semibold uppercase tracking-wide">
               Training Guide
             </span>
@@ -30,7 +30,7 @@ const TrainingTipSection = () => {
             {/* Training Essentials Card */}
             <div className="bg-white rounded-3xl p-8 shadow-all border border-gray-100">
               <div className="flex items-center mb-6">
-                <div className="bg-[#FD6E0E] rounded-full p-3 mr-4">
+                <div className="bg-[#F5A759] rounded-full p-3 mr-4">
                   <Dumbbell className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -42,25 +42,25 @@ const TrainingTipSection = () => {
               </div>
               <div className="grid gap-4">
                 <div className="flex items-center p-3 bg-gray-50 rounded-xl">
-                  <div className="w-2 h-2 bg-[#FD6E0E] rounded-full mr-3"></div>
+                  <div className="w-2 h-2 bg-[#F5A759] rounded-full mr-3"></div>
                   <p className="text-[#171414]">
                     Warm up 5-10 minutes before each session
                   </p>
                 </div>
                 <div className="flex items-center p-3 bg-gray-50 rounded-xl">
-                  <div className="w-2 h-2 bg-[#FD6E0E] rounded-full mr-3"></div>
+                  <div className="w-2 h-2 bg-[#F5A759] rounded-full mr-3"></div>
                   <p className="text-[#171414]">
                     Start with 15-20 minute sessions, gradually increase
                   </p>
                 </div>
                 <div className="flex items-center p-3 bg-gray-50 rounded-xl">
-                  <div className="w-2 h-2 bg-[#FD6E0E] rounded-full mr-3"></div>
+                  <div className="w-2 h-2 bg-[#F5A759] rounded-full mr-3"></div>
                   <p className="text-[#171414]">
                     Focus on form over power – technique builds strength
                   </p>
                 </div>
                 <div className="flex items-center p-3 bg-gray-50 rounded-xl">
-                  <div className="w-2 h-2 bg-[#FD6E0E] rounded-full mr-3"></div>
+                  <div className="w-2 h-2 bg-[#F5A759] rounded-full mr-3"></div>
                   <p className="text-[#171414]">
                     Train 3-4 times weekly with rest days between intense
                     sessions
@@ -72,7 +72,7 @@ const TrainingTipSection = () => {
             {/* Safe Setup Card */}
             <div className="bg-white rounded-3xl p-8 shadow-all border border-gray-100">
               <div className="flex items-center mb-6">
-                <div className="bg-[#FD6E0E] rounded-full p-3 mr-4">
+                <div className="bg-[#F5A759] rounded-full p-3 mr-4">
                   <Home className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -84,26 +84,26 @@ const TrainingTipSection = () => {
               </div>
               <div className="grid gap-4">
                 <div className="flex items-start p-3 bg-gray-50 rounded-xl">
-                  <div className="w-2 h-2 bg-[#FD6E0E] rounded-full mr-3 mt-2"></div>
+                  <div className="w-2 h-2 bg-[#F5A759] rounded-full mr-3 mt-2"></div>
                   <p className="text-[#171414]">
                     Ensure 2 metres clearance around all equipment
                   </p>
                 </div>
                 <div className="flex items-start p-3 bg-gray-50 rounded-xl">
-                  <div className="w-2 h-2 bg-[#FD6E0E] rounded-full mr-3 mt-2"></div>
+                  <div className="w-2 h-2 bg-[#F5A759] rounded-full mr-3 mt-2"></div>
                   <p className="text-[#171414]">
                     Secure mounting essential for heavy bags – get professional
                     help if unsure
                   </p>
                 </div>
                 <div className="flex items-start p-3 bg-gray-50 rounded-xl">
-                  <div className="w-2 h-2 bg-[#FD6E0E] rounded-full mr-3 mt-2"></div>
+                  <div className="w-2 h-2 bg-[#F5A759] rounded-full mr-3 mt-2"></div>
                   <p className="text-[#171414]">
                     Use mats for floor protection and joint safety
                   </p>
                 </div>
                 <div className="flex items-start p-3 bg-gray-50 rounded-xl">
-                  <div className="w-2 h-2 bg-[#FD6E0E] rounded-full mr-3 mt-2"></div>
+                  <div className="w-2 h-2 bg-[#F5A759] rounded-full mr-3 mt-2"></div>
                   <p className="text-[#171414]">
                     Store gloves in ventilated areas to prevent moisture buildup
                   </p>
@@ -117,7 +117,7 @@ const TrainingTipSection = () => {
             {/* Effective Sessions Card */}
             <div className="bg-white rounded-3xl p-8 shadow-all border border-gray-100">
               <div className="flex items-center mb-6">
-                <div className="bg-[#FD6E0E] rounded-full p-3 mr-4">
+                <div className="bg-[#F5A759] rounded-full p-3 mr-4">
                   <Target className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -128,8 +128,8 @@ const TrainingTipSection = () => {
                 </div>
               </div>
               <div className="space-y-4">
-                <div className="flex items-start p-4 bg-gradient-to-r from-[#FD6E0E] to-[#ff8534] text-white rounded-xl">
-                  <span className="bg-white text-[#FD6E0E] rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 text-sm">
+                <div className="flex items-start p-4 bg-gradient-to-r from-[#F5A759] to-[#ff8534] text-white rounded-xl">
+                  <span className="bg-white text-[#F5A759] rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 text-sm">
                     1
                   </span>
                   <div>
@@ -140,7 +140,7 @@ const TrainingTipSection = () => {
                   </div>
                 </div>
                 <div className="flex items-start p-4 bg-gray-50 rounded-xl">
-                  <span className="bg-[#FD6E0E] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 text-sm">
+                  <span className="bg-[#F5A759] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 text-sm">
                     2
                   </span>
                   <div>
@@ -151,7 +151,7 @@ const TrainingTipSection = () => {
                   </div>
                 </div>
                 <div className="flex items-start p-4 bg-gray-50 rounded-xl">
-                  <span className="bg-[#FD6E0E] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 text-sm">
+                  <span className="bg-[#F5A759] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 text-sm">
                     3
                   </span>
                   <div>
@@ -164,7 +164,7 @@ const TrainingTipSection = () => {
                   </div>
                 </div>
                 <div className="flex items-start p-4 bg-gray-50 rounded-xl">
-                  <span className="bg-[#FD6E0E] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 text-sm">
+                  <span className="bg-[#F5A759] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-3 text-sm">
                     4
                   </span>
                   <div>
@@ -182,7 +182,7 @@ const TrainingTipSection = () => {
             {/* Equipment Care Card */}
             <div className="bg-white rounded-3xl p-8 shadow-all border border-gray-100">
               <div className="flex items-center mb-6">
-                <div className="bg-[#FD6E0E] rounded-full p-3 mr-4">
+                <div className="bg-[#F5A759] rounded-full p-3 mr-4">
                   <Settings className="w-6 h-6 text-white" />
                 </div>
                 <div>
@@ -233,15 +233,15 @@ const TrainingTipSection = () => {
             </p>
             <div className="flex justify-center">
               <Link to="/collections">
-                <button className="bg-[#FD6E0E] text-white px-8 py-4 rounded-xl font-bold uppercase hover:bg-[#e55d08] transition">
+                <button className="bg-[#F5A759] text-white px-8 py-4 rounded-xl font-bold uppercase hover:bg-[#e55d08] transition">
                   View Equipment
                 </button>
               </Link>
             </div>
           </div>
           {/* Background decoration */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#FD6E0E] rounded-full opacity-10 -translate-y-32 translate-x-32"></div>
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#FD6E0E] rounded-full opacity-10 translate-y-24 -translate-x-24"></div>
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#F5A759] rounded-full opacity-10 -translate-y-32 translate-x-32"></div>
+          <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#F5A759] rounded-full opacity-10 translate-y-24 -translate-x-24"></div>
         </div>
       </div>
     </section>

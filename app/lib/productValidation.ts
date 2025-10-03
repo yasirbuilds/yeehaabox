@@ -121,8 +121,8 @@ export function generateValidatedProductSchema(product: any, selectedVariant: an
   }
 
   // Use validated or fallback data
-  const title = product?.title || 'YeehaaBox Product';
-  const description = product?.description || 'Premium boxing and fitness equipment from YeehaaBox Australia';
+  const title = product?.title || 'Yeehaa Box Product';
+  const description = product?.description || 'Premium boxing and fitness equipment from Yeehaa Box Australia';
   const image = selectedVariant?.image?.url || product?.media?.nodes?.[0]?.image?.url || 'https://www.yeehaabox.com/Images/Logo.png';
   const price = selectedVariant?.price?.amount || '0';
   const currency = selectedVariant?.price?.currencyCode || 'AUD';
@@ -136,7 +136,7 @@ export function generateValidatedProductSchema(product: any, selectedVariant: an
     url: `https://www.yeehaabox.com/products/${product?.handle}`,
     brand: {
       '@type': 'Brand',
-      name: 'YeehaaBox'
+      name: 'Yeehaa Box'
     },
     offers: {
       '@type': 'Offer',
@@ -145,7 +145,7 @@ export function generateValidatedProductSchema(product: any, selectedVariant: an
       availability: selectedVariant?.availableForSale ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       seller: {
         '@type': 'Organization',
-        name: 'YeehaaBox',
+        name: 'Yeehaa Box',
         url: 'https://www.yeehaabox.com'
       }
     }

@@ -1,42 +1,112 @@
-import { Quote, Star } from 'lucide-react';
+import {Quote, Star} from 'lucide-react';
+import {motion} from 'framer-motion';
 
 const FounderStorySectionV3 = () => {
   return (
-    <section className="py-16 px-4 md:px-16 bg-white text-black">
+    <motion.section 
+      className="py-16 px-4 md:px-16 bg-white text-black"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.8 }}
+    >
       <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-12">
-          <div className="bg-[#FD6E0E] rounded-full p-3 w-fit mx-auto mb-4">
+        <motion.div 
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          <motion.div 
+            className="bg-[#F5A759] rounded-full p-3 w-fit mx-auto mb-4"
+            initial={{ scale: 0 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ 
+              duration: 0.5, 
+              delay: 0.3,
+              type: "spring",
+              stiffness: 200
+            }}
+          >
             <Quote className="w-6 h-6 text-white" />
-          </div>
-          <h2 className="text-3xl font-bold uppercase mb-4">Our Story</h2>
-        </div>
+          </motion.div>
+          <motion.h2 
+            className="text-3xl font-bold uppercase !mb-4"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            Our Story
+          </motion.h2>
+        </motion.div>
 
         <div className="relative">
-          <div className="text-center max-w-4xl mx-auto">
-            <blockquote className="text-2xl font-light leading-relaxed mb-8 italic">
-              "What started as a passion for boxing and fitness grew into something bigger. 
-              As dedicated athletes ourselves, we were frustrated seeing fellow Australians 
-              waste money on cheap, unreliable gear with no local support."
-            </blockquote>
-            
-            <div className="flex justify-center mb-6">
+          <motion.div 
+            className="text-center max-w-4xl mx-auto"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+          >
+            <motion.p 
+              className="text-xl leading-relaxed !mb-8"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, delay: 0.7 }}
+            >
+              At Yeehaa Box, we believe that your home, health, and happiness
+              should be seamlessly connected. Born in Australia, our vision was
+              simple: create an all-in-one shopping destination where families,
+              fitness enthusiasts, and pet lovers can find everything they need
+              without hopping across multiple stores.
+              <br />
+              <br />
+              With carefully curated collections in modern furniture, premium
+              fitness gear, and pet essentials, we help you save time, money,
+              and energy—so you can focus on living your best life.
+              <br />
+              <br />
+              We partner with trusted Australian and global brands to ensure
+              quality, durability, and style in every product. Whether you’re
+              redesigning your living space, building your dream home gym, or
+              pampering your furry friend, Yeehaa Box is your go-to marketplace.
+              <br />
+              <br />
+              Shop smarter. Live better. Only at Yeehaa Box.
+            </motion.p>
+
+            <motion.div 
+              className="flex justify-center"
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.9 }}
+            >
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 text-[#FD6E0E] fill-current" />
+                <motion.div
+                  key={i}
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ 
+                    duration: 0.3, 
+                    delay: 1 + (i * 0.1),
+                    type: "spring",
+                    stiffness: 300
+                  }}
+                >
+                  <Star className="w-5 h-5 text-[#F5A759] fill-current" />
+                </motion.div>
               ))}
-            </div>
-            
-            <p className="text-xl leading-relaxed">
-              Australia deserved better – authentic equipment backed by genuine customer service. 
-              That's why we founded YeehaaBox: to bring professional-grade gear to Aussie athletes 
-              with the local support you'd expect from your neighbourhood sports shop.
-            </p>
-          </div>
-          
-          <div className="absolute md:top-0 -top-10 left-0 text-8xl text-[#FD6E0E] opacity-60 font-serif">"</div>
-          <div className="absolute md:bottom-0 -bottom-6 right-0 text-8xl text-[#FD6E0E] opacity-60 font-serif rotate-180">"</div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

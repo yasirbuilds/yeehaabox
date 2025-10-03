@@ -33,10 +33,10 @@ import IconClose from '~/components/icons/IconClose';
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const collection = data?.collection;
   const collectionTitle = collection?.title ?? '';
-  const collectionDescription = collection?.description || `Shop premium ${collectionTitle.toLowerCase()} at YeehaaBox Australia. Professional-grade boxing and fitness equipment with fast Australia-wide shipping. Australian owned and operated with quality guaranteed.`;
+  const collectionDescription = collection?.description || `Shop premium ${collectionTitle.toLowerCase()} at Yeehaa Box Australia. Professional-grade boxing and fitness equipment with fast Australia-wide shipping. Australian owned and operated with quality guaranteed.`;
   
   return [
-    {title: `${collectionTitle} Collection | YeehaaBox Australia - Premium Boxing Equipment`},
+    {title: `${collectionTitle} Collection | Yeehaa Box Australia - Premium Boxing Equipment`},
     {
       name: 'description',
       content: `${collectionDescription} Browse our complete ${collectionTitle.toLowerCase()} collection with detailed product information, specifications, and Australian warranty coverage.`,
@@ -49,13 +49,13 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
       rel: 'canonical',
       href: `https://www.yeehaabox.com/collections/${collection?.handle}`,
     },
-    {property: 'og:title', content: `${collectionTitle} Collection | YeehaaBox Australia`},
+    {property: 'og:title', content: `${collectionTitle} Collection | Yeehaa Box Australia`},
     {property: 'og:description', content: collectionDescription},
     {property: 'og:type', content: 'website'},
     {property: 'og:url', content: `https://www.yeehaabox.com/collections/${collection?.handle}`},
     {property: 'og:image', content: 'https://yeehaabox.com/Images/Col_Ban_1.webp'},
     {name: 'twitter:card', content: 'summary_large_image'},
-    {name: 'twitter:title', content: `${collectionTitle} Collection | YeehaaBox Australia`},
+    {name: 'twitter:title', content: `${collectionTitle} Collection | Yeehaa Box Australia`},
     {name: 'twitter:description', content: collectionDescription},
   ];
 };
@@ -170,12 +170,33 @@ export default function Collection() {
     setIsSidebarOpen(!isSidebarOpen);
   };
 
+  // Get hero image based on category
+  const getHeroImage = (cat: string) => {
+    switch (cat) {
+      case 'pets':
+        return '/image/pet_cat.jpg';
+      case 'fitness':
+        return '/image/Fitness_Ban.jpg';
+      case 'furniture':
+        return '/image/Home_Hero_3.jpg';
+      default:
+        return '/Images/Shop_Hero.jpg';
+    }
+  };
+
+  const category = collection.categoryMetafield?.value?.toLowerCase() || '';
+
   return (
     <>
-      <HeroSection
-        // heading={collection?.title}
-        backgroundImage="/Images/Col_Ban_1.webp"
-      />
+      {/* <HeroSection heading={collection?.title} backgroundImage={getHeroImage(category)} 
+      height='md:h-[400px] h-[300px]'
+      /> */}
+
+      <div className='h-[200px] flex items-center justify-center'>
+        <h1 className='md:text-6xl text-3xl text-[#F5A759]'>
+          {collection?.title}
+        </h1>
+      </div>
       <div className="py-12 px-4 md:px-16">
         <div className="flex flex-col md:flex-row gap-10">
           <div className="md:w-[20%] hidden md:block">
@@ -208,7 +229,7 @@ export default function Collection() {
             </Accordion>
           </div>
           <button
-            className="mb-4 w-full py-2.5 mt-5 font-semibold text-[#FD6E0E] border border-[#FD6E0E] xl:hidden"
+            className="mb-4 w-full py-2.5 mt-5 font-semibold text-[#F5A759] border border-[#F5A759] xl:hidden"
             onClick={toggleSidebar}
           >
             Search Filter
@@ -329,7 +350,7 @@ function ProductItem({
           />
         )}
         {product.availableForSale === false && (
-          <div className="absolute top-2 right-2 bg-[#FD6E0E] flex justify-center items-center w-fit text-white text-sm px-3 py-1">
+          <div className="absolute top-2 right-2 bg-[#F5A759] flex justify-center items-center w-fit text-white text-sm px-3 py-1">
             Sold Out
           </div>
         )}
@@ -419,6 +440,9 @@ export const COLLECTION_QUERY = `#graphql
       handle
       title
       description
+      categoryMetafield: metafield(namespace: "custom", key: "Category") {
+        value
+      }
       products(
         first: $first,
         last: $last,

@@ -1,4 +1,4 @@
-import {Suspense, useState, useEffect} from 'react';
+import {Suspense, useState, useEffect, useRef} from 'react';
 import {Await, Link, NavLink, useAsyncValue, useLocation} from '@remix-run/react';
 import {
   type CartViewPayload,
@@ -33,6 +33,14 @@ export function Header({
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [collections, setCollections] = useState<any[]>([]);
   const [isMobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
+  const [isMobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [categoryCollections, setCategoryCollections] = useState<{[key: string]: any[]}>({
+    furniture: [],
+    fitness: [],
+    pets: []
+  });
+  const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const location = useLocation();
   const isProductPage = location.pathname.includes('/products/');
   const isHomePage = location.pathname === '/';
@@ -44,6 +52,34 @@ export function Header({
         const response = await fetch('/api/collections');
         const data = await response.json();
         setCollections(data.collections.edges);
+        
+        // Group collections by category based on metafields only
+        const grouped = {
+          furniture: [],
+          fitness: [],
+          pets: []
+        };
+        
+        data.collections.edges.forEach(({node}: any) => {
+          // Only check for category metafield
+          const categoryMetafield = node.metafields?.find((mf: any) => 
+            mf && (mf.key === 'category' || mf.key === 'collection_category')
+          );
+          
+          if (categoryMetafield) {
+            const category = categoryMetafield.value.toLowerCase();
+            if (category === 'furniture' && grouped.furniture.length < 10) {
+              grouped.furniture.push(node);
+            } else if (category === 'fitness' && grouped.fitness.length < 10) {
+              grouped.fitness.push(node);
+            } else if (category === 'pets' && grouped.pets.length < 10) {
+              grouped.pets.push(node);
+            }
+          }
+          // Note: Collections without proper metafields will not appear in dropdown
+        });
+        
+        setCategoryCollections(grouped);
       } catch (error) {
         console.error('Error fetching collections:', error);
       }
@@ -51,133 +87,291 @@ export function Header({
     fetchCollections();
   }, []);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = () => {
+      setActiveDropdown(null);
+    };
+    
+    if (activeDropdown) {
+      document.addEventListener('click', handleClickOutside);
+      return () => document.removeEventListener('click', handleClickOutside);
+    }
+  }, [activeDropdown]);
+
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
   };
 
   return (
-    <header className={`flex justify-between items-center px-4 lg:px-8 xl:px-16 py-2 bg-white mt-[52px] relative z-10 min-h-[60px]`}>
-      {/* Desktop: Logo + Menu */}
-      <div className="flex items-center flex-1 min-w-0">
+    <header className={`flex justify-between items-center px-4 lg:px-8 xl:px-16 py-2 bg-[#FDFAF7] relative z-10 min-h-[60px]`}>
         {/* Logo always left */}
         <div className="mr-4 lg:mr-12 xl:mr-20 flex-shrink-0">
           <Logo />
         </div>
-        {/* Desktop Menu */}
-        <div className="lg:flex items-center gap-3 xl:gap-5 hidden overflow-visible relative">
-          {HEADER.Menus.map((menu, index) => (
-            <div key={index} className="uppercase relative group">
-              {menu.name === 'Products' ? (
-                <>
-                  <Link to={menu.url} className="block py-2">
-                    <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-[#FD6E0E] font-bold"}>{menu.name}</p>
-                  </Link>
-                  {/* Dropdown Menu */}
-                  <div className="absolute top-full left-0 mt-0 w-[900px] bg-white rounded-md shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-in-out transform translate-y-2 group-hover:translate-y-0 z-50">
-                    <div className="py-6 px-4 grid grid-cols-4 gap-2">
-                      {collections.map(({node}, index) => (
-                        <Link
-                          key={node.id}
-                          to={`/collections/${node.handle}`}
-                          className="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-[#FD6E0E] rounded transition-colors duration-150"
-                        >
-                          {node.title}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <Link to={menu.url} className="block py-2">
-                  <p className={isHomePage ? "text-[#FD6E0E] font-bold" : "text-[#FD6E0E] font-bold"}>{menu.name}</p>
-                </Link>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
 
-      {/* Header Search & CTAs */}
+       {/* Desktop Menu */}
+        <div className="lg:flex items-center gap-3 xl:gap-10 hidden overflow-visible relative">
+          {HEADER.Menus.map((menu, index) => {
+            const categoryKey = menu.name.toLowerCase() as 'furniture' | 'fitness' | 'pets';
+            const isCategory = ['furniture', 'fitness', 'pets'].includes(categoryKey);
+            
+            return (
+              <div key={index} className="relative">
+                {isCategory ? (
+                  <div
+                    className="relative"
+                    onMouseEnter={() => {
+                      if (hoverTimeoutRef.current) {
+                        clearTimeout(hoverTimeoutRef.current);
+                      }
+                      setActiveDropdown(categoryKey);
+                    }}
+                    onMouseLeave={() => {
+                      hoverTimeoutRef.current = setTimeout(() => {
+                        setActiveDropdown(null);
+                      }, 300);
+                    }}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <Link to={menu.url} className="block py-2 relative group">
+                      <p className="text-black">{menu.name}</p>
+                      <span className="absolute bottom-1 left-0 w-full h-0.5 bg-[#F5A759] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-700 ease-in-out origin-left"></span>
+                    </Link>
+                  </div>
+                ) : (
+                  <Link to={menu.url} className="block py-2 relative group">
+                    <p className="text-black">{menu.name}</p>
+                    <span className="absolute bottom-1 left-0 w-full h-0.5 bg-[#F5A759] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-700 ease-in-out origin-left"></span>
+                  </Link>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+      {/* Header Search & CTAs - Fixed mobile alignment */}
       <div className="flex items-center gap-2 lg:gap-4 flex-shrink-0">
         {/* Desktop Search - only show on lg+ screens */}
         <div className="hidden lg:block w-64 xl:w-80 flex-shrink-0">
           <HeaderSearch />
         </div>
-        <HeaderCtas cart={cart} />
-        <button onClick={toggleSidebar} className="lg:hidden flex-shrink-0">
-          <h3 className="text-[#FD6E0E] text-xl">☰</h3>
+        <div className="flex items-center">
+          <HeaderCtas cart={cart} />
+        </div>
+        <button 
+          onClick={toggleSidebar} 
+          className="lg:hidden flex-shrink-0 flex items-center justify-center w-8 h-8"
+        >
+          <h3 className="text-black text-xl leading-none">☰</h3>
         </button>
       </div>
 
-      {/* Mobile Sidebar (from right) */}
+      {/* Enhanced Mobile Sidebar */}
       <div
-        className={`fixed inset-y-0 right-0 w-64 bg-white z-50 transform transition-transform duration-300 ease-in-out overflow-y-auto ${
+        className={`fixed inset-y-0 right-0 w-80 bg-gradient-to-b from-white to-gray-50 z-50 transform transition-all duration-500 ease-in-out overflow-y-auto shadow-2xl ${
           isSidebarOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        <div className="p-5">
-          <div className="flex justify-between items-center mb-6">
-            <div className="w-[80px]">
+        {/* Sidebar Header */}
+        <div className="bg-white border-b border-gray-100 p-6">
+          <div className="flex justify-between items-center">
+            <div className="w-20 transform transition-transform duration-300 hover:scale-105">
               <Logo />
             </div>
-            <button onClick={toggleSidebar} className="mb-5">
-              ✕
+            <button 
+              onClick={toggleSidebar} 
+              className="w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors duration-200"
+            >
+              <span className="text-gray-600 text-lg">✕</span>
             </button>
           </div>
-          <div className="flex flex-col space-y-4">
+        </div>
+
+        {/* Sidebar Content */}
+        <div className="p-6">
+          <nav className="space-y-2">
             {HEADER.Menus.map((menu, index) => {
-              if (menu.name === 'Products') {
+              if (menu.name === 'Categories') {
                 return (
-                  <div key={index}>
+                  <div key={index} className="border-b border-gray-100 pb-2">
                     <button
                       onClick={() => setMobileCategoriesOpen(!isMobileCategoriesOpen)}
-                      className="flex items-center justify-between w-full text-left"
+                      className="flex items-center justify-between w-full text-left p-3 rounded-lg hover:bg-white transition-all duration-200 group"
                     >
-                      <p className='text-[#FD6E0E]'>{menu.name}</p>
-                      <span className='text-[#FD6E0E]'>{isMobileCategoriesOpen ? '▲' : '▼'}</span>
+                      <span className='text-gray-800 font-medium group-hover:text-[#F5A759] transition-colors duration-200'>{menu.name}</span>
+                      <span className={`text-gray-600 transition-transform duration-300 ${isMobileCategoriesOpen ? 'rotate-180' : ''}`}>
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </span>
                     </button>
-                    {isMobileCategoriesOpen && (
-                      <div className="pl-4 flex flex-col space-y-3 mt-4">
-                        <Link
-                          to="/collections"
-                          onClick={toggleSidebar}
-                        >
-                          <p className='text-[#FD6E0E]'>All</p>
-                        </Link>
-                        {collections.map(({node}) => (
+                    <div className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                      isMobileCategoriesOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                    }`}>
+                      <div className="pl-6 py-2 space-y-1">
+                        {menu.categories?.map((categoryUrl, catIndex) => {
+                          const handle = categoryUrl.split('/').pop();
+                          const displayName = handle?.charAt(0).toUpperCase() + handle?.slice(1);
+                          return (
+                            <Link
+                              key={catIndex}
+                              to={categoryUrl}
+                              onClick={toggleSidebar}
+                              className="block p-2 text-gray-600 hover:text-[#F5A759] hover:bg-white rounded transition-all duration-200 capitalize transform hover:translate-x-1"
+                            >
+                              <span className="text-sm">→ {displayName}</span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+              
+              if (menu.name === 'Products') {
+                return (
+                  <div key={index} className="border-b border-gray-100 pb-2">
+                    <button
+                      onClick={() => setMobileProductsOpen(!isMobileProductsOpen)}
+                      className="flex items-center justify-between w-full text-left p-3 rounded-lg hover:bg-white transition-all duration-200 group"
+                    >
+                      <span className='text-gray-800 font-medium group-hover:text-[#F5A759] transition-colors duration-200'>{menu.name}</span>
+                      <span className={`text-gray-600 transition-transform duration-300 ${isMobileProductsOpen ? 'rotate-180' : ''}`}>
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </span>
+                    </button>
+                    <div className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                      isMobileProductsOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                    }`}>
+                      <div className="pl-6 py-2 space-y-1 max-h-80 overflow-y-auto">
+                        {collections.map(({node}, index) => (
                           <Link
                             key={node.id}
                             to={`/collections/${node.handle}`}
                             onClick={toggleSidebar}
+                            className="block p-2 text-gray-600 hover:text-[#F5A759] hover:bg-white rounded transition-all duration-200 transform hover:translate-x-1"
                           >
-                            <p className='text-[#FD6E0E]'>{node.title}</p>
+                            <span className="text-sm">→ {node.title}</span>
                           </Link>
                         ))}
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               }
+              
               return (
-                <Link key={index} to={menu.url} onClick={toggleSidebar}>
-                  <p className='text-[#FD6E0E]'>{menu.name}</p>
+                <Link 
+                  key={index} 
+                  to={menu.url} 
+                  onClick={toggleSidebar}
+                  className="block p-3 text-gray-800 font-medium hover:text-[#F5A759] hover:bg-white rounded-lg transition-all duration-200 transform hover:translate-x-1 border-b border-gray-100"
+                >
+                  {menu.name}
                 </Link>
               );
             })}
-          </div>
+          </nav>
+
+         
         </div>
       </div>
 
-      {/* Overlay */}
+      {/* Enhanced Overlay */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/80 bg-opacity-50 z-40"
+          className={`fixed inset-0 bg-black transition-opacity duration-500 ease-in-out z-40 ${
+            isSidebarOpen ? 'bg-opacity-60' : 'bg-opacity-0'
+          }`}
           onClick={toggleSidebar}
           onKeyDown={(e) => e.key === 'Escape' && toggleSidebar()}
           role="button"
           tabIndex={0}
           aria-label="Close sidebar"
         ></div>
+      )}
+
+      {/* Full-Width Category Dropdown */}
+      {activeDropdown && (
+        <div
+          className={`absolute top-full left-0 w-full bg-white shadow-2xl border-t border-gray-100 z-40 transform transition-all duration-300 ease-in-out ${
+            activeDropdown ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
+          }`}
+          onMouseEnter={() => {
+            if (hoverTimeoutRef.current) {
+              clearTimeout(hoverTimeoutRef.current);
+            }
+          }}
+          onMouseLeave={() => {
+            hoverTimeoutRef.current = setTimeout(() => {
+              setActiveDropdown(null);
+            }, 300);
+          }}
+        >
+          <div className="max-w-7xl mx-auto px-4 lg:px-8 xl:px-16 py-8">
+            
+            
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+              {categoryCollections[activeDropdown]?.map((collection, index) => (
+                <Link
+                  key={collection.id}
+                  to={`/collections/${collection.handle}`}
+                  className="group block p-4 rounded-lg hover:bg-gray-50 transition-all duration-200 border border-transparent hover:border-gray-200"
+                >
+                  {collection.image && (
+                    <div className="aspect-square mb-3 overflow-hidden rounded-lg bg-gray-100">
+                      <Image
+                        src={collection.image.url}
+                        alt={collection.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        width={200}
+                        height={200}
+                      />
+                    </div>
+                  )}
+                  <h4 className="font-semibold text-[#133240] group-hover:text-[#F5A759] transition-colors duration-200 mb-1">
+                    {collection.title}
+                  </h4>
+                  {collection.description && (
+                    <p className="text-sm text-gray-600 line-clamp-2">
+                      {collection.description}
+                    </p>
+                  )}
+                </Link>
+              ))}
+            </div>
+            
+            {categoryCollections[activeDropdown]?.length === 0 && (
+              <div className="text-center py-">
+                <div className="flex flex-col items-center space-y-4">
+                  <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center">
+                    <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                  </div>
+                  <p className="text-gray-500 font-medium">No collections available</p>
+                  <p className="text-sm text-gray-400">Check back soon for new {activeDropdown} collections</p>
+                </div>
+              </div>
+            )}
+            
+            <div className="mt-8 text-center">
+              <Link
+                to={`/categories/${activeDropdown}`}
+                className="inline-flex items-center px-6 py-3 bg-[#F5A759] text-white rounded-lg duration-200 font-medium"
+              >
+                View All {activeDropdown.charAt(0).toUpperCase() + activeDropdown.slice(1)} Products
+                <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+            </div>
+          </div>
+        </div>
       )}
     </header>
   );
@@ -242,35 +436,20 @@ function HeaderCtas({
   cart,
 }: Pick<HeaderProps, 'cart'>) {
   return (
-    <nav className="header-ctas flex items-center gap-4" role="navigation">
-      {/* <HeaderMenuMobileToggle /> */}
+    <nav className="header-ctas flex items-center gap-3" role="navigation">
       <CartToggle cart={cart} />
-      {/* Mobile Search Toggle - hide search toggle on desktop since we have HeaderSearch */}
-      <div className="lg:hidden">
+      {/* Mobile Search Toggle - centered properly */}
+      <div className="lg:hidden flex items-center justify-center">
         <SearchToggle />
       </div>
-      {/* <NavLink
-        prefetch="intent"
-        to="/account"
-        style={activeLinkStyle}
-        className="underline hidden md:block"
-      >
-        <Suspense fallback="Sign in">
-          <Await resolve={isLoggedIn} errorElement="Login">
-            {(isLoggedIn) => (isLoggedIn ? 'Account' : 'Login')}
-          </Await>
-        </Suspense>
-      </NavLink> */}
     </nav>
   );
 }
 
-
 function SearchToggle() {
   const {open} = useAside();
   return (
-    <button className="reset cursor-pointer" onClick={() => open('search')}>
-      {/* <Image src="/Images/Search.svg" alt="Cart Icon" width={20} height={20} /> */}
+    <button className="reset cursor-pointer flex items-center justify-center w-8 h-8" onClick={() => open('search')}>
       <IconSearch />
     </button>
   );
@@ -283,7 +462,7 @@ function CartBadge({count}: {count: number | null}) {
   return (
     <a
       href="/cart"
-      className="relative md:mr-3"
+      className="relative flex items-center justify-center w-8 h-8"
       onClick={(e) => {
         e.preventDefault();
         open('cart');
@@ -295,10 +474,8 @@ function CartBadge({count}: {count: number | null}) {
         } as CartViewPayload);
       }}
     >
-      {/* <Image src="/Images/Cart.svg" alt="Cart Icon" width={20} height={20} /> */}
       <IconBag />
-      {' '}
-      <div className="absolute -bottom-1 -right-[2px] text-[10px] bg-[#D7362A] text-white rounded-full w-3 h-3 flex items-center justify-center">
+      <div className="absolute bottom-1 -right-[0px] text-[9px] bg-[#F5A759] text-black/80 rounded-full w-3 h-3 flex items-center justify-center">
         {count === null ? <span>&nbsp;</span> : count}
       </div>
     </a>
@@ -375,4 +552,3 @@ function activeLinkStyle({
     color: isPending ? 'grey' : 'black',
   };
 }
-  

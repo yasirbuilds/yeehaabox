@@ -63,7 +63,7 @@ export default function Collections() {
 
   return (
     <>
-      <HeroSection heading="" backgroundImage="/Images/Col_Ban_.png" />
+      <HeroSection heading="Our Collections" backgroundImage="/image/Collection_BG.jpg" />
       <div className="py-12 px-4 md:px-16">
         <div className="collections">
           <PaginatedResourceSection
@@ -98,7 +98,7 @@ function CollectionItem({
       to={`/collections/${collection.handle}`}
       prefetch="intent"
     >
-      <div className="h-[360px] flex items-center justify-center overflow-hidden">
+      <div className="h-[340px] flex items-center justify-center overflow-hidden bg-white rounded-full">
         {collection?.image && (
           <Image
             alt={collection.image.altText || collection.title}

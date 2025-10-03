@@ -25,7 +25,7 @@ export const meta: MetaFunction = () => {
     {property: 'og:image:height', content: '630'},
     {
       property: 'og:image:alt',
-      content: 'Contact YeehaaBox – Gym & Boxing Equipment Support',
+      content: 'Contact Yeehaa Box – Gym & Boxing Equipment Support',
     },
     {
       rel: 'canonical',
@@ -60,18 +60,13 @@ async function loadCriticalData({context}: LoaderFunctionArgs) {
 export default function Contact() {
   const data = useLoaderData<typeof loader>();
   return (
-    <div>
+    <div className="overflow-hidden">
       <HeroSection
         heading="Contact us"
-        backgroundImage="/Images/Contact_Hero_.jpg"
+        backgroundImage="/image/Contact_Hero.jpg"
       />
       <ContactFormSection />
       <BusinessInfoSection />
-      <TrainingTipSection />
-      <WhyMorganSection />
-      <div className="mb-12">
-        <RecentBlogSection data={data?.blogs} />
-      </div>
     </div>
   );
 }

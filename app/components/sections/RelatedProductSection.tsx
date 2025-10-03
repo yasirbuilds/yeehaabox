@@ -47,7 +47,7 @@ const RelatedProductSection: React.FC<RelatedProductSectionProps> = ({data}) => 
 
   return (
     <section className="py-12 px-4 md:px-16">
-      <h2 className="md:text-[42px] text-4xl text-center md:text-start uppercase !mb-8">
+      <h2 className="md:text-[42px] text-4xl text-center md:text-start !mb-8">
       Related products
       </h2>
 
@@ -67,13 +67,13 @@ const RelatedProductSection: React.FC<RelatedProductSectionProps> = ({data}) => 
                     className="object-contain w-full h-full"
                   />
                   {!item.node.variants.nodes[0]?.availableForSale && (
-                    <div className="absolute top-2 right-0 bg-[#FD6E0E] flex justify-center items-center w-fit text-white text-sm px-3">
+                    <div className="absolute top-2 right-0 bg-[#F5A759] flex justify-center items-center w-fit text-white text-sm px-3">
                       Sold Out
                     </div>
                   )}
                 </div>
                 <div className="mt-2.5">
-                  <h4 className="md:text-xl text-lg font-semibold text-[#171414] mb-1 uppercase">
+                  <h4 className="md:text-xl text-lg font-semibold text-[#171414] mb-2">
                     {item.node.title}
                   </h4>
 

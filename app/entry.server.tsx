@@ -68,7 +68,10 @@ export default async function handleRequest(
       'https://td.doubleclick.net',
       'https://*.doubleclick.net',
       'https://www.facebook.com',
-      'https://*.gorgias.chat', // Gorgias chat iframe
+      'https://*.gorgias.chat',
+      'https://www.youtube.com',
+      'https://youtube.com',
+      'https://*.youtube.com',
     ],
     imgSrc: [
       "'self'", 

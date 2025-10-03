@@ -26,6 +26,9 @@ declare global {
     // Klaviyo environment variables
     KLAVIYO_PRIVATE_KEY: string;
     KLAVIYO_LIST_ID?: string;
+    // Google Places API
+    GOOGLE_PLACES_API_KEY?: string
+    GOOGLE_PLACE_ID?: string
   }
 }
 

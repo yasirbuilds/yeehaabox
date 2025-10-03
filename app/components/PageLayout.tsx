@@ -90,7 +90,7 @@ export function PageLayout({
   }, []);
   return (
     <Aside.Provider>
-      <PurchaseNotification />
+      {/* <PurchaseNotification /> */}
       <MorganResellerPopup visible={showMorganPopup} onClose={handleMorganClose} />
       <DiscountCode visible={showDiscountPopup} onClose={handleDiscountClose} />
       <CartAside cart={cart} />
@@ -146,7 +146,7 @@ function SearchAside() {
                     ref={inputRef}
                     type="search"
                     list={queriesDatalistId}
-                    className="rounded-md border-2 border-gray-300 pl-3 pr-12 py-3 w-full outline-none focus:ring-2 focus:ring-[#FD6E0E] focus:border-[#FD6E0E] text-base bg-white"
+                    className="rounded-md border-2 border-gray-300 pl-3 pr-12 py-3 w-full outline-none focus:ring-2 focus:ring-[#F5A759] focus:border-[#F5A759] text-base bg-white"
                     autoFocus
                   />
                   <button onClick={goToSearch} className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1">

@@ -208,7 +208,7 @@ export function PriceRangeFilter({
             step={1}
             value={minPrice}
             onChange={handleMinChange}
-            className="accent-[#FD6E0E]"
+            className="accent-[#F5A759]"
           />
           <span className="text-gray-500">Min A$ {minPrice}</span>
         </div>
@@ -220,7 +220,7 @@ export function PriceRangeFilter({
             step={1}
             value={maxPrice}
             onChange={handleMaxChange}
-            className="accent-[#FD6E0E]"
+            className="accent-[#F5A759]"
           />
           <span className="text-gray-500">Max A$ {maxPrice}</span>
         </div>

@@ -18,7 +18,7 @@ declare global {
 
 export const meta: MetaFunction = () => {
   return [
-    {title: 'Thank You - YeehaaBox'},
+    {title: 'Thank You - Yeehaa Box'},
     {name: 'robots', content: 'noindex'},
   ];
 };
@@ -44,7 +44,7 @@ export default function ThankYou() {
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4">
-      <div className="max-w-md w-full bg-white border border-[#FD6E0E] rounded-lg shadow-lg p-8 text-center">
+      <div className="max-w-md w-full bg-white border border-[#F5A759] rounded-lg shadow-lg p-8 text-center">
         <div className="mb-6">
           <div className="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
             <svg
@@ -70,7 +70,7 @@ export default function ThankYou() {
         <div className="">
           <Link
             to="/collections"
-            className="block w-full bg-[#FD6E0E] py-3 px-4 rounded-lg font-semibold border-[#FD6E0E] hover:bg-white border"
+            className="block w-full bg-[#F5A759] py-3 px-4 rounded-lg font-semibold border-[#F5A759] hover:bg-white border"
           >
             Continue Shopping
           </Link>

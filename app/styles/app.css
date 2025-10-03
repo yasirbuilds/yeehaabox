@@ -535,6 +535,7 @@ button.reset:hover:not(:has(> *)) {
 .blog p {
   margin-top: 20px;
   color: #6b6b6b;
+  font-size: 18px;
 }
 
 .blog img {
@@ -593,7 +594,8 @@ button.reset:hover:not(:has(> *)) {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #fd6e0e;
+  background: #F5A759;
+  border-radius: 10px;
 }
 
 /*  */
@@ -617,10 +619,6 @@ button.reset:hover:not(:has(> *)) {
   font-style: normal;
 }
 
-body {
-  font-family: 'Oswald', sans-serif !important;
-}
-
 @font-face {
   font-family: 'Oswald';
   src: url('/Fonts/Oswald-Bold.ttf') format('truetype');
@@ -639,11 +637,16 @@ body {
   font-style: normal;
 }
 
-p,
+body {
+  font-family: 'DMSans', sans-serif !important;
+  background-color: #FDFAF7;
+}
+
+/* p,
 input,
 .DMSans {
   font-family: 'DMSans', sans-serif !important;
-}
+} */
 
 /*  */
 
@@ -750,4 +753,10 @@ input,
 
 .animate-slide-out-left {
   animation: slideOutLeft 0.3s ease-in;
+}
+
+/*  */
+
+html {
+  scroll-behavior: smooth;
 }

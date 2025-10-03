@@ -3,7 +3,7 @@ import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import HeroSection from '~/components/sections/HeroSection';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [{title: `YeehaaBox | ${data?.article.title ?? ''} article`}];
+  return [{title: `Yeehaa Box | ${data?.article.title ?? ''} article`}];
 };
 
 export async function loader(args: LoaderFunctionArgs) {
@@ -64,31 +64,31 @@ export default function Article() {
 
   return (
     <div>
-      <HeroSection imageData={image} />
+      <HeroSection backgroundImage={image?.url} />
 
-      <div className="relative bottom-32 bg-white md:w-7/12 w-11/12 mx-auto flex flex-col items-center md:py-6 py-4 px-4">
+      <div className="relative bottom-32 bg-white rounded-lg shadow md:w-7/12 w-10/12 mx-auto flex flex-col items-center md:py-6 py-4 px-4">
         <div className="flex gap-2 mt-4 flex-wrap justify-center mb-4">
           {article.tags.length > 0 ? (
             article.tags.map((tag: string) => (
               <span
                 key={tag}
-                className="text-sm text-white bg-[#FD6E0E] px-4 py-1"
+                className="text-sm text-white bg-[#F5A759] px-4 py-1"
               >
                 {tag}
               </span>
             ))
           ) : (
-            <span className="text-sm text-white bg-[#FD6E0E] px-4 py-1">blog</span>
+            <span className="text-sm text-white bg-[#F5A759] px-4 py-1">blog</span>
           )}
         </div>
-        <h1 className="font-bold md:text-5xl text-center text-2xl uppercase">{title}</h1>
+        <h1 className="font-bold md:text-5xl text-center text-2xl">{title}</h1>
 
         <h4 className="mt-5">
           {author?.name} &middot;{' '}
           <span className="text-[#8B8686]">{publishedDate}</span>
         </h4>
       </div>
-      <div className="px-4 md:px-16 relative -top-40">
+      <div className="px-4 md:px-16 relative -top-20">
         <div dangerouslySetInnerHTML={{__html: contentHtml}} className="blog" />
       </div>
     </div>

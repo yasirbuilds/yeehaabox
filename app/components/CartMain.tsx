@@ -66,7 +66,7 @@ function CartEmpty({
           to="/collections"
           onClick={close}
           prefetch="viewport"
-          className="bg-[#FD6E0E] !w-full !text-white py-2 text-center"
+          className="bg-[#F5A759] !w-full !text-white py-2 text-center"
         >
           Continue shopping →
         </Link>

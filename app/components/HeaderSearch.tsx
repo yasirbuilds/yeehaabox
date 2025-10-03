@@ -161,7 +161,7 @@ export function HeaderSearch({className = ''}: HeaderSearchProps) {
                     fetchResults(e);
                   }}
                   onFocus={handleInputFocus}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FD6E0E] focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F5A759] focus:border-transparent"
                   aria-label="Search products"
                   aria-expanded={isOpen}
                   aria-haspopup="listbox"
@@ -242,7 +242,7 @@ export function HeaderSearch({className = ''}: HeaderSearchProps) {
                                           {product.title}
                                         </p>
                                         {price && (
-                                          <p className="text-[#FD6E0E] font-semibold">
+                                          <p className="text-[#F5A759] font-semibold">
                                             <Money data={price} />
                                           </p>
                                         )}

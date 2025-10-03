@@ -26,7 +26,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   const productDescription = product?.seo?.description || product?.description || `${productTitle} - Premium boxing equipment from Australia's leading sports gear retailer.`;
   
   return [
-    {title: `${productTitle} | YeehaaBox Australia - Premium Boxing Equipment`},
+    {title: `${productTitle} | Yeehaa Box Australia - Premium Boxing Equipment`},
     {
       name: 'description',
       content: `${productDescription} Australian owned and operated. Fast shipping across Australia. Shop premium boxing gear in Sydney and nationwide.`,
@@ -39,14 +39,14 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
       rel: 'canonical',
       href: `https://www.yeehaabox.com/products/${data?.product.handle}`,
     },
-    {property: 'og:title', content: `${productTitle} | YeehaaBox Australia`},
+    {property: 'og:title', content: `${productTitle} | Yeehaa Box Australia`},
     {property: 'og:description', content: productDescription},
     {property: 'og:type', content: 'product'},
     {property: 'og:url', content: `https://www.yeehaabox.com/products/${data?.product.handle}`},
     {property: 'og:image', content: product?.media?.nodes?.[0]?.image?.url || 'https://www.yeehaabox.com/Images/Logo.png'},
     {property: 'og:image:alt', content: product?.media?.nodes?.[0]?.image?.altText || productTitle},
     {name: 'twitter:card', content: 'summary_large_image'},
-    {name: 'twitter:title', content: `${productTitle} | YeehaaBox Australia`},
+    {name: 'twitter:title', content: `${productTitle} | Yeehaa Box Australia`},
     {name: 'twitter:description', content: productDescription},
     {name: 'twitter:image', content: product?.media?.nodes?.[0]?.image?.url || 'https://www.yeehaabox.com/Images/Logo.png'},
   ];
@@ -55,7 +55,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
 export async function loader(args: LoaderFunctionArgs) {
   const {context, params, request} = args;
   const {handle} = params;
-  const {storefront} = context;
+  const {storefront, env} = context;
 
   if (!handle) {
     throw new Error('Expected product handle to be defined');
@@ -89,10 +89,29 @@ export async function loader(args: LoaderFunctionArgs) {
     );
   }
 
+  // Fetch Google Reviews
+  let googleReviews: any[] = [];
+  if (env.GOOGLE_PLACES_API_KEY && env.GOOGLE_PLACE_ID) {
+    try {
+      const response = await fetch(
+        `https://maps.googleapis.com/maps/api/place/details/json?place_id=${env.GOOGLE_PLACE_ID}&fields=name,rating,reviews&key=${env.GOOGLE_PLACES_API_KEY}`,
+      );
+      if (response.ok) {
+        const data: any = await response.json();
+        if (data.result && data.result.reviews) {
+          googleReviews = data.result.reviews;
+        }
+      }
+    } catch (error) {
+      console.error('Failed to fetch Google reviews:', error);
+    }
+  }
+
   return {
     product,
     collection: product.collections?.nodes[0] || null,
     relatedProducts,
+    googleReviews,
   };
 }
 
@@ -118,11 +137,11 @@ function generateProductSchema(product: any, selectedVariant: any) {
     "sku": selectedVariant?.sku || product.id,
     "brand": {
       "@type": "Brand",
-      "name": product.vendor || "YeehaaBox"
+      "name": product.vendor || "Yeehaa Box"
     },
     "manufacturer": {
       "@type": "Organization",
-      "name": "YeehaaBox",
+      "name": "Yeehaa Box",
       "url": "https://www.yeehaabox.com"
     },
     "url": `https://www.yeehaabox.com/products/${product.handle}`,
@@ -136,7 +155,7 @@ function generateProductSchema(product: any, selectedVariant: any) {
       "availability": selectedVariant?.availableForSale ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       "seller": {
         "@type": "Organization",
-        "name": "YeehaaBox",
+        "name": "Yeehaa Box",
         "url": "https://www.yeehaabox.com"
       },
       "shippingDetails": {
@@ -251,7 +270,7 @@ function generateBreadcrumbSchema(product: any) {
 }
 
 export default function Product() {
-  const {product, relatedProducts} = useLoaderData<typeof loader>();
+  const {product, relatedProducts, googleReviews} = useLoaderData<typeof loader>();
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(
     0,
   );
@@ -309,6 +328,9 @@ export default function Product() {
   const discountInfo = calculateDiscount();
 
   const {title, descriptionHtml, collections, media} = product;
+
+  const collection = collections?.nodes[0];
+  const category = collection?.metafields?.[0]?.value;
 
   const mediaImages = media?.nodes || [];
 
@@ -376,7 +398,7 @@ export default function Product() {
               className="object-contain md:h-[700px] h-[400px]"
             />
             {/* Made in Australia Tag */}
-            <div className="absolute top-6 left-6 bg-[#FD6E0E  border border-[#FD6E0E] rounded-full flex flex-col items-center justify-center gap-1 md:w-[100px] md:h-[100px] w-[80px] h-[80px]">
+            <div className="absolute top-6 left-6 bg-[#F5A759  border border-[#F5A759] rounded-full flex flex-col items-center justify-center gap-1 md:w-[100px] md:h-[100px] w-[80px] h-[80px]">
               <div className="">
                 <Image
                   src="/Images/Flag.png"
@@ -385,7 +407,7 @@ export default function Product() {
                   height={16}
                 />
               </div>
-              <span className="md:text-sm text-xs font-semibold text-center leading-tight text-[#FD6E0E]">
+              <span className="md:text-sm text-xs font-semibold text-center leading-tight text-[#F5A759]">
                 Australian Owned & Operated
               </span>
             </div>
@@ -394,14 +416,22 @@ export default function Product() {
 
         <div className="product-main md:w-[35%] w-full">
           <div className="!text-[#6B6B6B] text-sm mb-5">
-            <Link to="/" className="!text-[#6B6B6B]">
-              HOME
-            </Link>{' '}
-            / <span>PRODUCTS /</span> <span>{title}</span>
+            <Link to="/" className="!text-[#6B6B6B]">Home</Link> / 
+            {category ? (
+              <Link to={`/categories/${category.toLowerCase()}`} className="!text-[#6B6B6B]">{category}</Link>
+            ) : (
+              <Link to="/products" className="!text-[#6B6B6B]">Products</Link>
+            )} / 
+            {collection && (
+              <>
+                <Link to={`/collections/${collection.handle}`} className="!text-[#6B6B6B]">{collection.title}</Link> / 
+              </>
+            )}
+            <span>{title}</span>
           </div>
-          <h1 className="md:text-3xl text-2xl uppercase">{title}</h1>
+          <h1 className="md:text-3xl text-2xl">{title}</h1>
           {product.collections?.nodes[0] && (
-            <p className="text-[#6B6B6B] !pt-2.5 uppercase">
+            <p className="text-[#6B6B6B] !pt-2.5">
               {collections.nodes[0].title}
             </p>
           )}
@@ -539,9 +569,7 @@ export default function Product() {
       {hasRelatedProducts && (
         <RelatedProductSection data={filteredRelatedProducts} />
       )}
-      <TrainingTipSection />
-      <WhyMorganSection />
-      <TestimonialsSection />
+      <TestimonialsSection googleReviews={googleReviews} />
     </>
   );
 }
@@ -595,6 +623,9 @@ const PRODUCT_FRAGMENT = `#graphql
       nodes {
         title
         handle
+        metafields(identifiers: [{namespace: "custom", key: "category"}]) {
+          value
+        }
       }
     }
     media(first: 10) {

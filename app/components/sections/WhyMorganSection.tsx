@@ -22,7 +22,7 @@ const WhyMorganSection = () => {
           <div className="grid lg:grid-cols-4 gap-8">
             {/* Feature 1 */}
             <div className="text-center">
-              <div className="bg-[#FD6E0E] rounded-full p-4 w-20 h-20 mx-auto !mb-6 flex items-center justify-center relative z-10">
+              <div className="bg-[#F5A759] rounded-full p-4 w-20 h-20 mx-auto !mb-6 flex items-center justify-center relative z-10">
                 <CheckCircle className="w-10 h-10 text-white" />
               </div>
               <h3 className="text-xl font-bold text-[#171414] !mb-3">
@@ -36,7 +36,7 @@ const WhyMorganSection = () => {
 
             {/* Feature 2 */}
             <div className="text-center">
-              <div className="bg-[#FD6E0E] rounded-full p-4 w-20 h-20 mx-auto !mb-6 flex items-center justify-center relative z-10">
+              <div className="bg-[#F5A759] rounded-full p-4 w-20 h-20 mx-auto !mb-6 flex items-center justify-center relative z-10">
                 <Trophy className="w-10 h-10 text-white" />
               </div>
               <h3 className="text-xl font-bold text-[#171414] !mb-3">
@@ -50,7 +50,7 @@ const WhyMorganSection = () => {
 
             {/* Feature 3 */}
             <div className="text-center">
-              <div className="bg-[#FD6E0E] rounded-full p-4 w-20 h-20 mx-auto !mb-6 flex items-center justify-center relative z-10">
+              <div className="bg-[#F5A759] rounded-full p-4 w-20 h-20 mx-auto !mb-6 flex items-center justify-center relative z-10">
                 <Users className="w-10 h-10 text-white" />
               </div>
               <h3 className="text-xl font-bold text-[#171414] !mb-3">
@@ -64,7 +64,7 @@ const WhyMorganSection = () => {
 
             {/* Feature 4 */}
             <div className="text-center">
-              <div className="bg-[#FD6E0E] rounded-full p-4 w-20 h-20 mx-auto !mb-6 flex items-center justify-center relative z-10">
+              <div className="bg-[#F5A759] rounded-full p-4 w-20 h-20 mx-auto !mb-6 flex items-center justify-center relative z-10">
                 <Package className="w-10 h-10 text-white" />
               </div>
               <h3 className="text-xl font-bold text-[#171414] !mb-3">
@@ -88,7 +88,7 @@ const WhyMorganSection = () => {
           </div>
           <br />
           <Link to="/collections">
-            <button className="bg-[#FD6E0E] text-white px-10 py-4 rounded-xl font-bold uppercase hover:bg-[#e55d08] transition text-lg">
+            <button className="bg-[#F5A759] text-white px-10 py-4 rounded-xl font-bold uppercase hover:bg-[#e55d08] transition text-lg">
               Shop Genuine Morgan Sports
             </button>
           </Link>

@@ -59,7 +59,7 @@ interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
 export function SafeImage({
   src,
   fallbackSrc = '/Images/placeholder.png',
-  alt = 'YeehaaBox Product',
+  alt = 'Yeehaa Box Product',
   ...props
 }: SafeImageProps) {
   const handleError = (e: React.SyntheticEvent<HTMLImageElement>) => {

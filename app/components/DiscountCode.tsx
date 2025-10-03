@@ -66,14 +66,14 @@ export function DiscountCode({visible, onClose}: {visible: boolean; onClose?: ()
       <div className="relative flex flex-col md:flex-row md:w-[90%] w-[95%] h-[70vh] max-w-3xl rounded-lg overflow-hidden">
         <div className="md:w-1/2 w-full h-[50%] md:h-full">
           <Image
-            src="/Images/Shop_Hero.jpg"
+            src="/image/Blog_H.webp"
             alt="Discount Offer"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-left"
             width={400}
             height={400}
           />
         </div>
-        <div className="md:w-1/2 w-full h-[50%] md:h-full md:p-8 p-4 flex flex-col justify-center bg-[#FD6E0E]">
+        <div className="md:w-1/2 w-full h-[50%] md:h-full md:p-8 p-4 flex flex-col justify-center bg-[#F5A759]">
           <button
             onClick={handleClose}
             className="absolute top-4 right-4 text-white"
@@ -102,12 +102,12 @@ export function DiscountCode({visible, onClose}: {visible: boolean; onClose?: ()
           <div className="w-full mt-5">
             <div className="flex justify-between items-center border-b border-white">
               <div className="flex flex-1">
-                <Image
+                {/* <Image
                   src="/Images/Mail.svg"
                   alt="Mail Icon"
                   width={21}
                   height={21}
-                />
+                /> */}
                 <input
                   type="email"
                   placeholder="Enter Your Email Address"

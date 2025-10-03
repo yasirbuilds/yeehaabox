@@ -3,7 +3,7 @@ import {Link} from '@remix-run/react';
 export function TopBar() {
   return (
     <div className="w-full flex items-center justify-between px-4 md:px-16 py-2 bg-black text-white text-sm border-b border-[#E5E5E5]">
-      <div className="flex items-center gap-2 text-[#FD6E0E] font-semibold">
+      <div className="flex items-center gap-2 text-[#F5A759] font-semibold">
         <svg
           width="18"
           height="18"
@@ -20,10 +20,10 @@ export function TopBar() {
           />
         </svg>
         <Link to="tel:+61480016300">
-         <p className='text-white hover:underline'>+61 1300 932 344</p>
+          <p className="text-white hover:underline">+61 1300 932 344</p>
         </Link>
       </div>
-      <div className="flex items-center md:gap-4 gap-2">
+       <div className="flex items-center md:gap-4 gap-2">
         {/* Facebook */}
         <Link
           to="https://www.facebook.com/share/15nXqSTiwZ/?mibextid=wwXIfr"

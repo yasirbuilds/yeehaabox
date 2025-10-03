@@ -10,7 +10,7 @@ const DiscountSection = () => {
             Enjoy 15% off <br /> your first order
           </h2>
           <Link to="/collections" className='w-fit'>
-            <button className="uppercase bg-[#FD6E0E] text-white md:py-3 p-2 md:w-[180px] w-[160px] cursor-pointer">
+            <button className="uppercase bg-[#F5A759] text-white md:py-3 p-2 md:w-[180px] w-[160px] cursor-pointer">
               Find out more
             </button>
           </Link>

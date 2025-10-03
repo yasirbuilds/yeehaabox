@@ -9,7 +9,7 @@ type SelectedPolicies = keyof Pick<
 >;
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [{title: `YeehaaBox | ${data?.policy.title ?? ''}`}];
+  return [{title: `Yeehaa Box | ${data?.policy.title ?? ''}`}];
 };
 
 export async function loader({params, context}: LoaderFunctionArgs) {
@@ -53,7 +53,7 @@ export default function Policy() {
       <div className="px-4 md:px-32 pb-20">
         <div className='mb-10'>
           <Link to="/policies">
-            <button className="uppercase bg-[#FD6E0E] text-white py-3 md:w-[200px] w-[160px] cursor-pointer">
+            <button className="uppercase bg-[#F5A759] text-white py-3 md:w-[200px] w-[160px] cursor-pointer">
               Back to Policies
             </button>
           </Link>

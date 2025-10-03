@@ -1,5 +1,4 @@
 import HeroSection from '~/components/sections/HeroSection';
-import AboutSection from '~/components/sections/AboutSection';
 import SideBySideSection from '~/components/sections/SideBySideSection';
 import RecentBlogSection from '~/components/sections/RecentBlogSection';
 import TestimonialsSection from '~/components/sections/TestimonialSection';
@@ -8,10 +7,12 @@ import {LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {MetaFunction, useLoaderData} from '@remix-run/react';
 import {seoData} from '~/lib/seoData';
 import TrainingTipSection from '~/components/sections/TrainingTipSection';
-import WhyMorganSection from '~/components/sections/WhyMorganSection';
-import AustralianOwnershipSectionV3 from '~/components/sections/AustralianOwnershipSectionV3';
 import FounderStorySectionV3 from '~/components/sections/FounderStorySectionV3';
 import WhyChooseSection from '~/components/sections/WhyChooseSection';
+import FurnisySection from '~/components/sections/FurnisySection';
+import DiscoverSection from '~/components/sections/DiscoverSection';
+import AboutSection from '~/components/sections/AboutSection';
+import PawBoxSection from '~/components/sections/PawBoxSection';
 
 export const meta: MetaFunction = () => {
   return [
@@ -29,16 +30,37 @@ export const meta: MetaFunction = () => {
     {property: 'og:image:height', content: '630'},
     {
       property: 'og:image:alt',
-      content: 'About YeehaaBox – Premium Fight & Fitness Gear',
+      content: 'About Yeehaa Box – Premium Fight & Fitness Gear',
     },
   ];
 };
 
 export async function loader(args: LoaderFunctionArgs) {
+  const {context} = args;
+  const {env} = context;
+
   // Await the critical data required to render initial state of the page
   const criticalData = await loadCriticalData(args);
 
-  return {...criticalData};
+  // Fetch Google Reviews
+  let googleReviews: any[] = [];
+  if (env.GOOGLE_PLACES_API_KEY && env.GOOGLE_PLACE_ID) {
+    try {
+      const response = await fetch(
+        `https://maps.googleapis.com/maps/api/place/details/json?place_id=${env.GOOGLE_PLACE_ID}&fields=name,rating,reviews&key=${env.GOOGLE_PLACES_API_KEY}`,
+      );
+      if (response.ok) {
+        const data: any = await response.json();
+        if (data.result && data.result.reviews) {
+          googleReviews = data.result.reviews;
+        }
+      }
+    } catch (error) {
+      console.error('Failed to fetch Google reviews:', error);
+    }
+  }
+
+  return {...criticalData, googleReviews};
 }
 
 async function loadCriticalData({context}: LoaderFunctionArgs) {
@@ -54,22 +76,18 @@ async function loadCriticalData({context}: LoaderFunctionArgs) {
 export default function About() {
   const data = useLoaderData<typeof loader>();
   return (
-    <div>
-      <AustralianOwnershipSectionV3 />
-      <HeroSection heading="" backgroundImage="/Images/Col_Ban.png" />
+    <div className="overflow-hidden">
+      <HeroSection heading="About Us" backgroundImage="/image/Blog_H.webp" />
       <FounderStorySectionV3 />
-      <AboutSection
-        leftImage="/Images/About_Image_02.webp"
-        rightImage="/Images/Ab_1.jpg"
-        showButton={false}
-        showInformation={false}
-      />
+      <FurnisySection />
       <SideBySideSection />
-      <TrainingTipSection />
+      <PawBoxSection />
+      {/* <TrainingTipSection /> */}
+      {/* <DiscoverSection /> */}
       <WhyChooseSection />
-      <WhyMorganSection />
       <RecentBlogSection data={data?.blogs} />
-      <TestimonialsSection />
+      <div className='mt-8 md:mt-0'></div>
+    <TestimonialsSection googleReviews={data?.googleReviews} />
     </div>
   );
 }

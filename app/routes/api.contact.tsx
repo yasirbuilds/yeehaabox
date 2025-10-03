@@ -73,7 +73,7 @@ export async function action({request, context}: ActionFunctionArgs) {
                 data: {
                   type: 'metric',
                   attributes: {
-                    name: 'Contact Form Submission'
+                    name: 'Contact Form from Contact Page'
                   }
                 }
               },

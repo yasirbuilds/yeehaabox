@@ -20,7 +20,7 @@ export const meta: MetaFunction = () => {
      {property: 'og:image', content: seoData.collectionPage.image},
         {property: 'og:image:width', content: '1200'},
         {property: 'og:image:height', content: '630'},
-        {property: 'og:image:alt', content: 'YeehaaBox – Pro Boxing & Gym Gear'},
+        {property: 'og:image:alt', content: 'Yeehaa Box – Pro Boxing & Gym Gear'},
   ];
 };
 
