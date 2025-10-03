@@ -1,7 +1,7 @@
 export const FOOTER = {
   officeCol: {
     addressOne: 'Australia —',
-    addressTwo: 'Suite 1101, LEVEL 11, 338 Pitt St, Sydney NSW 2000, Australia',
+    addressTwo: 'Suite 1101 Level 11 338 Pitt Street Sydney 2000 NSW',
     mail: 'hello@yeehaabox.com',
     phone: '+61 1300 932 344',
     abn: 'ABN: 77 686 418 066',

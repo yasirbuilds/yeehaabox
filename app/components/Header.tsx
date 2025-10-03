@@ -111,7 +111,7 @@ export function Header({
         </div>
 
        {/* Desktop Menu */}
-        <div className="lg:flex items-center gap-3 xl:gap-10 hidden overflow-visible relative">
+        <div className="lg:flex items-center gap-3 xl:gap-10 font-semibold text-lg hidden overflow-visible relative">
           {HEADER.Menus.map((menu, index) => {
             const categoryKey = menu.name.toLowerCase() as 'furniture' | 'fitness' | 'pets';
             const isCategory = ['furniture', 'fitness', 'pets'].includes(categoryKey);

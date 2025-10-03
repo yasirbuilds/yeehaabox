@@ -65,7 +65,7 @@ export function Footer() {
               />
             </Link>
           </div>
-          <div className="text-center md:text-left px-4 md:px-0 !mt-4">
+          <div className="text-center md:text-left px-4 md:px-0 !mt-4 text-sm">
             <p className="text-[#FDFAF7]/80 md:w-11/12">{FOOTER.officeCol.addressTwo}</p>
             <p className="text-[#FDFAF7]/80 !mt-2"><a href={`mailto:${FOOTER.officeCol.mail}`} className="!text-[#FDFAF7]/80 hover:text-[#FDFAF7]">{FOOTER.officeCol.mail}</a></p>
             <p className="!text-[#FDFAF7]/80 !py-2"><a href={`tel:${FOOTER.officeCol.phone}`} className="!text-[#FDFAF7]/80 hover:text-[#FDFAF7]">{FOOTER.officeCol.phone}</a></p>
@@ -74,7 +74,7 @@ export function Footer() {
         </div>
 
         {/* Quick Links */}
-        <div className="flex flex-col">
+        <div className="flex flex-col md:mt-8">
           <h3 className="font-semibold md:text-xl text-lg !mb-5">Quick Links</h3>
           <div className="grid grid-cols-1 gap-4">
             {FOOTER.linksCol.map((item, index) => (
@@ -86,7 +86,7 @@ export function Footer() {
         </div>
 
         {/* Products */}
-        <div className="flex flex-col">
+        <div className="flex flex-col md:mt-8">
           <h3 className="font-semibold md:text-xl text-lg !mb-5">Products</h3>
           <div className="grid grid-cols-1 gap-4">
             {FOOTER.productCol.map((item, index) => (
@@ -98,7 +98,7 @@ export function Footer() {
         </div>
 
         {/* Connect (Socials) */}
-        <div className="flex flex-col">
+        <div className="flex flex-col md:mt-8">
           <h3 className="font-semibold md:text-xl text-lg !mb-5">Connect</h3>
           <div className="grid grid-cols-1 gap-4">
             {FOOTER.socialCol.map((item, index) => (
@@ -110,11 +110,11 @@ export function Footer() {
         </div>
 
         {/* Newsletter */}
-        <div className="md:col-span-2 flex flex-col">
+        <div className="md:col-span-2 flex flex-col md:mt-8">
           <h3 className="font-semibold md:text-xl text-lg !mb-5">
             Newsletter
           </h3>
-          <div className="w-full">
+          <div className="w-full md:mt-6">
             <div className="flex flex-1 mb-5">
               <input
                 type="email"
