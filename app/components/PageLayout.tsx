@@ -90,9 +90,9 @@ export function PageLayout({
   }, []);
   return (
     <Aside.Provider>
-      {/* <PurchaseNotification />
+      {/* <PurchaseNotification /> */}
       <MorganResellerPopup visible={showMorganPopup} onClose={handleMorganClose} />
-      <DiscountCode visible={showDiscountPopup} onClose={handleDiscountClose} /> */}
+      <DiscountCode visible={showDiscountPopup} onClose={handleDiscountClose} />
       <CartAside cart={cart} />
       <SearchAside />
       <MobileMenuAside header={header} publicStoreDomain={publicStoreDomain} />

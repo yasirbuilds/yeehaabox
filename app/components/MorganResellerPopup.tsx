@@ -17,7 +17,7 @@ export const MorganResellerPopup = ({
         {/* Image */}
         <div className="w-full h-[180px] md:h-[260px] relative">
           <Image
-            src="/image/video_1.png"
+            src="/image/Shop_Hero_.webp"
             alt="Morgan Sports Reseller"
             width={600}
             height={260}
@@ -47,7 +47,7 @@ export const MorganResellerPopup = ({
         {/* Content */}
         <div className="p-6 flex flex-col items-center text-center">
           <h2 className="text-2xl md:text-3xl font-extrabold text-[#F5A759] !mb-3 tracking-wide">
-            Authorised Morgan Sports Reseller
+            Authorised Premium Brands Reseller
           </h2>
           <p className="text-lg font-semibold text-gray-800 !mb-3">
             <span className="bg-[#F5A759] text-white px-3 py-1 rounded-full font-semibold">
@@ -55,7 +55,7 @@ export const MorganResellerPopup = ({
             </span>
           </p>
           <p className="text-sm text-gray-500 mb-2">
-            Shop with confidence and get exclusive deals on Morgan Sports gear!
+            Shop with confidence and get exclusive deals on furniture, fitness, and pet gear!
           </p>
         </div>
       </div>

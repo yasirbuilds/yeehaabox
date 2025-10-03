@@ -6,12 +6,14 @@ interface HeroSectionProps {
   heading?: string;
   backgroundImage?: string;
   imageData?: any;
+  height?: string;
 }
 
 const HeroSection: React.FC<HeroSectionProps> = ({
   heading = '',
   backgroundImage = '',
   imageData,
+  height = 'md:h-[80vh] h-[350px]',
 }) => {
   if (imageData) {
     return (
@@ -49,7 +51,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <motion.div
-      className="hero-section bg-cover bg-center bg-no-repeat md:h-[80vh] h-[350px] relative flex justify-center items-center md:items-end md:pb-20 -z-10 px-4 mx-4 md:mx-12 rounded-2xl mt-4"
+      className={`hero-section bg-cover bg-center bg-no-repeat ${height} relative flex justify-center items-center md:items-end md:pb-20 -z-10 px-4 mx-4 md:mx-12 rounded-2xl mt-4`}
       style={{
         backgroundImage: `url('${backgroundImage}')`,
       }}

@@ -64,7 +64,7 @@ const CollectionSection = () => {
           transition={{ duration: 0.8, delay: 0.3 }}
         >
           <motion.div 
-            className="h-1/2 bg-[url('/image/fitness_cat.jpg')] bg-cover bg-center rounded-2xl relative"
+            className="h-1/2 bg-[url('/image/fitness_cat_.webp')] bg-cover bg-center rounded-2xl relative"
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
           >

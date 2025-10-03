@@ -1,6 +1,6 @@
 export const ALL_COLLECTIONS_QUERY = `#graphql
   query GetCollections {
-    collections(first: 12) {
+    collections(first: 250) {
       edges {
         node {
           id
@@ -9,6 +9,9 @@ export const ALL_COLLECTIONS_QUERY = `#graphql
           image {
             url
             altText
+          }
+          metafield(namespace: "custom", key: "Category") {
+            value
           }
         }
       }
@@ -264,7 +267,7 @@ export const SPECIFIC_COLLECTIONS_PRODUCTS_QUERY = `#graphql
         }
       }
     }
-    balls: collection(handle: "balls") {
+    beds: collection(handle: "beds") {
       id
       title
       handle
@@ -311,7 +314,7 @@ export const SPECIFIC_COLLECTIONS_PRODUCTS_QUERY = `#graphql
         }
       }
     }
-    racks: collection(handle: "racks") {
+    petBeds: collection(handle: "pet-beds") {
       id
       title
       handle
@@ -358,7 +361,7 @@ export const SPECIFIC_COLLECTIONS_PRODUCTS_QUERY = `#graphql
         }
       }
     }
-    riser: collection(handle: "riser") {
+    diningTables: collection(handle: "dining-tables") {
       id
       title
       handle
@@ -405,7 +408,7 @@ export const SPECIFIC_COLLECTIONS_PRODUCTS_QUERY = `#graphql
         }
       }
     }
-    keychain: collection(handle: "keychain") {
+    toys: collection(handle: "toys") {
       id
       title
       handle

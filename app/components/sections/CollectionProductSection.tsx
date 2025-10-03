@@ -57,10 +57,10 @@ interface Collection {
 interface CollectionProductSectionProps {
   data: {
     boxingGloves: Collection;
-    balls: Collection;
-    racks: Collection;
-    riser: Collection;
-    keychain: Collection;
+    beds: Collection;
+    petBeds: Collection;
+    diningTables: Collection;
+    toys: Collection;
     airPad: Collection;
   };
 }
@@ -74,10 +74,10 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
       label: 'Boxing Gloves',
       collection: data?.boxingGloves,
     },
-    {key: 'balls', label: 'Balls', collection: data?.balls},
-    {key: 'racks', label: 'Racks', collection: data?.racks},
-    {key: 'riser', label: 'Riser', collection: data?.riser},
-    {key: 'keychain', label: 'Keychain', collection: data?.keychain},
+    {key: 'beds', label: 'Beds', collection: data?.beds},
+    {key: 'dining-tables', label: 'Dining Tables', collection: data?.diningTables},
+    {key: 'toys', label: 'Toys', collection: data?.toys},
+    {key: 'petBeds', label: 'Pet Beds', collection: data?.petBeds},
     {key: 'airPad', label: 'Air Pad', collection: data?.airPad},
   ];
 

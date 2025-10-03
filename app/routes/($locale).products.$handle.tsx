@@ -329,6 +329,9 @@ export default function Product() {
 
   const {title, descriptionHtml, collections, media} = product;
 
+  const collection = collections?.nodes[0];
+  const category = collection?.metafields?.[0]?.value;
+
   const mediaImages = media?.nodes || [];
 
   const filteredRelatedProducts = relatedProducts.filter(
@@ -413,10 +416,18 @@ export default function Product() {
 
         <div className="product-main md:w-[35%] w-full">
           <div className="!text-[#6B6B6B] text-sm mb-5">
-            <Link to="/" className="!text-[#6B6B6B]">
-              Home
-            </Link>{' '}
-            / <span>Products /</span> <span>{title}</span>
+            <Link to="/" className="!text-[#6B6B6B]">Home</Link> / 
+            {category ? (
+              <Link to={`/categories/${category.toLowerCase()}`} className="!text-[#6B6B6B]">{category}</Link>
+            ) : (
+              <Link to="/products" className="!text-[#6B6B6B]">Products</Link>
+            )} / 
+            {collection && (
+              <>
+                <Link to={`/collections/${collection.handle}`} className="!text-[#6B6B6B]">{collection.title}</Link> / 
+              </>
+            )}
+            <span>{title}</span>
           </div>
           <h1 className="md:text-3xl text-2xl">{title}</h1>
           {product.collections?.nodes[0] && (
@@ -612,6 +623,9 @@ const PRODUCT_FRAGMENT = `#graphql
       nodes {
         title
         handle
+        metafields(identifiers: [{namespace: "custom", key: "category"}]) {
+          value
+        }
       }
     }
     media(first: 10) {

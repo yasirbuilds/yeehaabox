@@ -106,7 +106,7 @@ const InspiredSection = () => {
             alt=""
             width={500}
             height={420}
-            className="h-full w-full object- !rounded-xl"
+            className="h-full w-full object-cover !rounded-xl"
           />
         </motion.div>
       </motion.div>

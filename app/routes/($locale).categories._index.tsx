@@ -10,7 +10,7 @@ const categoriesData = [
     to: '/categories/furniture',
   },
   {
-    image: '/image/fitness_cat.jpg',
+    image: '/image/fitness_cat_.webp',
     name: 'Fitness',
     to: '/categories/fitness',
   },
@@ -39,7 +39,9 @@ export const meta: MetaFunction = () => {
 export default function Categories() {
   return (
     <>
-      <HeroSection heading="All Categories" backgroundImage="/Images/Shop_Hero.jpg" />
+      <HeroSection heading="All Categories" backgroundImage="/image/Shop_Hero_.webp"
+      height='md:h-[500px] h-[300px]'
+      />
 
       <div className="py-12 px-4 md:px-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">

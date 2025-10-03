@@ -170,9 +170,33 @@ export default function Collection() {
     setIsSidebarOpen(!isSidebarOpen);
   };
 
+  // Get hero image based on category
+  const getHeroImage = (cat: string) => {
+    switch (cat) {
+      case 'pets':
+        return '/image/pet_cat.jpg';
+      case 'fitness':
+        return '/image/Fitness_Ban.jpg';
+      case 'furniture':
+        return '/image/Home_Hero_3.jpg';
+      default:
+        return '/Images/Shop_Hero.jpg';
+    }
+  };
+
+  const category = collection.categoryMetafield?.value?.toLowerCase() || '';
+
   return (
     <>
-      <HeroSection heading={collection?.title} backgroundImage="/image/Fitness_Ban.jpg" />
+      {/* <HeroSection heading={collection?.title} backgroundImage={getHeroImage(category)} 
+      height='md:h-[400px] h-[300px]'
+      /> */}
+
+      <div className='h-[200px] flex items-center justify-center'>
+        <h1 className='md:text-6xl text-3xl text-[#F5A759]'>
+          {collection?.title}
+        </h1>
+      </div>
       <div className="py-12 px-4 md:px-16">
         <div className="flex flex-col md:flex-row gap-10">
           <div className="md:w-[20%] hidden md:block">
@@ -416,6 +440,9 @@ export const COLLECTION_QUERY = `#graphql
       handle
       title
       description
+      categoryMetafield: metafield(namespace: "custom", key: "Category") {
+        value
+      }
       products(
         first: $first,
         last: $last,

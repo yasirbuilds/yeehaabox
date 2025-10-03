@@ -88,11 +88,11 @@ export default function CategoryCollections() {
   const getHeroImage = (cat: string) => {
     switch (cat) {
       case 'pets':
-        return '/image/pet_cat.webp';
+        return '/image/Yeeha--4.webp';
       case 'fitness':
-        return '/image/fitness_cat.jpg';
+        return '/image/Yeeha-Hero-3.webp';
       case 'furniture':
-        return '/image/Home_Hero_3.jpg';
+        return '/image/Yeeha-Hero-2.webp';
       default:
         return '/Images/Shop_Hero.jpg';
     }
@@ -129,8 +129,9 @@ export default function CategoryCollections() {
   return (
     <>
       <HeroSection
-        heading={getCategoryHeading(category)}
+        heading=""
         backgroundImage={getHeroImage(category)}
+      height='md:h-[400px] h-[300px]'
       />
 
       {/* Category Content Section */}

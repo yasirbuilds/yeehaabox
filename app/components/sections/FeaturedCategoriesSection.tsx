@@ -10,6 +10,9 @@ interface Collection {
     url: string;
     altText?: string;
   };
+  metafield?: {
+    value: string;
+  };
 }
 
 interface ShopCategorySectionProps {
@@ -21,9 +24,23 @@ interface ShopCategorySectionProps {
 const FeaturedCategoriesSection: React.FC<ShopCategorySectionProps> = ({
   data,
 }) => {
-  const collections = data
+  const allCollections = data
     ?.map(({node}) => node)
     ?.filter((collection) => collection.handle !== 'frontpage');
+
+  // Filter and limit collections by category
+  const furnitureCollections = allCollections
+    .filter((collection) => collection.metafield?.value === 'Furniture')
+    .slice(0, 4);
+  const fitnessCollections = allCollections
+    .filter((collection) => collection.metafield?.value === 'Fitness')
+    .slice(0, 4);
+  const petsCollections = allCollections
+    .filter((collection) => collection.metafield?.value === 'Pets')
+    .slice(0, 4);
+
+  // Order: Furniture first, then Fitness, then Pets
+  const collections = [...furnitureCollections, ...fitnessCollections, ...petsCollections];
   return (
     <motion.section 
       className="py-20 px-4 md:px-16"

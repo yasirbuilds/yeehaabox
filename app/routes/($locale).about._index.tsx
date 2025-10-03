@@ -77,7 +77,7 @@ export default function About() {
   const data = useLoaderData<typeof loader>();
   return (
     <div className="overflow-hidden">
-      <HeroSection heading="About Us" backgroundImage="/image/Abt_Img.jpg" />
+      <HeroSection heading="About Us" backgroundImage="/image/Blog_H.webp" />
       <FounderStorySectionV3 />
       <FurnisySection />
       <SideBySideSection />
