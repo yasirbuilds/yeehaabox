@@ -7,15 +7,15 @@ import {motion} from 'framer-motion';
 
 const slides = [
   {
-    img: '/image/Home_Hero_1.png',
-    title: 'Transform Your Workouts with Australia\'s',
+    img: '/image/Feed_3.png',
+    title: 'Transform Your Workouts with Australia’s',
     subtitle: 'Best Home Gym Equipment & Fitness Gear',
     desc: 'From dumbbells and resistance bands to cardio machines and performance apparel, Yeehaa Box makes it easy to build your dream home gym. Discover high-quality fitness equipment trusted by Australians.',
     buttonText: 'Shop Fitness Collection',
     link: '/categories/fitness',
   },
   {
-    img: '/image/Home_Hero_2.jpg',
+    img: '/image/Feed_3.png',
     title: 'Redefine Your Living Spaces with Modern,',
     subtitle: 'Affordable & Stylish Furniture in Australia',
     desc: 'Upgrade your home with beautifully designed sofas, dining sets, beds, and smart storage solutions. At Yeehaa Box, we bring functional, durable, and stylish furniture to every room.',
@@ -23,7 +23,7 @@ const slides = [
     link: '/categories/furniture',
   },
   {
-    img: '/image/Ins_Img_.webp',
+    img: '/image/Feed_1.png',
     title: 'Give Your Pets the Care They Deserve',
     subtitle: 'with Premium Food, Toys & Essentials in Australia',
     desc: 'From nutritious meals to cozy beds, fun toys, and grooming supplies, Yeehaa Box is your trusted pet store for happy, healthy pets. Shop the best brands, curated with love.',
@@ -74,12 +74,12 @@ const HomeHeroSection = () => {
 
   return (
     <motion.section
-      className="relative md:h-[90vh] h-[23vh] overflow-hidden mx-4 md:mx-12 rounded-2xl mt-4"
+      className="relative md:h-[90vh] h-[23vh] overflow-hidden mx-4 md:mx-12 rounded-2xl mt-4 z-10"
       initial={{opacity: 0, y: 20}}
       animate={{opacity: 1, y: 0}}
       transition={{duration: 0.8, ease: 'easeOut'}}
     >
-      <div className="embla" ref={emblaRef}>
+      <div className="embla relative z-10" ref={emblaRef}>
         <div className="embla__container flex">
           {/* Slider images */}
           {slides.map((slide, idx) => (
@@ -94,7 +94,7 @@ const HomeHeroSection = () => {
               {/* Gradient overlay for each slide */}
               <div className="absolute inset-0 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/60 rounded-2xl" />
               {/* Overlay content */}
-              <div className="relative flex flex-col justify-center h-full md:pl-16 px-4 md:px-0 pt-6 z-10">
+              <div className="flex flex-col justify-center h-full md:pl-16 px-4 md:px-0 pt-6 relative z-10">
                 <motion.div
                   initial={{opacity: 0, y: 40}}
                   animate={{

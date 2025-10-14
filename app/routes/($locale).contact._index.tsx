@@ -63,7 +63,7 @@ export default function Contact() {
     <div className="overflow-hidden">
       <HeroSection
         heading="Contact us"
-        backgroundImage="/image/Contact_Hero.jpg"
+        backgroundImage="/image/contact__.png"
       />
       <ContactFormSection />
       <BusinessInfoSection />
