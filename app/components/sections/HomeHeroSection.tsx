@@ -7,7 +7,7 @@ import {motion} from 'framer-motion';
 
 const slides = [
   {
-    img: '/image/Feed_3.png',
+    img: '/image/Feed_2.png',
     title: 'Transform Your Workouts with Australia’s',
     subtitle: 'Best Home Gym Equipment & Fitness Gear',
     desc: 'From dumbbells and resistance bands to cardio machines and performance apparel, Yeehaa Box makes it easy to build your dream home gym. Discover high-quality fitness equipment trusted by Australians.',
