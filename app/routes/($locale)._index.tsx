@@ -122,9 +122,9 @@ export default function Homepage() {
   return (
     <div className="overflow-hidden">
       <HomeHeroSection />
-      <CollectionSection />
-      <FeaturedCategoriesSection data={data?.allCollections} />
       <CollectionProductSection data={data?.collectionsWithProducts} />
+      {/* <FeaturedCategoriesSection data={data?.allCollections} /> */}
+      <CollectionSection />
       {/* <VideoSection /> */}
       <InspiredSection />
       <JoinSection />

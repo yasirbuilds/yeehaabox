@@ -68,11 +68,11 @@ export function Header({
           
           if (categoryMetafield) {
             const category = categoryMetafield.value.toLowerCase();
-            if (category === 'furniture' && grouped.furniture.length < 10) {
+            if (category === 'furniture' && grouped.furniture.length < 100) {
               grouped.furniture.push(node);
-            } else if (category === 'fitness' && grouped.fitness.length < 10) {
+            } else if (category === 'fitness' && grouped.fitness.length < 100) {
               grouped.fitness.push(node);
-            } else if (category === 'pets' && grouped.pets.length < 10) {
+            } else if (category === 'pets' && grouped.pets.length < 100) {
               grouped.pets.push(node);
             }
           }

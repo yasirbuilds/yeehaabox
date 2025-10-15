@@ -265,8 +265,8 @@ const CollectionProductSection: React.FC<CollectionProductSectionProps> = ({
           </div>
 
           {/* Desktop: unchanged grid */}
-          <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            {currentProducts.map(({node: product}) => (
+          <div className="hidden md:grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
+            {currentProducts.slice(0, 5).map(({node: product}) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>

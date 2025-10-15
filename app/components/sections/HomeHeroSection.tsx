@@ -7,29 +7,29 @@ import {motion} from 'framer-motion';
 
 const slides = [
   {
-    img: '/image/Feed_2.png',
+    img: '/image/Hero__1.png',
     title: 'Transform Your Workouts with Australia’s',
     subtitle: 'Best Home Gym Equipment & Fitness Gear',
     desc: 'From dumbbells and resistance bands to cardio machines and performance apparel, Yeehaa Box makes it easy to build your dream home gym. Discover high-quality fitness equipment trusted by Australians.',
     buttonText: 'Shop Fitness Collection',
     link: '/categories/fitness',
   },
-  {
-    img: '/image/Feed_3.png',
-    title: 'Redefine Your Living Spaces with Modern,',
-    subtitle: 'Affordable & Stylish Furniture in Australia',
-    desc: 'Upgrade your home with beautifully designed sofas, dining sets, beds, and smart storage solutions. At Yeehaa Box, we bring functional, durable, and stylish furniture to every room.',
-    buttonText: 'Explore Furniture Deals',
-    link: '/categories/furniture',
-  },
-  {
-    img: '/image/Feed_1.png',
-    title: 'Give Your Pets the Care They Deserve',
-    subtitle: 'with Premium Food, Toys & Essentials in Australia',
-    desc: 'From nutritious meals to cozy beds, fun toys, and grooming supplies, Yeehaa Box is your trusted pet store for happy, healthy pets. Shop the best brands, curated with love.',
-    buttonText: 'Browse Pet Supplies',
-    link: '/categories/pets',
-  },
+  // {
+  //   img: '/image/Feed_3.png',
+  //   title: 'Redefine Your Living Spaces with Modern,',
+  //   subtitle: 'Affordable & Stylish Furniture in Australia',
+  //   desc: 'Upgrade your home with beautifully designed sofas, dining sets, beds, and smart storage solutions. At Yeehaa Box, we bring functional, durable, and stylish furniture to every room.',
+  //   buttonText: 'Explore Furniture Deals',
+  //   link: '/categories/furniture',
+  // },
+  // {
+  //   img: '/image/Feed_1.png',
+  //   title: 'Give Your Pets the Care They Deserve',
+  //   subtitle: 'with Premium Food, Toys & Essentials in Australia',
+  //   desc: 'From nutritious meals to cozy beds, fun toys, and grooming supplies, Yeehaa Box is your trusted pet store for happy, healthy pets. Shop the best brands, curated with love.',
+  //   buttonText: 'Browse Pet Supplies',
+  //   link: '/categories/pets',
+  // },
   // {
   //   img: '/image/Yeeha-Hero-4.webp',
   //   title: 'Give Your Pets the Care They Deserve',
@@ -92,9 +92,9 @@ const HomeHeroSection = () => {
               }}
             >
               {/* Gradient overlay for each slide */}
-              <div className="absolute inset-0 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/60 rounded-2xl" />
+              {/* <div className="absolute inset-0 bg-gradient-to-b from-[#0C0E12]/0 to-[#0C0E12]/60 rounded-2xl" /> */}
               {/* Overlay content */}
-              <div className="flex flex-col justify-center h-full md:pl-16 px-4 md:px-0 pt-6 relative z-10">
+              <div className="flex flex-col justify-end h-full md:pl-16 px-4 md:px-0 pt-6 relative z-10">
                 <motion.div
                   initial={{opacity: 0, y: 40}}
                   animate={{
@@ -107,7 +107,7 @@ const HomeHeroSection = () => {
                     ease: 'easeOut',
                   }}
                 >
-                  <motion.h1
+                  {/* <motion.h1
                     className="md:!text-6xl text-white !mb-5 hidden md:block"
                     initial={{opacity: 0, y: 30}}
                     animate={{
@@ -155,7 +155,7 @@ const HomeHeroSection = () => {
                     }}
                   >
                     {slide.desc}
-                  </motion.p>
+                  </motion.p> */}
                   <motion.div
                     initial={{opacity: 0, y: 20}}
                     animate={{
@@ -168,7 +168,7 @@ const HomeHeroSection = () => {
                       ease: 'easeOut',
                     }}
                   >
-                    <Link to={slide.link} className="inline-block w-fit">
+                    {/* <Link to={slide.link} className="inline-block w-fit">
                       <motion.button
                         className="bg-[#F5A759] py-2.5 px-8 cursor-pointer rounded-full font-semibold text-black/80"
                         whileHover={{scale: 1.05, backgroundColor: '#E6965A'}}
@@ -177,7 +177,7 @@ const HomeHeroSection = () => {
                       >
                         {slide.buttonText}
                       </motion.button>
-                    </Link>
+                    </Link> */}
                   </motion.div>
                 </motion.div>
               </div>

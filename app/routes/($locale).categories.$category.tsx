@@ -111,6 +111,19 @@ export default function CategoryCollections() {
         return `${categoryTitle} Categories`;
     }
   };
+  // Get heading based on category
+  const getCategoryHead = (cat: string) => {
+    switch (cat) {
+      case 'furniture':
+        return 'Furniture';
+      case 'fitness':
+        return 'Fitness';
+      case 'pets':
+        return 'Pets';
+      default:
+        return `${categoryTitle} Categories`;
+    }
+  };
 
   // Get content description based on category
   const getCategoryContent = (cat: string) => {
@@ -128,11 +141,18 @@ export default function CategoryCollections() {
 
   return (
     <>
-      <HeroSection
-        heading={getCategoryHeading(category)}
-        backgroundImage={getHeroImage(category)}
-      height='md:h-[460px] h-[300px]'
-      />
+      {/* <HeroSection
+        heading={getCategoryHead(category)}
+        backgroundImage=""
+      height='md:h-[400px] h-[300px]'
+      /> */}
+
+      <div className='h-[200px] flex flex-col gap-4 items-center justify-center'>
+        <h1 className='md:text-6xl text-3xl text-[#F5A759]'>
+          {getCategoryHead(category)}
+        </h1>
+        <p>{getCategoryContent(category)}</p>
+      </div>
 
       {/* Category Content Section */}
       {collections?.nodes?.length > 0 ? (
@@ -146,7 +166,7 @@ export default function CategoryCollections() {
       <div className="py-12 px-4 md:px-16">
         <div className="collections">
           {collections && collections.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
               {collections.map((collection: CollectionFragment, index: number) => (
                 <CollectionItem
                   key={collection.id}
@@ -188,7 +208,7 @@ function CollectionItem({
       to={`/collections/${collection.handle}`}
       prefetch="intent"
     >
-      <div className="border border-[#DEDEDE] p-4 h-[400px] flex items-center justify-center overflow-hidden">
+      <div className="border border-[#DEDEDE] p-4 h-[360px] flex items-center justify-center overflow-hidden">
         {collection?.image && (
           <Image
             alt={collection.image.altText || collection.title}

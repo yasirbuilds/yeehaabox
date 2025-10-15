@@ -6,7 +6,7 @@ import {motion} from 'framer-motion';
 const InspiredSection = () => {
   return (
     <motion.section 
-      className="pt-12 px-4 md:px-16 flex flex-col-reverse md:flex-row-reverse justify-between items-center md:gap-16 gap-8"
+      className="pt-24 px-4 md:px-16 flex flex-col-reverse md:flex-row-reverse justify-between items-center md:gap-16 gap-8"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.3 }}

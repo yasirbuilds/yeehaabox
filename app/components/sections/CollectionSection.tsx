@@ -10,7 +10,8 @@ const CollectionSection = () => {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.8 }}
     >
-      <div className="flex flex-col md:flex-row gap-8">
+      <h2 className="md:text-[42px] text-3xl text-black">Shop by Collection</h2>
+      <div className="flex flex-col md:flex-row gap-8 mt-6">
         <motion.div 
           className="md:w-1/2 md:h-[760px] h-[350px]"
           initial={{ opacity: 0, x: -50 }}
