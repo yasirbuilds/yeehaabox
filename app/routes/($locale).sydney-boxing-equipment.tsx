@@ -5,6 +5,7 @@ import FeaturedProductSection from '~/components/sections/FeaturedProductSection
 import TestimonialsSection from '~/components/sections/TestimonialSection';
 import {FEATURED_PRODUCTS_QUERY} from '~/lib/queries';
 import {Image} from '@shopify/hydrogen';
+import {getGoogleVerification} from '~/lib/seoData';
 
 export const links = () => {
   return [
@@ -18,6 +19,7 @@ export const links = () => {
 export const meta: MetaFunction = () => {
   return [
     {title: 'Boxing Equipment Sydney | Yeehaa Box Australia - Premium Gear Delivered Fast'},
+    getGoogleVerification(),
     {
       name: 'description',
       content: 'Shop premium boxing equipment in Sydney with Yeehaa Box. Australian owned store offering professional boxing gloves, gym gear, and fitness accessories. Fast Sydney delivery available.',

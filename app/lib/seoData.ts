@@ -41,3 +41,9 @@ export const seoData = {
     image: 'https://www.yeehaabox.com/Images/Blog_H.jpg',
   },
 };
+
+// Google site verification tag - included site-wide
+export const getGoogleVerification = () => ({
+  name: 'google-site-verification',
+  content: 'Iaht3zdBWuCONfuvoP-yi0_WHwhPSYP5w2oe6M5D63Y',
+});

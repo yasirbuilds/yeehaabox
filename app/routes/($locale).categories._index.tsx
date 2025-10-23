@@ -1,5 +1,5 @@
 
-import {seoData} from '~/lib/seoData';
+import {seoData, getGoogleVerification} from '~/lib/seoData';
 import HeroSection from '~/components/sections/HeroSection';
 import { Link, MetaFunction } from '@remix-run/react';
 
@@ -29,6 +29,7 @@ export const links = () => {
 export const meta: MetaFunction = () => {
   return [
     {title: seoData.categoryPage.title},
+    getGoogleVerification(),
     {
       property: 'og:title',
       content: seoData.categoryPage.title,

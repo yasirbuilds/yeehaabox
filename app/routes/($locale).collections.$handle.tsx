@@ -29,6 +29,7 @@ import {FILTER_QUERY} from '~/lib/queries';
 import {Filter} from '@shopify/hydrogen/storefront-api-types';
 import {useState} from 'react';
 import IconClose from '~/components/icons/IconClose';
+import {getGoogleVerification} from '~/lib/seoData';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const collection = data?.collection;
@@ -37,6 +38,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   
   return [
     {title: `${collectionTitle} Collection | Yeehaa Box Australia - Premium Boxing Equipment`},
+    getGoogleVerification(),
     {
       rel: 'canonical',
       href: `https://www.yeehaabox.com/collections/${collection?.handle}`,

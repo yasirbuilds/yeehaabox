@@ -1,10 +1,12 @@
 import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import HeroSection from '~/components/sections/HeroSection';
+import {getGoogleVerification} from '~/lib/seoData';
 
 export const meta: MetaFunction<typeof loader> = ({data, params}) => {
   return [
     {title: `Yeehaa Box | ${data?.article?.title ?? ''} article`},
+    getGoogleVerification(),
     {
       rel: 'canonical',
       href: `https://www.yeehaabox.com/blogs/${params.blogHandle}/${params.articleHandle}`,

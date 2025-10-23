@@ -16,64 +16,96 @@ export function Meta() {
       {/* Essential Meta Tags */}
       <meta charSet="utf-8" />
       <meta name="viewport" content="width=device-width,initial-scale=1" />
-      
+
       {/* Enhanced SEO Meta Tags */}
-      <title>Yeehaa Box - Premium Boxing Gloves & Gym Equipment | Professional Training Gear</title>
-      <meta 
-        name="description" 
-        content="Discover premium boxing gloves, gym equipment, and fitness accessories at Yeehaa Box. Professional-grade training gear for fighters, athletes, and fitness enthusiasts. Free shipping on orders over $50." 
+      <title>
+        Yeehaa Box - Premium Boxing Gloves & Gym Equipment | Professional
+        Training Gear
+      </title>
+      <meta
+        name="description"
+        content="Discover premium boxing gloves, gym equipment, and fitness accessories at Yeehaa Box. Professional-grade training gear for fighters, athletes, and fitness enthusiasts. Free shipping on orders over $50."
       />
-      <meta 
-        name="keywords" 
-        content="boxing gloves, gym equipment, fitness accessories, boxing gear, training equipment, workout gear, professional boxing, fitness training, home gym, MMA gear" 
+      <meta
+        name="keywords"
+        content="boxing gloves, gym equipment, fitness accessories, boxing gear, training equipment, workout gear, professional boxing, fitness training, home gym, MMA gear"
       />
       <meta name="author" content="Yeehaa Box" />
-      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      <meta
+        name="robots"
+        content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      />
       <meta name="googlebot" content="index, follow" />
-      
+      <meta
+        name="google-site-verification"
+        content="Iaht3zdBWuCONfuvoP-yi0_WHwhPSYP5w2oe6M5D63Y"
+      />
+
       {/* Enhanced Open Graph Tags */}
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Yeehaa Box" />
-      <meta property="og:title" content="Yeehaa Box - Premium Boxing Gloves & Gym Equipment" />
-      <meta 
-        property="og:description" 
-        content="Professional-grade boxing gloves, gym equipment, and fitness accessories. Built for fighters, athletes, and fitness enthusiasts. Shop high-performance training gear." 
+      <meta
+        property="og:title"
+        content="Yeehaa Box - Premium Boxing Gloves & Gym Equipment"
+      />
+      <meta
+        property="og:description"
+        content="Professional-grade boxing gloves, gym equipment, and fitness accessories. Built for fighters, athletes, and fitness enthusiasts. Shop high-performance training gear."
       />
       <meta property="og:url" content="https://www.yeehaabox.com" />
-      <meta property="og:image" content="https://www.yeehaabox.com/Images/Logo.png" />
-      <meta property="og:image:alt" content="Yeehaa Box Logo - Premium Boxing Equipment" />
+      <meta
+        property="og:image"
+        content="https://www.yeehaabox.com/Images/Logo.png"
+      />
+      <meta
+        property="og:image:alt"
+        content="Yeehaa Box Logo - Premium Boxing Equipment"
+      />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:locale" content="en_US" />
-      
+
       {/* Twitter Card Tags */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="Yeehaa Box - Premium Boxing Gloves & Gym Equipment" />
-      <meta 
-        name="twitter:description" 
-        content="Professional-grade boxing gloves, gym equipment, and fitness accessories. Built for fighters, athletes, and fitness enthusiasts." 
+      <meta
+        name="twitter:title"
+        content="Yeehaa Box - Premium Boxing Gloves & Gym Equipment"
       />
-      <meta name="twitter:image" content="https://www.yeehaabox.com/Images/Logo.png" />
-      <meta name="twitter:image:alt" content="Yeehaa Box Logo - Premium Boxing Equipment" />
-      
+      <meta
+        name="twitter:description"
+        content="Professional-grade boxing gloves, gym equipment, and fitness accessories. Built for fighters, athletes, and fitness enthusiasts."
+      />
+      <meta
+        name="twitter:image"
+        content="https://www.yeehaabox.com/Images/Logo.png"
+      />
+      <meta
+        name="twitter:image:alt"
+        content="Yeehaa Box Logo - Premium Boxing Equipment"
+      />
+
       {/* Favicon and Icons */}
       <link rel="icon" href="~/assets/favicon.ico" sizes="any" />
       <link rel="icon" href="~/assets/favicon.svg" type="image/svg+xml" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       <link rel="manifest" href="/manifest.json" />
-      
+
       {/* Theme and PWA */}
       <meta name="theme-color" content="#000000" />
       <meta name="application-name" content="Yeehaa Box" />
       <meta name="apple-mobile-web-app-title" content="YeehaaBox" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-      
+
       {/* Preconnect for Performance */}
       <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossOrigin="anonymous"
+      />
       <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-      
+
       {/* Enhanced Structured Data */}
       <script
         type="application/ld+json"
@@ -91,18 +123,18 @@ export function Meta() {
                   '@type': 'ImageObject',
                   url: 'https://www.yeehaabox.com/Images/Logo.png',
                   width: 200,
-                  height: 200
+                  height: 200,
                 },
                 sameAs: [
                   'https://www.facebook.com/yeehaabox',
                   'https://www.instagram.com/yeehaabox',
-                  'https://www.twitter.com/yeehaabox'
+                  'https://www.twitter.com/yeehaabox',
                 ],
                 contactPoint: {
                   '@type': 'ContactPoint',
                   contactType: 'customer service',
                   availableLanguage: 'English',
-                  telephone: '+61 1300 932 344'
+                  telephone: '+61 1300 932 344',
                 },
                 address: {
                   '@type': 'PostalAddress',
@@ -110,23 +142,25 @@ export function Meta() {
                   addressLocality: 'Sydney',
                   addressRegion: 'NSW',
                   postalCode: '2000',
-                  addressCountry: 'AU'
-                }
+                  addressCountry: 'AU',
+                },
               },
               {
                 '@type': 'WebSite',
                 '@id': 'https://www.yeehaabox.com/#website',
                 url: 'https://www.yeehaabox.com',
                 name: 'Yeehaa Box',
-                description: 'Premium boxing gloves, gym equipment, and fitness accessories for professional training',
+                description:
+                  'Premium boxing gloves, gym equipment, and fitness accessories for professional training',
                 publisher: {
-                  '@id': 'https://www.yeehaabox.com/#organization'
+                  '@id': 'https://www.yeehaabox.com/#organization',
                 },
                 potentialAction: {
                   '@type': 'SearchAction',
-                  target: 'https://www.yeehaabox.com/search?q={search_term_string}',
-                  'query-input': 'required name=search_term_string'
-                }
+                  target:
+                    'https://www.yeehaabox.com/search?q={search_term_string}',
+                  'query-input': 'required name=search_term_string',
+                },
               },
               {
                 '@type': 'Store',
@@ -138,25 +172,31 @@ export function Meta() {
                 image: 'https://yeehaabox.com/Images/Logo.png',
                 priceRange: '$$',
                 currenciesAccepted: 'AUD',
-                paymentAccepted: ['Credit Card', 'PayPal', 'Apple Pay', 'Google Pay', 'AfterPay'],
+                paymentAccepted: [
+                  'Credit Card',
+                  'PayPal',
+                  'Apple Pay',
+                  'Google Pay',
+                  'AfterPay',
+                ],
                 hasOfferCatalog: {
                   '@type': 'OfferCatalog',
                   name: 'Boxing and Fitness Equipment',
                   itemListElement: [
                     {
                       '@type': 'Offer',
-                      category: 'Boxing Gloves'
-                    },
-                    {
-                      '@type': 'Offer', 
-                      category: 'Gym Equipment'
+                      category: 'Boxing Gloves',
                     },
                     {
                       '@type': 'Offer',
-                      category: 'Fitness Accessories'
-                    }
-                  ]
-                }
+                      category: 'Gym Equipment',
+                    },
+                    {
+                      '@type': 'Offer',
+                      category: 'Fitness Accessories',
+                    },
+                  ],
+                },
               },
               {
                 '@type': 'LocalBusiness',
@@ -172,24 +212,31 @@ export function Meta() {
                   addressLocality: 'Sydney',
                   addressRegion: 'NSW',
                   postalCode: '2000',
-                  addressCountry: 'AU'
+                  addressCountry: 'AU',
                 },
                 geo: {
                   '@type': 'GeoCoordinates',
                   latitude: -33.875908,
-                  longitude: 151.207916
+                  longitude: 151.207916,
                 },
                 openingHours: 'Mo-Su 00:00-23:59',
                 areaServed: {
                   '@type': 'Country',
-                  name: 'Australia'
+                  name: 'Australia',
                 },
                 currenciesAccepted: 'AUD',
-                paymentAccepted: ['Credit Card', 'PayPal', 'Apple Pay', 'Google Pay', 'AfterPay'],
+                paymentAccepted: [
+                  'Credit Card',
+                  'PayPal',
+                  'Apple Pay',
+                  'Google Pay',
+                  'AfterPay',
+                ],
                 priceRange: '$$',
                 logo: 'https://yeehaabox.com/Images/Logo.png',
                 image: 'https://yeehaabox.com/Images/Logo.png',
-                description: 'Premium boxing gloves, gym equipment, and fitness accessories. Australian owned and operated sports equipment retailer serving customers nationwide.',
+                description:
+                  'Premium boxing gloves, gym equipment, and fitness accessories. Australian owned and operated sports equipment retailer serving customers nationwide.',
                 foundingDate: '2020',
                 legalName: 'Yeehaa Box',
                 taxID: '77 686 418 066',
@@ -197,7 +244,7 @@ export function Meta() {
                   'https://www.facebook.com/yeehaabox',
                   'https://www.instagram.com/yeehaabox',
                   'https://www.twitter.com/yeehaabox',
-                  'https://g.co/kgs/WQt4QZS'
+                  'https://g.co/kgs/WQt4QZS',
                 ],
                 hasOfferCatalog: {
                   '@type': 'OfferCatalog',
@@ -206,20 +253,20 @@ export function Meta() {
                     {
                       '@type': 'Offer',
                       category: 'Boxing Gloves',
-                      areaServed: 'Australia'
+                      areaServed: 'Australia',
                     },
                     {
-                      '@type': 'Offer', 
+                      '@type': 'Offer',
                       category: 'Gym Equipment',
-                      areaServed: 'Australia'
+                      areaServed: 'Australia',
                     },
                     {
                       '@type': 'Offer',
                       category: 'Fitness Accessories',
-                      areaServed: 'Australia'
-                    }
-                  ]
-                }
+                      areaServed: 'Australia',
+                    },
+                  ],
+                },
               },
               {
                 '@type': 'BreadcrumbList',
@@ -229,11 +276,11 @@ export function Meta() {
                     '@type': 'ListItem',
                     position: 1,
                     name: 'Home',
-                    item: 'https://www.yeehaabox.com'
-                  }
-                ]
-              }
-            ]
+                    item: 'https://www.yeehaabox.com',
+                  },
+                ],
+              },
+            ],
           }),
         }}
       />
@@ -286,7 +333,7 @@ export function links() {
       href: 'https://shop.app',
     },
     {rel: 'icon', type: 'image/svg+xml', href: favicon},
-      {
+    {
       rel: 'dns-prefetch',
       href: 'https://www.google-analytics.com',
     },
@@ -333,7 +380,7 @@ export async function loader(args: LoaderFunctionArgs) {
       country: args.context.storefront.i18n.country,
       language: args.context.storefront.i18n.language,
     },
-    storefrontId: env.PUBLIC_STOREFRONT_ID,  // Add storefront ID for analytics
+    storefrontId: env.PUBLIC_STOREFRONT_ID, // Add storefront ID for analytics
   };
 }
 

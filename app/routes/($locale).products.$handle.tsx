@@ -19,6 +19,7 @@ import RichTextRenderer from '~/components/RichTextRendrer';
 import {useState} from 'react';
 import TrainingTipSection from '~/components/sections/TrainingTipSection';
 import WhyMorganSection from '~/components/sections/WhyMorganSection';
+import {getGoogleVerification} from '~/lib/seoData';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const product = data?.product;
@@ -27,6 +28,7 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   
   return [
     {title: `${productTitle} | Yeehaa Box Australia - Premium Boxing Equipment`},
+    getGoogleVerification(),
     {
       rel: 'canonical',
       href: `https://www.yeehaabox.com/products/${data?.product?.handle}`,

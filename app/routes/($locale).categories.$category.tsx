@@ -1,7 +1,7 @@
 import {useLoaderData, Link, MetaFunction} from '@remix-run/react';
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {Image} from '@shopify/hydrogen';
-import {seoData} from '~/lib/seoData';
+import {seoData, getGoogleVerification} from '~/lib/seoData';
 import HeroSection from '~/components/sections/HeroSection';
 import {COLLECTIONS_BY_CATEGORY_QUERY} from '~/lib/queries';
 
@@ -24,6 +24,7 @@ export const meta: MetaFunction<typeof loader> = ({data, params}) => {
 
   return [
     {title: `${categoryTitle} Collections | Yeehaa Box Australia`},
+    getGoogleVerification(),
     {
       rel: 'canonical',
       href: `https://www.yeehaabox.com/categories/${category}`,

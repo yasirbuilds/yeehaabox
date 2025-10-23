@@ -5,7 +5,7 @@ import RecentBlogSection from '~/components/sections/RecentBlogSection';
 import {LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {BLOGS_QUERY} from '~/lib/queries';
 import {MetaFunction, useLoaderData} from '@remix-run/react';
-import {seoData} from '~/lib/seoData';
+import {seoData, getGoogleVerification} from '~/lib/seoData';
 import TrainingTipSection from '~/components/sections/TrainingTipSection';
 import WhyMorganSection from '~/components/sections/WhyMorganSection';
 
@@ -21,6 +21,7 @@ export const links = () => {
 export const meta: MetaFunction = () => {
   return [
     {title: seoData.contact.title},
+    getGoogleVerification(),
     {
       property: 'og:title',
       content: seoData.contact.title,

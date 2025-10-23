@@ -12,7 +12,7 @@ import {
   OUR_PRODUCTS_QUERY,
   SPECIFIC_COLLECTIONS_PRODUCTS_QUERY,
 } from '~/lib/queries';
-import {seoData} from '~/lib/seoData';
+import {seoData, getGoogleVerification} from '~/lib/seoData';
 import CollectionSection from '~/components/sections/CollectionSection';
 import JoinSection from '~/components/sections/JoinSection';
 import ContactSection from '~/components/sections/ContactSection';
@@ -32,6 +32,7 @@ export const links = () => {
 export const meta: MetaFunction = () => {
   return [
     {title: seoData.home.title},
+    getGoogleVerification(),
     {
       property: 'og:title',
       content: seoData.home.title,

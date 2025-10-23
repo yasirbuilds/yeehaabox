@@ -4,7 +4,7 @@ import {getPaginationVariables, Image} from '@shopify/hydrogen';
 import type {CollectionFragment} from 'storefrontapi.generated';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import HeroSection from '~/components/sections/HeroSection';
-import { seoData } from '~/lib/seoData';
+import { seoData, getGoogleVerification } from '~/lib/seoData';
 
 export const links = () => {
   return [
@@ -18,6 +18,7 @@ export const links = () => {
 export const meta: MetaFunction = () => {
   return [
     {title: seoData.collectionPage.title},
+    getGoogleVerification(),
     {
       property: 'og:title',
       content: seoData.collectionPage.title,

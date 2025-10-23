@@ -3,10 +3,12 @@ import {Link, useLoaderData, type MetaFunction} from '@remix-run/react';
 import {Image, getPaginationVariables} from '@shopify/hydrogen';
 import type {ArticleItemFragment} from 'storefrontapi.generated';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
+import {getGoogleVerification} from '~/lib/seoData';
 
 export const meta: MetaFunction<typeof loader> = ({data, params}) => {
   return [
     {title: `Yeehaa Box | ${data?.blog?.title ?? ''} blog`},
+    getGoogleVerification(),
     {
       rel: 'canonical',
       href: `https://www.yeehaabox.com/blogs/${params.blogHandle}`,

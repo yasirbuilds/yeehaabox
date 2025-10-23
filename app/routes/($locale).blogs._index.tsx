@@ -4,7 +4,7 @@ import {getPaginationVariables} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import HeroSection from '~/components/sections/HeroSection';
 import {Image} from '@shopify/hydrogen';
-import { seoData } from '~/lib/seoData';
+import { seoData, getGoogleVerification } from '~/lib/seoData';
 
 export const links = () => {
   return [
@@ -18,6 +18,7 @@ export const links = () => {
 export const meta: MetaFunction = () => {
   return [
     {title: seoData.blogPage.title},
+    getGoogleVerification(),
     {
       property: 'og:title',
       content: seoData.blogPage.title,
