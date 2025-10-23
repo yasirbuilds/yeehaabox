@@ -6,6 +6,15 @@ import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import HeroSection from '~/components/sections/HeroSection';
 import { seoData } from '~/lib/seoData';
 
+export const links = () => {
+  return [
+    {
+      rel: 'canonical',
+      href: 'https://www.yeehaabox.com/collections',
+    },
+  ];
+};
+
 export const meta: MetaFunction = () => {
   return [
     {title: seoData.collectionPage.title},

@@ -6,6 +6,15 @@ import HeroSection from '~/components/sections/HeroSection';
 import {Image} from '@shopify/hydrogen';
 import { seoData } from '~/lib/seoData';
 
+export const links = () => {
+  return [
+    {
+      rel: 'canonical',
+      href: 'https://www.yeehaabox.com/blogs',
+    },
+  ];
+};
+
 export const meta: MetaFunction = () => {
   return [
     {title: seoData.blogPage.title},

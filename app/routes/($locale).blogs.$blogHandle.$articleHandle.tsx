@@ -2,6 +2,17 @@ import {defer, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import HeroSection from '~/components/sections/HeroSection';
 
+export const links = ({data}: {data: any}) => {
+  const blogHandle = data?.article?.blog?.handle;
+  const articleHandle = data?.article?.handle;
+  return blogHandle && articleHandle ? [
+    {
+      rel: 'canonical',
+      href: `https://www.yeehaabox.com/blogs/${blogHandle}/${articleHandle}`,
+    },
+  ] : [];
+};
+
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [{title: `Yeehaa Box | ${data?.article.title ?? ''} article`}];
 };

@@ -6,6 +6,15 @@ import TestimonialsSection from '~/components/sections/TestimonialSection';
 import {FEATURED_PRODUCTS_QUERY} from '~/lib/queries';
 import {Image} from '@shopify/hydrogen';
 
+export const links = () => {
+  return [
+    {
+      rel: 'canonical',
+      href: 'https://www.yeehaabox.com/sydney-boxing-equipment',
+    },
+  ];
+};
+
 export const meta: MetaFunction = () => {
   return [
     {title: 'Boxing Equipment Sydney | Yeehaa Box Australia - Premium Gear Delivered Fast'},
@@ -16,10 +25,6 @@ export const meta: MetaFunction = () => {
     {
       name: 'keywords',
       content: 'boxing equipment sydney, gym gear sydney, boxing gloves sydney, fitness equipment sydney, australian boxing store, yeehaa box sydney, boxing gear nsw',
-    },
-    {
-      rel: 'canonical',
-      href: 'https://www.yeehaabox.com/sydney-boxing-equipment',
     },
     {property: 'og:title', content: 'Boxing Equipment Sydney | Yeehaa Box Australia'},
     {property: 'og:description', content: 'Premium boxing equipment delivered fast to Sydney. Australian owned and operated sports equipment store with professional-grade boxing gloves and gym gear.'},

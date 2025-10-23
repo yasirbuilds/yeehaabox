@@ -17,6 +17,15 @@ const categoriesData = [
   {image: '/image/pet_cat.jpg', name: 'Pets', to: '/categories/pets'},
 ];
 
+export const links = () => {
+  return [
+    {
+      rel: 'canonical',
+      href: 'https://www.yeehaabox.com/categories',
+    },
+  ];
+};
+
 export const meta: MetaFunction = () => {
   return [
     {title: seoData.categoryPage.title},

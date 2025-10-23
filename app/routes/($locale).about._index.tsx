@@ -14,6 +14,15 @@ import DiscoverSection from '~/components/sections/DiscoverSection';
 import AboutSection from '~/components/sections/AboutSection';
 import PawBoxSection from '~/components/sections/PawBoxSection';
 
+export const links = () => {
+  return [
+    {
+      rel: 'canonical',
+      href: 'https://www.yeehaabox.com/about',
+    },
+  ];
+};
+
 export const meta: MetaFunction = () => {
   return [
     {title: seoData.about.title},

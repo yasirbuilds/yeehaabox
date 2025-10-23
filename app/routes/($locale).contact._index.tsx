@@ -9,6 +9,15 @@ import {seoData} from '~/lib/seoData';
 import TrainingTipSection from '~/components/sections/TrainingTipSection';
 import WhyMorganSection from '~/components/sections/WhyMorganSection';
 
+export const links = () => {
+  return [
+    {
+      rel: 'canonical',
+      href: 'https://www.yeehaabox.com/contact',
+    },
+  ];
+};
+
 export const meta: MetaFunction = () => {
   return [
     {title: seoData.contact.title},
@@ -26,10 +35,6 @@ export const meta: MetaFunction = () => {
     {
       property: 'og:image:alt',
       content: 'Contact Yeehaa Box – Gym & Boxing Equipment Support',
-    },
-    {
-      rel: 'canonical',
-      href: 'https://www.yeehaabox.com/contact',
     },
     {
       name: 'keywords',

@@ -30,6 +30,16 @@ import {Filter} from '@shopify/hydrogen/storefront-api-types';
 import {useState} from 'react';
 import IconClose from '~/components/icons/IconClose';
 
+export const links = ({data}: {data: any}) => {
+  const handle = data?.collection?.handle;
+  return handle ? [
+    {
+      rel: 'canonical',
+      href: `https://www.yeehaabox.com/collections/${handle}`,
+    },
+  ] : [];
+};
+
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const collection = data?.collection;
   const collectionTitle = collection?.title ?? '';
@@ -44,10 +54,6 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {
       name: 'keywords',
       content: `${collectionTitle.toLowerCase()}, boxing equipment australia, gym gear sydney, australian boxing store, fitness equipment collection, yeehaa box australia, professional training equipment`,
-    },
-    {
-      rel: 'canonical',
-      href: `https://www.yeehaabox.com/collections/${collection?.handle}`,
     },
     {property: 'og:title', content: `${collectionTitle} Collection | Yeehaa Box Australia`},
     {property: 'og:description', content: collectionDescription},

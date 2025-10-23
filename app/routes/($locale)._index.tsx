@@ -20,6 +20,15 @@ import CollectionProductSection from '~/components/sections/CollectionProductSec
 import InspiredSection from '~/components/sections/InspiredSection';
 import VideoSection from '~/components/sections/VideoSection';
 
+export const links = () => {
+  return [
+    {
+      rel: 'canonical',
+      href: 'https://www.yeehaabox.com/',
+    },
+  ];
+};
+
 export const meta: MetaFunction = () => {
   return [
     {title: seoData.home.title},
@@ -35,10 +44,6 @@ export const meta: MetaFunction = () => {
       name: 'keywords',
       content:
         'boxing gloves australia, gym equipment sydney, australian boxing store, fitness equipment australia, boxing gear melbourne, professional training equipment, yeehaa box, morgan boxing, australian owned fitness',
-    },
-    {
-      rel: 'canonical',
-      href: 'https://www.yeehaabox.com/',
     },
     {property: 'og:image', content: seoData.home.image},
     {property: 'og:image:width', content: '1200'},

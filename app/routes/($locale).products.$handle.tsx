@@ -20,6 +20,16 @@ import {useState} from 'react';
 import TrainingTipSection from '~/components/sections/TrainingTipSection';
 import WhyMorganSection from '~/components/sections/WhyMorganSection';
 
+export const links = ({data}: {data: any}) => {
+  const handle = data?.product?.handle;
+  return handle ? [
+    {
+      rel: 'canonical',
+      href: `https://www.yeehaabox.com/products/${handle}`,
+    },
+  ] : [];
+};
+
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const product = data?.product;
   const productTitle = product?.title ?? '';
@@ -34,10 +44,6 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
     {
       name: 'keywords',
       content: `${productTitle}, boxing equipment australia, gym gear sydney, australian boxing store, premium boxing gloves, fitness equipment australia, yeehaa box`,
-    },
-    {
-      rel: 'canonical',
-      href: `https://www.yeehaabox.com/products/${data?.product.handle}`,
     },
     {property: 'og:title', content: `${productTitle} | Yeehaa Box Australia`},
     {property: 'og:description', content: productDescription},
