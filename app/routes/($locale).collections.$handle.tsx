@@ -30,16 +30,6 @@ import {Filter} from '@shopify/hydrogen/storefront-api-types';
 import {useState} from 'react';
 import IconClose from '~/components/icons/IconClose';
 
-export const links = ({data}: {data: any}) => {
-  const handle = data?.collection?.handle;
-  return handle ? [
-    {
-      rel: 'canonical',
-      href: `https://www.yeehaabox.com/collections/${handle}`,
-    },
-  ] : [];
-};
-
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const collection = data?.collection;
   const collectionTitle = collection?.title ?? '';
@@ -47,6 +37,10 @@ export const meta: MetaFunction<typeof loader> = ({data}) => {
   
   return [
     {title: `${collectionTitle} Collection | Yeehaa Box Australia - Premium Boxing Equipment`},
+    {
+      rel: 'canonical',
+      href: `https://www.yeehaabox.com/collections/${collection?.handle}`,
+    },
     {
       name: 'description',
       content: `${collectionDescription} Browse our complete ${collectionTitle.toLowerCase()} collection with detailed product information, specifications, and Australian warranty coverage.`,

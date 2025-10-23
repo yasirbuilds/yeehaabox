@@ -4,18 +4,14 @@ import {Image, getPaginationVariables} from '@shopify/hydrogen';
 import type {ArticleItemFragment} from 'storefrontapi.generated';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 
-export const links = ({data}: {data: any}) => {
-  const blogHandle = data?.blog?.handle;
-  return blogHandle ? [
+export const meta: MetaFunction<typeof loader> = ({data, params}) => {
+  return [
+    {title: `Yeehaa Box | ${data?.blog?.title ?? ''} blog`},
     {
       rel: 'canonical',
-      href: `https://www.yeehaabox.com/blogs/${blogHandle}`,
+      href: `https://www.yeehaabox.com/blogs/${params.blogHandle}`,
     },
-  ] : [];
-};
-
-export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [{title: `Yeehaa Box | ${data?.blog.title ?? ''} blog`}];
+  ];
 };
 
 export async function loader(args: LoaderFunctionArgs) {

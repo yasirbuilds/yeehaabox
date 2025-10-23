@@ -18,22 +18,16 @@ type CollectionFragment = {
   };
 };
 
-export const links = ({params}: {params: any}) => {
-  const category = params?.category;
-  return category ? [
-    {
-      rel: 'canonical',
-      href: `https://www.yeehaabox.com/categories/${category}`,
-    },
-  ] : [];
-};
-
 export const meta: MetaFunction<typeof loader> = ({data, params}) => {
   const category = params.category || '';
   const categoryTitle = category.charAt(0).toUpperCase() + category.slice(1);
 
   return [
     {title: `${categoryTitle} Collections | Yeehaa Box Australia`},
+    {
+      rel: 'canonical',
+      href: `https://www.yeehaabox.com/categories/${category}`,
+    },
     {
       property: 'og:title',
       content: `${categoryTitle} Collections | Yeehaa Box Australia`,
