@@ -71,7 +71,7 @@ async function loadCriticalData({
 }: LoaderFunctionArgs & {category: string}) {
   const [{collections}] = await Promise.all([
     context.storefront.query(COLLECTIONS_BY_CATEGORY_QUERY, {
-      variables: { first: 250 }, // Get all collections at once
+      variables: {first: 250}, // Get all collections at once
     }),
   ]);
 
@@ -134,14 +134,50 @@ export default function CategoryCollections() {
   const getCategoryContent = (cat: string) => {
     switch (cat) {
       case 'furniture':
-        return 'Browse sofas, dining sets, beds, and storage designed to suit every lifestyle. With timeless designs and durable finishes, Yeehaa Box brings style and comfort to your space.';
+        return '[Yeehaabox](https://www.yeehaabox.com/) is an Australian based company that offers furniture of high quality to any kind of home. We have created our collection in a way that it is comfortable, stylish, and functional. Furniture in Australia product is practical To make your home beautiful, practical and lasting. Start with our modern sofas, manufactured to be comfortable and good. All the sofas are supportive and durable in their upholstery to use day in day out. You need either a two-seater in a small apartment or a sectional in a large family room, Yeehaabox will help you find the right fit. Redesign your table with our beautiful dinner tables. We apply hard materials and simple designs that fit in any setting. People are brought together with the help of the tables - whether it is family dinners, or weekend get-togethers or evenings alone. Relax in our comfortable recliners that combine sophisticated design with comfort in everyday life. Every recliner offers your backrest and the best place when you want to rest after a busy day. The materials also undergo stress tests to ensure the longevity of the products so that you have years of uninterrupted usage. Relax in our choice of solid beds. We produce high quality, trendy and practical beds at Yeehaabox. All the bed frames are equipped with modern mattresses and suit various bedroom styles. We have designed our plans to bring the right balance between comfort, functionality and affordability.';
       case 'fitness':
-        return "Discover home gym essentials, strength training equipment, activewear, and supplements that power your fitness journey. From beginners to athletes, Yeehaa Box helps you train smarter.";
+        return 'Yeehaabox has a broad portfolio of the necessary fitness accessories with the aim of making you create the ideal home gym in Australia. As an amateur or an experienced sports person, our goods help you in all aspects of training and being safe. Our assortment consists of balls, barbells, and sticks to be used in the strength training, as well as belts and bands to offer support during exercises. Use good [boxing gloves](https://www.yeehaabox.com/collections/boxing-gloves), chest protectors, groin protectors, mouth guards and head protectors. To be on the safer side, we also sell hand wraps, shin and instep protectors, and pads so that we cover everything during intensive training. Your training area should be equipped with handy tools such as [plyo boxes](https://www.yeehaabox.com/collections/plyo-boxes), punch bags, and held pillow bags to make your agility and striking power better. Arrange your equipment effectively with strong racks that should be used to store your weights and other equipment. We have compression socks, rash guards, singlets and T-shirts and shorts that fit well in males and maintain their usefulness to allow them to go wherever they want to. The broad assortment of Yeehaabox gives you the opportunity to furnish your home gym with high quality products that are reliable and useful to the Australian fitness lovers. Smart, safer and happier with your fitness with Yeehaabox, your partner in all fitness gear in Australia.';
       case 'pets':
-        return 'From nutritious pet food and cozy beds to playful toys and grooming essentials, Yeehaa Box is your one-stop shop for happy, healthy pets.';
+        return 'Yeehaabox will be a primary source of pet supplies in Australia. We have fun toys that make your pets active and engaged and comfortable pet beds that allow the pet to rest and sleep. We also come with long lasting [collars and leads](https://www.yeehaabox.com/collections/collars-leads) which make walks safe and comfortable. To ensure good eating habits, son and daughter, browse our selection of feeders, bowls, and feeders that are made of materials that are pet-friendly to facilitate feeding time. Yeehaabox is a mix of quality and convenience that will make you have quality pet products. No matter the size or breed of the pet, our assortment will satisfy the needs of the playful toys, cozy beds, or convenient feeding supplies. You can be sure when you shop with [Yeehaabox](https://www.yeehaabox.com/) that the goods are reasonably priced and of high quality to help your pets live a healthy life in Australia.';
       default:
         return `Explore our ${cat} collections featuring quality products with fast Australia-wide shipping.`;
     }
+  };
+
+  // Parse markdown-style links and render as React elements
+  const renderContentWithLinks = (content: string) => {
+    const parts = [];
+    const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = linkRegex.exec(content)) !== null) {
+      // Add text before the link
+      if (match.index > lastIndex) {
+        parts.push(content.substring(lastIndex, match.index));
+      }
+
+      // Add the link
+      const [fullMatch, linkText, url] = match;
+      parts.push(
+        <Link
+          key={match.index}
+          to={url.replace('https://www.yeehaabox.com', '')}
+          className="!text-[#F5A759] !hover:text-[#E6965A] underline font-semibold transition-colors"
+        >
+          {linkText}
+        </Link>,
+      );
+
+      lastIndex = match.index + fullMatch.length;
+    }
+
+    // Add remaining text
+    if (lastIndex < content.length) {
+      parts.push(content.substring(lastIndex));
+    }
+
+    return parts.length > 0 ? parts : content;
   };
 
   return (
@@ -152,33 +188,28 @@ export default function CategoryCollections() {
       height='md:h-[400px] h-[300px]'
       /> */}
 
-      <div className='h-[200px] flex flex-col gap-4 items-center justify-center'>
-        <h1 className='md:text-6xl text-3xl text-[#F5A759]'>
+      <div className="md:max-w-11/12 mx-auto px-4 text-center pt-12 flex flex-col gap-4 items-center justify-center">
+        <h1 className="md:text-6xl text-3xl text-[#F5A759]">
           {getCategoryHead(category)}
         </h1>
-        <p>{getCategoryContent(category)}</p>
+        <p className="text-gray-700 text-sm md:text-lg leading-relaxed">
+          {renderContentWithLinks(getCategoryContent(category))}
+        </p>
       </div>
-
-      {/* Category Content Section */}
-      {collections?.nodes?.length > 0 ? (
-        <div className="max-w-4xl mx-auto text-center mt-12 px-4 md:px-0">
-          <p className="text-gray-700 text-lg leading-relaxed">
-            {getCategoryContent(category)}
-          </p>
-        </div>
-      ) : null}
 
       <div className="py-12 px-4 md:px-16">
         <div className="collections">
           {collections && collections.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
-              {collections.map((collection: CollectionFragment, index: number) => (
-                <CollectionItem
-                  key={collection.id}
-                  collection={collection}
-                  index={index}
-                />
-              ))}
+              {collections.map(
+                (collection: CollectionFragment, index: number) => (
+                  <CollectionItem
+                    key={collection.id}
+                    collection={collection}
+                    index={index}
+                  />
+                ),
+              )}
             </div>
           ) : (
             <div className="text-center py-12">
