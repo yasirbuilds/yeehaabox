@@ -711,6 +711,14 @@ input,
 
 /*  */
 
+.prod-desc h3 {
+  font-weight: 800;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  color: #000;
+  font-size: 20px;
+}
+
 .prod-desc h4 {
   font-weight: 800;
   margin-top: 12px;
@@ -721,6 +729,11 @@ input,
 
 .prod-desc p {
   margin-top: 10px;
+}
+
+.prod-desc li {
+  list-style-type: disc;
+  margin-left: 28px;
 }
 
 /*  */
