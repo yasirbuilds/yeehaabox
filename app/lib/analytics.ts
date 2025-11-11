@@ -47,14 +47,15 @@ export function trackProductView(product: any) {
 // Function to track collection views
 export function trackCollectionView(collection: any) {
   if (typeof window !== 'undefined' && window.gtag && collection) {
+    const products = collection.products?.nodes || [];
     window.gtag('event', 'view_item_list', {
       item_list_id: collection.id,
       item_list_name: collection.title,
-      items: collection.products?.map((product: any, index: number) => ({
+      items: products.map((product: any, index: number) => ({
         item_id: product.id,
         item_name: product.title,
         index: index + 1,
-      })) || []
+      }))
     });
   }
 }
