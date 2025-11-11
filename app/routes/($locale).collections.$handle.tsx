@@ -27,9 +27,10 @@ import {
 } from '~/lib/filter';
 import {FILTER_QUERY} from '~/lib/queries';
 import {Filter} from '@shopify/hydrogen/storefront-api-types';
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import IconClose from '~/components/icons/IconClose';
 import {getGoogleVerification} from '~/lib/seoData';
+import {trackCollectionView} from '~/lib/analytics';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const collection = data?.collection;
@@ -136,6 +137,13 @@ export default function Collection() {
   const {collection, filters, appliedFilters} = useLoaderData<typeof loader>();
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  // Track collection view for Google Analytics
+  useEffect(() => {
+    if (collection) {
+      trackCollectionView(collection);
+    }
+  }, [collection?.id]);
 
   // const isCategoryPage = collections?.nodes?.some(
   //   (col: any) =>

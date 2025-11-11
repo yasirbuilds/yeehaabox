@@ -12,11 +12,13 @@ import {useState, useEffect, SetStateAction} from 'react';
 export function ProductForm({
   productOptions,
   selectedVariant,
-  setSelectedImageIndex
+  setSelectedImageIndex,
+  product,
 }: {
   productOptions: MappedProductOptions[];
   selectedVariant: ProductFragment['selectedOrFirstAvailableVariant'];
   setSelectedImageIndex: React.Dispatch<React.SetStateAction<number | null>>; 
+  product?: any;
 }) {
   const navigate = useNavigate();
   const {open} = useAside();
@@ -224,6 +226,8 @@ export function ProductForm({
                 ]
               : []
           }
+          product={product}
+          selectedVariant={selectedVariant}
         >
           {selectedVariant?.availableForSale ? 'Add to cart' : 'Sold out'}
         </AddToCartButton>

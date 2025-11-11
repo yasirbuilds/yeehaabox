@@ -2,6 +2,7 @@ import { type LoaderFunctionArgs, type MetaFunction } from '@shopify/remix-oxyge
 import { useLoaderData, useSearchParams } from '@remix-run/react';
 import { useEffect } from 'react';
 import { trackPurchase } from '~/lib/analytics';
+import { trackMetaPurchase } from '~/components/MetaPixel';
 
 export const meta: MetaFunction = () => {
   return [
@@ -44,7 +45,11 @@ export default function OrderStatus() {
         lineItems: [], // Would need to be passed in from Shopify if available
       };
       
+      // Track for Google Analytics and Google Ads
       trackPurchase(orderData);
+      
+      // Track for Meta Pixel
+      trackMetaPurchase(orderData);
     }
   }, [orderNumber, orderId, total, currency]);
 
