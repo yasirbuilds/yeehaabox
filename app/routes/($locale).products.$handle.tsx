@@ -16,10 +16,12 @@ import {COLLECTION_PRODUCTS_QUERY} from '~/lib/queries';
 import TestimonialsSection from '~/components/sections/TestimonialSection';
 import ProductInformationSection from '~/components/sections/ProductInformationSection';
 import RichTextRenderer from '~/components/RichTextRendrer';
-import {useState} from 'react';
+import {useState, useEffect} from 'react';
 import TrainingTipSection from '~/components/sections/TrainingTipSection';
 import WhyMorganSection from '~/components/sections/WhyMorganSection';
 import {getGoogleVerification} from '~/lib/seoData';
+import {trackProductView, trackCollectionView} from '~/lib/analytics';
+import {trackMetaProductView} from '~/components/MetaPixel';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   const product = data?.product;
@@ -347,6 +349,12 @@ export default function Product() {
   const productSchema = generateProductSchema(product, selectedVariant);
   const breadcrumbSchema = generateBreadcrumbSchema(product);
 
+  // Track product view for Google Analytics and Meta Pixel
+  useEffect(() => {
+    trackProductView(product);
+    trackMetaProductView(product, selectedVariant);
+  }, [product.id, selectedVariant?.id]);
+
   return (
     <>
       {/* Product Schema markup for SEO */}
@@ -520,6 +528,7 @@ export default function Product() {
             productOptions={productOptions}
             selectedVariant={selectedVariant}
             setSelectedImageIndex={setSelectedImageIndex}
+            product={product}
           />
           <br />
           <div className="flex flex-col md:flex-row justify-center items-center gap-4">

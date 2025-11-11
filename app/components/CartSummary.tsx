@@ -4,6 +4,8 @@ import {CartForm, Money, type OptimisticCart, useAnalytics} from '@shopify/hydro
 import {useRef, useEffect} from 'react';
 import {FetcherWithComponents, Link} from '@remix-run/react';
 import {useAside} from './Aside';
+import {trackBeginCheckout} from '~/lib/analytics';
+import {trackMetaInitiateCheckout} from './MetaPixel';
 
 // TypeScript declarations for gtag
 declare global {
@@ -40,11 +42,11 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
       </dl>
       <CartDiscounts discountCodes={cart.discountCodes} />
       {/* <CartGiftCard giftCardCodes={cart.appliedGiftCards} /> */}
-      <CartCheckoutActions checkoutUrl={cart.checkoutUrl} />
+      <CartCheckoutActions checkoutUrl={cart.checkoutUrl} cart={cart} />
     </div>
   );
 }
-function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
+function CartCheckoutActions({checkoutUrl, cart}: {checkoutUrl?: string; cart: OptimisticCart<CartApiQueryFragment | null>}) {
   if (!checkoutUrl) return null;
   const {close} = useAside();
   const analytics = useAnalytics();
@@ -55,6 +57,12 @@ function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
         href={checkoutUrl} 
         target="_self" 
         onClick={() => {
+          // Track begin checkout for Google Analytics
+          trackBeginCheckout(cart);
+          
+          // Track InitiateCheckout for Meta Pixel
+          trackMetaInitiateCheckout(cart);
+          
           // Track Google Ads conversion for checkout begin
           if (typeof window !== 'undefined' && window.gtag) {
             window.gtag('event', 'conversion', {

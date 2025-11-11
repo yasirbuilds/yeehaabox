@@ -1,5 +1,7 @@
 import {type FetcherWithComponents} from '@remix-run/react';
-import {CartForm, type OptimisticCartLineInput, useAnalytics} from '@shopify/hydrogen';
+import {CartForm, type OptimisticCartLineInput} from '@shopify/hydrogen';
+import {trackAddToCart} from '~/lib/analytics';
+import {trackMetaAddToCart} from './MetaPixel';
 
 export function AddToCartButton({
   analytics,
@@ -7,13 +9,17 @@ export function AddToCartButton({
   disabled,
   lines,
   onClick,
+  product,
+  selectedVariant,
 }: {
   analytics?: unknown;
   children: React.ReactNode;
   disabled?: boolean;
   lines: Array<OptimisticCartLineInput>;
   onClick?: () => void;
-}) {  const shopifyAnalytics = useAnalytics();
+  product?: any;
+  selectedVariant?: any;
+}) {
   
   return (
     <div className='w-full'>
@@ -30,10 +36,17 @@ export function AddToCartButton({
             type="submit"
             className='bg-black text-white py-[10px] px-10 cursor-pointer w-full'
             onClick={(e) => {
-              // Publish analytics event for add to cart
-              shopifyAnalytics.publish('product_added_to_cart', {
-                productVariants: lines,
-              });
+              // Track add to cart for Google Analytics
+              if (product) {
+                const quantity = lines.reduce((sum, line) => sum + (line.quantity || 1), 0);
+                trackAddToCart(product, quantity);
+              }
+              
+              // Track add to cart for Meta Pixel
+              if (product && selectedVariant) {
+                const quantity = lines.reduce((sum, line) => sum + (line.quantity || 1), 0);
+                trackMetaAddToCart(product, selectedVariant, quantity);
+              }
               
               // Call the original onClick if provided
               if (onClick) onClick();
