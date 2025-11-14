@@ -3,10 +3,10 @@ import {useState, useEffect} from 'react';
 export const TopHeader = () => {
   const promotionalTexts = [
     'Same Day Dispatch',
-    'Free Delivery on Fitness Equipment above $75',
+    'Free Delivery On Fitness Equipment - On Orders Above $75',
     'Black Friday Sale up to 60% off',
     'Same Day Dispatch',
-    'Free Delivery on Fitness Equipment above $75',
+    'Free Delivery On Fitness Equipment - On Orders Above $75',
     'Black Friday Sale up to 60% off'
   ];
 

@@ -64,7 +64,7 @@ export const PRODUCT_INFORMATION_SECTION = {
   rightSide: {
     information: [
       {image: '/Images/Delivery.svg', label: 'Free Delivery'},
-      {image: '/Images/Sustainable.png', label: 'Sustainable Resources'},
+      {image: '/Images/Sustainable.png', label: 'Sustainable Sourcing'},
       {image: '/Images/Trial.svg', label: '30 Day Trial'},
       {image: '/Images/Return.svg', label: 'Free Returns'},
     ],

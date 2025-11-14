@@ -47,11 +47,11 @@ export const MorganResellerPopup = ({
         {/* Content */}
         <div className="p-6 flex flex-col items-center text-center">
           <h2 className="text-2xl md:text-3xl font-extrabold text-[#F5A759] !mb-3 tracking-wide">
-           Black Friday Sale is ON
+           Black Friday Sale
           </h2>
           <p className="text-lg font-semibold text-gray-800 !mb-3">
             <span className="bg-[#F5A759] text-white px-3 py-1 rounded-full font-semibold">
-              Up to 60% Off
+             Up to 60% off!
             </span>
           </p>
           <p className="text-sm text-gray-500 mb-2">
