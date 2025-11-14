@@ -152,6 +152,14 @@ export const COLLECTION_PRODUCTS_QUERY = `#graphql
               nodes {
                 id
                 availableForSale
+                compareAtPrice {
+                  amount
+                  currencyCode
+                }
+                price {
+                  amount
+                  currencyCode
+                }
               }
             }
             priceRange {
@@ -256,6 +264,14 @@ export const SPECIFIC_COLLECTIONS_PRODUCTS_QUERY = `#graphql
                 node {
                   id
                   availableForSale
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+                  price {
+                    amount
+                    currencyCode
+                  }
                   selectedOptions {
                     name
                     value
@@ -303,6 +319,14 @@ export const SPECIFIC_COLLECTIONS_PRODUCTS_QUERY = `#graphql
                 node {
                   id
                   availableForSale
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+                  price {
+                    amount
+                    currencyCode
+                  }
                   selectedOptions {
                     name
                     value
@@ -350,6 +374,14 @@ export const SPECIFIC_COLLECTIONS_PRODUCTS_QUERY = `#graphql
                 node {
                   id
                   availableForSale
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+                  price {
+                    amount
+                    currencyCode
+                  }
                   selectedOptions {
                     name
                     value
@@ -444,6 +476,14 @@ export const SPECIFIC_COLLECTIONS_PRODUCTS_QUERY = `#graphql
                 node {
                   id
                   availableForSale
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+                  price {
+                    amount
+                    currencyCode
+                  }
                   selectedOptions {
                     name
                     value
@@ -491,6 +531,14 @@ export const SPECIFIC_COLLECTIONS_PRODUCTS_QUERY = `#graphql
                 node {
                   id
                   availableForSale
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+                  price {
+                    amount
+                    currencyCode
+                  }
                   selectedOptions {
                     name
                     value

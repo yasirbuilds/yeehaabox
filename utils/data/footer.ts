@@ -10,7 +10,7 @@ export const FOOTER = {
     {title: 'Home', url: '/'},
     {title: 'About', url: '/about'},
     {title: 'Blogs', url: '/blogs'},
-    {title: 'Contact us', url: '/contact'},
+    {title: 'Contact', url: '/contact'},
   ],
    socialCol: [
     {

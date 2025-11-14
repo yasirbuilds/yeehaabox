@@ -294,6 +294,12 @@ export default function Product() {
     (metafield: any) => metafield.value && metafield.value !== '',
   );
 
+  // Get product category from collection metafield
+  const categoryMetafield = product.collections?.nodes[0]?.metafields?.find(
+    (mf: any) => mf && (mf.key === 'category' || mf.key === 'collection_category')
+  );
+  const productCategory = categoryMetafield?.value;
+
   // Optimistically selects a variant with given available variant information
   const selectedVariant = useOptimisticVariant(
     product.selectedOrFirstAvailableVariant,
@@ -446,11 +452,11 @@ export default function Product() {
             </p>
           )}
           {/* Show SKU if available */}
-          {selectedVariant?.sku && (
+          {/* {selectedVariant?.sku && (
             <p className="text-xs text-gray-500 mt-1">
               SKU: <span className="font-mono">{selectedVariant.sku}</span>
             </p>
-          )}
+          )} */}
           <div className="flex justify-between items-center mt-5">
             <div className="flex flex-col">
               <ProductPrice
@@ -576,7 +582,7 @@ export default function Product() {
           }}
         />
       </div>
-      <ProductInformationSection descriptionHtml={descriptionHtml} />
+      <ProductInformationSection descriptionHtml={descriptionHtml} category={productCategory} />
       {hasRelatedProducts && (
         <RelatedProductSection data={filteredRelatedProducts} />
       )}
@@ -634,7 +640,11 @@ const PRODUCT_FRAGMENT = `#graphql
       nodes {
         title
         handle
-        metafields(identifiers: [{namespace: "custom", key: "category"}]) {
+        metafields(identifiers: [
+          {namespace: "custom", key: "category"},
+          {namespace: "custom", key: "collection_category"}
+        ]) {
+          key
           value
         }
       }

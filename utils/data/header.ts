@@ -15,6 +15,6 @@ export const HEADER = {
     //   url: '/categories',
     // },
     {name: 'Blogs', url: '/blogs'},
-    {name: 'Contact us', url: '/contact'},
+    {name: 'Contact', url: '/contact'},
   ],
 };

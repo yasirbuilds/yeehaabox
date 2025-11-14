@@ -104,7 +104,7 @@ export function Header({
   };
 
   return (
-    <header className={`flex justify-between items-center px-4 lg:px-8 xl:px-16 py-2 bg-[#FDFAF7] relative z-10 min-h-[60px]`}>
+    <header className={`flex justify-between items-center px-4 lg:px-8 xl:px-16 py-2 bg-[#FDFAF7] relative z-20 min-h-[60px]`}>
         {/* Logo always left */}
         <div className="mr-4 lg:mr-12 xl:mr-20 flex-shrink-0">
           <Logo />

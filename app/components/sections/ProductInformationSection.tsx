@@ -3,9 +3,24 @@ import {PRODUCT_INFORMATION_SECTION} from 'utils/data/productInformationSection'
 
 const ProductInformationSection = ({
   descriptionHtml,
+  category,
 }: {
   descriptionHtml?: string;
+  category?: string;
 }) => {
+  
+  // Filter information based on category
+  const filteredInformation = (() => {
+    const isFurniture = category?.toLowerCase() === 'furniture';
+    
+    if (isFurniture) {
+      // For Furniture: remove "Free Delivery" (index 0), keep "Sustainable Resources" (index 1)
+      return PRODUCT_INFORMATION_SECTION.rightSide.information.filter((_, index) => index !== 0);
+    } else {
+      // For other categories: remove "Sustainable Resources" (index 1)
+      return PRODUCT_INFORMATION_SECTION.rightSide.information.filter((_, index) => index !== 1);
+    }
+  })();
   return (
     <section className="py-12 px-4 md:px-16">
       <div className="flex flex-col-reverse md:flex-row justify-between items-start gap-10">
@@ -62,7 +77,7 @@ const ProductInformationSection = ({
 
         <div className="md:w-[27%] w-full">
           <div className="flex justify-between items-center mb-6">
-            {PRODUCT_INFORMATION_SECTION.rightSide.information.map(
+            {filteredInformation.map(
               (item, index) => (
                 <div
                   key={index}
