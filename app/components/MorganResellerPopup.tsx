@@ -17,7 +17,7 @@ export const MorganResellerPopup = ({
         {/* Image */}
         <div className="w-full h-[180px] md:h-[260px] relative">
           <Image
-            src="/image/Shop_Hero_.webp"
+            src="/image/popup.png"
             alt="Morgan Sports Reseller"
             width={600}
             height={260}
