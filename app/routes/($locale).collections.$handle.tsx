@@ -344,6 +344,11 @@ function ProductItem({
   const variantUrl = useVariantUrl(product.handle);
   const firstVariant = product.variants?.nodes?.[0];
   
+  // Calculate discount percentage
+  const discountPercentage = firstVariant?.compareAtPrice?.amount && firstVariant?.price?.amount
+    ? Math.round(((parseFloat(firstVariant.compareAtPrice.amount) - parseFloat(firstVariant.price.amount)) / parseFloat(firstVariant.compareAtPrice.amount)) * 100)
+    : null;
+  
   return (
     <Link
       className="product-item mb-6"
@@ -362,6 +367,11 @@ function ProductItem({
         {product.availableForSale === false && (
           <div className="absolute top-2 right-2 bg-[#F5A759] flex justify-center items-center w-fit text-white text-sm px-3 py-1">
             Sold Out
+          </div>
+        )}
+        {discountPercentage && discountPercentage > 0 && (
+          <div className="absolute top-2 left-2 bg-orange-200 text-orange-800 font-semibold text-sm px-2 py-1 rounded-full">
+            {discountPercentage}% OFF
           </div>
         )}
       </div>

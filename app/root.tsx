@@ -38,7 +38,7 @@ export function Meta() {
       <meta name="googlebot" content="index, follow" />
       <meta
         name="google-site-verification"
-        content="Iaht3zdBWuCONfuvoP-yi0_WHwhPSYP5w2oe6M5D63Y"
+        content="Ik5QQEgUxlGJyyBTaRCaXlu30yc8Ku9FWGKSAPp2Omw"
       />
 
       {/* Enhanced Open Graph Tags */}

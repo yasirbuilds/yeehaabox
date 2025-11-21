@@ -195,13 +195,14 @@ const HomeHeroSection = () => {
         </span>
       </div> */}
       {/* Dots navigation */}
-      <motion.div
-        className="absolute md:bottom-8 bottom-4 md:right-12 right-1/2 flex gap-2 z-10"
-        initial={{opacity: 0, x: 20}}
-        animate={{opacity: 1, x: 0}}
-        transition={{duration: 0.8, delay: 1}}
-      >
-        {slides.map((_, idx) => (
+      {slides.length > 1 && (
+        <motion.div
+          className="absolute md:bottom-8 bottom-4 md:right-12 right-1/2 flex gap-2 z-10"
+          initial={{opacity: 0, x: 20}}
+          animate={{opacity: 1, x: 0}}
+          transition={{duration: 0.8, delay: 1}}
+        >
+          {slides.map((_, idx) => (
           <motion.button
             key={idx}
             className={` rounded-full ${selectedIndex === idx ? 'bg-[#FDFAF7] w-2 h-2 md:h-2.5 md:w-32' : 'bg-[#FDFAF7]/40 w-2 h-2 md:h-2.5 md:w-5'}`}
@@ -212,7 +213,8 @@ const HomeHeroSection = () => {
             transition={{duration: 0.2}}
           />
         ))}
-      </motion.div>
+        </motion.div>
+      )}
     </motion.section>
   );
 };

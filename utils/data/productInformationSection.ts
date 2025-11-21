@@ -63,7 +63,7 @@ export const PRODUCT_INFORMATION_SECTION = {
   ],
   rightSide: {
     information: [
-      {image: '/Images/Delivery.svg', label: 'Free Delivery'},
+      {image: '/Images/Delivery.svg', label: 'Free Delivery on Orders Above $75'},
       {image: '/Images/Sustainable.png', label: 'Sustainable Sourcing'},
       {image: '/Images/Trial.svg', label: '30 Day Trial'},
       {image: '/Images/Return.svg', label: 'Free Returns'},
