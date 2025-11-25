@@ -108,7 +108,7 @@ export default function SydneyBoxingEquipment() {
               </div>
               
               <div className="space-y-8">
-                <div className="flex items-start space-x-6">
+                {/* <div className="flex items-start space-x-6">
                   <div className="bg-[#F5A759] p-4 rounded-xl flex-shrink-0">
                     <Image
                       src="/Images/Support_.svg"
@@ -124,7 +124,7 @@ export default function SydneyBoxingEquipment() {
                       Located at 338 Pitt Street, right in the heart of Sydney. Visit our showroom to see and try equipment before you buy.
                     </p>
                   </div>
-                </div>
+                </div> */}
                 
                 <div className="flex items-start space-x-6">
                   <div className="bg-[#F5A759] p-4 rounded-xl flex-shrink-0">
@@ -364,8 +364,8 @@ export default function SydneyBoxingEquipment() {
                   Get expert advice from our team of boxing enthusiasts.
                 </p>
                 
-                <div className="grid md:grid-cols-2 gap-8 mb-8">
-                  <div className="space-y-4">
+                <div className="grid md:grid-cols-1 gap-8 mb-8">
+                  {/* <div className="space-y-4">
                     <div className="flex items-start space-x-3">
                       <Image
                         src="/Images/Support_.svg"
@@ -383,7 +383,7 @@ export default function SydneyBoxingEquipment() {
                         </p>
                       </div>
                     </div>
-                  </div>
+                  </div> */}
                   
                   <div className="space-y-4">
                     <div className="flex items-start space-x-3">
