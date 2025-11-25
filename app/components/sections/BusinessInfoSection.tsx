@@ -22,8 +22,8 @@ const BusinessInfoSection = () => {
         </div>
 
         {/* Contact Information Cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          <div className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 p-6 border border-gray-100">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+          {/* <div className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 p-6 border border-gray-100">
             <div className="flex items-start space-x-4">
               <div className="bg-gradient-to-br from-[#F5A759] to-orange-500 p-4 rounded-xl group-hover:scale-110 transition-transform duration-300">
                 <Image
@@ -49,7 +49,7 @@ const BusinessInfoSection = () => {
                 </p>
               </div>
             </div>
-          </div>
+          </div> */}
 
           <div className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 p-6 border border-gray-100">
             <div className="flex items-start space-x-4">
@@ -131,7 +131,7 @@ const BusinessInfoSection = () => {
         </div>
 
         {/* Map Section */}
-        <div className="rounded-xl shadow overflow-hidden mb-16 border border-gray-200">
+        {/* <div className="rounded-xl shadow overflow-hidden mb-16 border border-gray-200">
           <div className="h-80 md:h-[550px] w-full relative">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3312.5842315089876!2d151.2057270507977!3d-33.87590698065161!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b12ae3dc6b87227%3A0x3133f8d75a1ac251!2s338%20Pitt%20St%2C%20Sydney%20NSW%202000%2C%20Australia!5e0!3m2!1sen!2sus!4v1704067200000!5m2!1sen!2sus"
@@ -145,7 +145,7 @@ const BusinessInfoSection = () => {
               className="rounded-t-3xl"
             />
           </div>
-        </div>
+        </div> */}
 
         {/* Why Choose Section */}
         <div className="bg-gradient-to-r from-[#F5A759] via-orange-400 to-[#F5A759] rounded-xl p-12 text-white text-center relative overflow-hidden">
