@@ -738,6 +738,204 @@ input,
 
 /*  */
 
+/*
+* --------------------------------------------------
+* routes/policy pages (privacy-policy, return-policy, shipping-information)
+* --------------------------------------------------
+*/
+.policy,
+.privacy-policy,
+.return-policy,
+.shipping-information {
+  color: #333;
+  line-height: 1.6;
+}
+
+.policy h1,
+.privacy-policy h1,
+.return-policy h1,
+.shipping-information h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+  color: #000;
+}
+
+.policy h2,
+.privacy-policy h2,
+.return-policy h2,
+.shipping-information h2 {
+  font-size: 1.875rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #000;
+}
+
+.policy h3,
+.privacy-policy h3,
+.return-policy h3,
+.shipping-information h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: #000;
+}
+
+.policy h4,
+.privacy-policy h4,
+.return-policy h4,
+.shipping-information h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #000;
+}
+
+.policy p,
+.privacy-policy p,
+.return-policy p,
+.shipping-information p {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.policy strong,
+.privacy-policy strong,
+.return-policy strong,
+.shipping-information strong,
+.policy b,
+.privacy-policy b,
+.return-policy b,
+.shipping-information b {
+  font-weight: 700;
+  color: #000;
+}
+
+.policy ul,
+.privacy-policy ul,
+.return-policy ul,
+.shipping-information ul,
+.policy ol,
+.privacy-policy ol,
+.return-policy ol,
+.shipping-information ol {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  padding-left: 2rem;
+}
+
+.policy li,
+.privacy-policy li,
+.return-policy li,
+.shipping-information li {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.policy ul li,
+.privacy-policy ul li,
+.return-policy ul li,
+.shipping-information ul li {
+  list-style-type: disc;
+}
+
+.policy ol li,
+.privacy-policy ol li,
+.return-policy ol li,
+.shipping-information ol li {
+  list-style-type: decimal;
+}
+
+.policy a,
+.privacy-policy a,
+.return-policy a,
+.shipping-information a {
+  color: #F5A759;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.policy a:hover,
+.privacy-policy a:hover,
+.return-policy a:hover,
+.shipping-information a:hover {
+  color: #E6965A;
+}
+
+.policy blockquote,
+.privacy-policy blockquote,
+.return-policy blockquote,
+.shipping-information blockquote {
+  border-left: 4px solid #F5A759;
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: #666;
+}
+
+.policy table,
+.privacy-policy table,
+.return-policy table,
+.shipping-information table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+}
+
+.policy table th,
+.privacy-policy table th,
+.return-policy table th,
+.shipping-information table th,
+.policy table td,
+.privacy-policy table td,
+.return-policy table td,
+.shipping-information table td {
+  border: 1px solid #ddd;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.policy table th,
+.privacy-policy table th,
+.return-policy table th,
+.shipping-information table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .policy h1,
+  .privacy-policy h1,
+  .return-policy h1,
+  .shipping-information h1 {
+    font-size: 2rem;
+  }
+
+  .policy h2,
+  .privacy-policy h2,
+  .return-policy h2,
+  .shipping-information h2 {
+    font-size: 1.5rem;
+  }
+
+  .policy h3,
+  .privacy-policy h3,
+  .return-policy h3,
+  .shipping-information h3 {
+    font-size: 1.25rem;
+  }
+}
+
+/*  */
+
 @keyframes slideInLeft {
   from {
     transform: translateX(-100%);

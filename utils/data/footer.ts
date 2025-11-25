@@ -1,7 +1,7 @@
 export const FOOTER = {
   officeCol: {
     addressOne: 'Australia —',
-    addressTwo: 'Suite 1101 Level 11 338 Pitt Street Sydney 2000 NSW',
+    addressTwo: '37 College Avenue Blackbutt New South Wales 2529 Australia',
     mail: 'hello@yeehaabox.com',
     phone: '+61 1300 932 344',
     abn: 'ABN: 77 686 418 066',
@@ -40,6 +40,20 @@ export const FOOTER = {
     {
       title: 'Pets',
       url: '/categories/pets',
+    },
+  ],
+  policiesCol: [
+    {
+      title: 'Privacy Policy',
+      url: '/privacy-policy',
+    },
+    {
+      title: 'Return & Refund Policy',
+      url: '/return-policy',
+    },
+    {
+      title: 'Shipping Information',
+      url: '/shipping-information',
     },
   ],
 };

@@ -66,7 +66,7 @@ export function Footer() {
             </Link>
           </div>
           <div className="text-center md:text-left px-4 md:px-0 !mt-4 text-sm">
-            <p className="text-[#FDFAF7]/80 md:w-11/12">{FOOTER.officeCol.addressTwo}</p>
+            {/* <p className="text-[#FDFAF7]/80 md:w-11/12">{FOOTER.officeCol.addressTwo}</p> */}
             <p className="text-[#FDFAF7]/80 !mt-2"><a href={`mailto:${FOOTER.officeCol.mail}`} className="!text-[#FDFAF7]/80 hover:text-[#FDFAF7]">{FOOTER.officeCol.mail}</a></p>
             <p className="!text-[#FDFAF7]/80 !py-2"><a href={`tel:${FOOTER.officeCol.phone}`} className="!text-[#FDFAF7]/80 hover:text-[#FDFAF7]">{FOOTER.officeCol.phone}</a></p>
             <p className="text-[#FDFAF7]/80 mt-2">{FOOTER.officeCol.abn}</p>
@@ -146,6 +146,27 @@ export function Footer() {
               {message}
             </div>
           )}
+        </div>
+      </div>
+
+      {/* Policies Section */}
+      <div className="border-t border-[#3A3A3A] md:px-12 px-4 py-6">
+        <div className="flex flex-col md:flex-row justify-center items-center gap-2 md:gap-4">
+          {FOOTER.policiesCol.map((policy, index) => (
+            <span key={policy.url} className="flex items-center">
+              <Link
+                to={policy.url}
+                className="w-fit"
+              >
+                <p className="text-[#FDFAF7]/80 hover:text-[#FDFAF7] text-sm md:text-base transition-colors">
+                  {policy.title}
+                </p>
+              </Link>
+              {index < FOOTER.policiesCol.length - 1 && (
+                <span className="md:block hidden mx-2 md:mx-3 text-[#A5A19F]">|</span>
+              )}
+            </span>
+          ))}
         </div>
       </div>
 
