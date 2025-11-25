@@ -136,14 +136,14 @@ export function Meta() {
                   availableLanguage: 'English',
                   telephone: '+61 1300 932 344',
                 },
-                address: {
-                  '@type': 'PostalAddress',
-                  streetAddress: '338 Pitt St',
-                  addressLocality: 'Sydney',
-                  addressRegion: 'NSW',
-                  postalCode: '2000',
-                  addressCountry: 'AU',
-                },
+                // address: {
+                //   '@type': 'PostalAddress',
+                //   streetAddress: '338 Pitt St',
+                //   addressLocality: 'Sydney',
+                //   addressRegion: 'NSW',
+                //   postalCode: '2000',
+                //   addressCountry: 'AU',
+                // },
               },
               {
                 '@type': 'WebSite',
