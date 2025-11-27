@@ -19,7 +19,7 @@ function initializeFbq() {
   window.fbq.loaded = true;
   window.fbq.version = '2.0';
   window.fbq.queue = [];
-  window.fbq('init', '699653979115691');
+  window.fbq('init', '1169641304598200');
 }
 
 export function usePageView() {
@@ -119,7 +119,7 @@ export function MetaPixel() {
         height="1"
         width="1"
         style={{display: 'none'}}
-        src="https://www.facebook.com/tr?id=699653979115691&ev=PageView&noscript=1"
+        src="https://www.facebook.com/tr?id=1169641304598200&ev=PageView&noscript=1"
       />
     </noscript>
   );
