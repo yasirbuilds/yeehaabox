@@ -11,13 +11,13 @@ const ProductInformationSection = ({
   
   // Filter information based on category
   const filteredInformation = (() => {
-    const isFurniture = category?.toLowerCase() === 'furniture';
+    const categoryLower = category?.toLowerCase();
     
-    if (isFurniture) {
-      // For Furniture: remove "Free Delivery" (index 0), keep "Sustainable Resources" (index 1)
+    if (categoryLower === 'furniture' || categoryLower === 'fitness' || categoryLower === 'pets') {
+      // For Furniture and Fitness: remove "Free Delivery" (index 0), keep "Sustainable Resources" (index 1)
       return PRODUCT_INFORMATION_SECTION.rightSide.information.filter((_, index) => index !== 0);
     } else {
-      // For other categories: remove "Sustainable Resources" (index 1)
+      // For other categories (Pets): remove "Sustainable Resources" (index 1)
       return PRODUCT_INFORMATION_SECTION.rightSide.information.filter((_, index) => index !== 1);
     }
   })();

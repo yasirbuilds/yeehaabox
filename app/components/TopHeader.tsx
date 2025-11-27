@@ -3,11 +3,11 @@ import {useState, useEffect} from 'react';
 export const TopHeader = () => {
   const promotionalTexts = [
     'Same Day Dispatch',
-    'Free Delivery On Fitness Equipment - On Orders Above $75',
     'Black Friday Sale up to 60% off',
     'Same Day Dispatch',
-    'Free Delivery On Fitness Equipment - On Orders Above $75',
-    'Black Friday Sale up to 60% off'
+    'Black Friday Sale up to 60% off',
+    'Same Day Dispatch',
+    'Black Friday Sale up to 60% off',
   ];
 
   const [Marquee, setMarquee] = useState<any>(null);
