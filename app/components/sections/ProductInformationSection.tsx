@@ -83,8 +83,8 @@ const ProductInformationSection = ({
                   key={index}
                   className="flex flex-col justify-center items-center gap-2"
                 >
-                  <img src={item.image} alt="" className="w-10 h-10" />
-                  <h3 className="md:text-xs text-center">
+                  <img src={item.image} alt="" className={index === 0 ? "w-8 h-8 opacity-70" : "w-10 h-10"} />
+                  <h3 className={`md:text-xs text-center ${index === 0 ? "mt-1" : ""}`}>
                     {item.label}
                   </h3>
                 </div>
