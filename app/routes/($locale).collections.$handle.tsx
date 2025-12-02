@@ -12,6 +12,7 @@ import {useVariantUrl} from '~/lib/variants';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import HeroSection from '~/components/sections/HeroSection';
 import {ProductPrice} from '~/components/ProductPrice';
+import CollectionContent from '~/components/CollectionContent';
 import {
   Accordion,
   AccordionContent,
@@ -202,7 +203,7 @@ export default function Collection() {
       height='md:h-[400px] h-[300px]'
       /> */}
 
-      <div className='h-[200px] flex items-center justify-center'>
+      <div className='md:h-[200px] h-[100px] flex md:items-center items-end justify-center'>
         <h1 className='md:text-6xl text-3xl text-[#F5A759]'>
           {collection?.title}
         </h1>
@@ -265,6 +266,9 @@ export default function Collection() {
                 },
               }}
             />
+
+            {/* Collection Content Section */}
+            <CollectionContent collection={collection} />
 
             <div
               className={`fixed inset-y-0 left-0 w-64 md:w-1/2 bg-white z-50 transform transition-transform duration-300 ease-in-out ${
@@ -460,7 +464,11 @@ export const COLLECTION_QUERY = `#graphql
       handle
       title
       description
+      descriptionHtml
       categoryMetafield: metafield(namespace: "custom", key: "Category") {
+        value
+      }
+      faqs: metafield(namespace: "custom", key: "faqs") {
         value
       }
       products(

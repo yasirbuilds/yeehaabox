@@ -10,7 +10,7 @@ const AccordionItem = forwardRef<
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
 >(({className, ...props}, ref) => (
   <AccordionPrimitive.Item
-    className={cn('border-b', className)}
+    className={cn('', className)}
     ref={ref}
     {...props}
   />
@@ -47,7 +47,7 @@ const AccordionContent = forwardRef<
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
 >(({children, className, ...props}, ref) => (
   <AccordionPrimitive.Content
-    className="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+    className="overflow-hidden text-sm data-[state=closed]:animate-[accordion-up_0.3s_ease-out] data-[state=open]:animate-[accordion-down_0.3s_ease-in]"
     ref={ref}
     {...props}
   >
