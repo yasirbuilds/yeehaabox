@@ -32,6 +32,9 @@ export const seoData = {
     description:
       'Explore our diverse categories at Yeehaa Box Australia. From fitness gear to furniture and pet supplies, find the right products for your needs. Australian owned with fast nationwide shipping. Live better, love more.',
     image: 'https://www.yeehaabox.com/Images/Shop_Hero.jpg',
+    pets: 'https://www.yeehaabox.com/image/pet_cat.jpg',
+    furniture: 'https://www.yeehaabox.com/image/Fur_Img_.png',
+    fitness: 'https://www.yeehaabox.com/Images/Shop_Hero.jpg',
   },
   blogPage: {
     title:

@@ -22,6 +22,20 @@ export const meta: MetaFunction<typeof loader> = ({data, params}) => {
   const category = params.category || '';
   const categoryTitle = category.charAt(0).toUpperCase() + category.slice(1);
 
+  // Get category-specific image
+  const getCategoryImage = (cat: string) => {
+    switch (cat) {
+      case 'pets':
+        return seoData.categoryPage.pets;
+      case 'furniture':
+        return seoData.categoryPage.furniture;
+      case 'fitness':
+        return seoData.categoryPage.fitness;
+      default:
+        return seoData.categoryPage.image;
+    }
+  };
+
   return [
     {title: `${categoryTitle} Collections | Yeehaa Box Australia`},
     getGoogleVerification(),
@@ -37,7 +51,7 @@ export const meta: MetaFunction<typeof loader> = ({data, params}) => {
       name: 'description',
       content: `Browse our ${categoryTitle} collections at Yeehaa Box Australia. Quality products with fast nationwide shipping.`,
     },
-    {property: 'og:image', content: seoData.categoryPage.image},
+    {property: 'og:image', content: getCategoryImage(category)},
     {property: 'og:image:width', content: '1200'},
     {property: 'og:image:height', content: '630'},
     {
